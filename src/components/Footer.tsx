@@ -15,7 +15,7 @@ export default function Footer() {
     return (
         <footer className="relative pt-20 pb-10 border-t border-border overflow-hidden">
             {/* Background Accent */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1px] bg-foreground/15" />
 
             <div className="max-w-7xl mx-auto px-6">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">

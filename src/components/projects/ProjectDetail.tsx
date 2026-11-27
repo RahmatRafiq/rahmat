@@ -225,8 +225,7 @@ export default function ProjectDetail({ project, variant }: ProjectDetailProps) 
     // variant === 'page' — wide 2-column layout, full Markdown description
     return (
         <div className="flex flex-col">
-            <div className="relative w-full aspect-video md:aspect-[21/9] overflow-hidden bg-gradient-to-b from-primary/10 to-transparent">
-                <div className={cn('absolute inset-0 bg-gradient-to-br opacity-40', project.color)} />
+            <div className="relative w-full aspect-video md:aspect-[21/9] overflow-hidden bg-muted">
                 {project.image ? (
                     <m.img
                         initial={{ opacity: 0, scale: 1.05 }}

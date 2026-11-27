@@ -46,8 +46,8 @@ export default function ParticleField({
   shapes,
   count,
   animate,
-  colorA = '#818cf8',
-  colorB = '#22d3ee',
+  colorA = '#ece6da',
+  colorB = '#f0652a',
   drawCount,
 }: ParticleFieldProps) {
   // GPU resources are created once per particle count and never reallocated.
@@ -81,8 +81,8 @@ export default function ParticleField({
           uPointer: { value: new THREE.Vector2(0, 0) },
           uRepel: { value: 1 },
           uPixelRatio: { value: 1 },
-          uColorA: { value: new THREE.Color('#818cf8') },
-          uColorB: { value: new THREE.Color('#22d3ee') },
+          uColorA: { value: new THREE.Color('#ece6da') },
+          uColorB: { value: new THREE.Color('#f0652a') },
           uDim: { value: 1 },
         },
         transparent: true,

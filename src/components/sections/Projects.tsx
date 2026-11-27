@@ -156,10 +156,10 @@ function Tunnel({ onOpen }: { onOpen: (p: ProjectMeta) => void }) {
                             aria-label={t(`cat${c + 1}`)}
                             aria-current={ci === active ? 'step' : undefined}
                             className={`group relative h-3 w-3 rounded-full transition-[background-color,box-shadow] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-particle-b)] ${
-                                ci === active ? 'bg-foreground shadow-[0_0_0_5px_rgb(237_233_254/0.15)]' : 'bg-foreground/35 hover:bg-foreground/70'
+                                ci === active ? 'bg-foreground shadow-[0_0_0_5px_rgb(236_230_218/0.15)]' : 'bg-foreground/35 hover:bg-foreground/70'
                             }`}
                         >
-                            <span className="pointer-events-none absolute right-6 top-1/2 -translate-y-1/2 translate-x-1 whitespace-nowrap rounded-full border border-foreground/25 bg-[#0d0a24]/90 px-3 py-1.5 text-xs text-foreground opacity-0 transition-[opacity,translate] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
+                            <span className="pointer-events-none absolute right-6 top-1/2 -translate-y-1/2 translate-x-1 whitespace-nowrap rounded-full border border-foreground/25 bg-[#151412]/90 px-3 py-1.5 text-xs text-foreground opacity-0 transition-[opacity,translate] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
                                 {t(`cat${c + 1}`)}
                             </span>
                         </button>
@@ -194,17 +194,17 @@ function TunnelCard({ item, camera, onOpen }: { item: Placed; camera: MotionValu
                 onClick={() => onOpen(project)}
                 aria-label={title}
                 style={{ x: '-50%', y: '-50%', z, opacity, visibility }}
-                className="group relative block aspect-[16/10] w-[var(--card)] overflow-hidden rounded-xl border border-foreground/20 bg-[#0d0a24] text-left shadow-[0_30px_80px_rgb(0_0_0/0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-particle-b)]"
+                className="group relative block aspect-[16/10] w-[var(--card)] overflow-hidden rounded-xl border border-foreground/20 bg-[#151412] text-left shadow-[0_30px_80px_rgb(0_0_0/0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-particle-b)]"
             >
                 {project.image ? (
                     <Image src={project.image} alt="" fill sizes="22rem" className="object-cover object-left-top" />
                 ) : (
-                    <span className="flex h-full flex-col justify-between bg-[radial-gradient(120%_90%_at_100%_0%,rgb(139_156_255/0.4),transparent_60%)] p-4 md:p-6">
+                    <span className="flex h-full flex-col justify-between bg-muted p-4 md:p-6">
                         <span className="font-[family-name:var(--font-display)] text-base font-bold leading-tight md:text-2xl">{title}</span>
                         <span className="font-[family-name:var(--font-mono)] text-[0.65rem] text-foreground/70 md:text-xs">{project.tags.join(' / ')}</span>
                     </span>
                 )}
-                <span className="absolute inset-x-0 bottom-0 translate-y-full bg-[#0d0a24]/90 px-3 py-2 text-xs font-semibold text-foreground transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0">
+                <span className="absolute inset-x-0 bottom-0 translate-y-full bg-[#151412]/90 px-3 py-2 text-xs font-semibold text-foreground transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0">
                     {title} <span className="text-muted-foreground">· {project.year}</span>
                 </span>
             </m.button>
@@ -228,7 +228,7 @@ function ProjectsGrid({ onOpen }: { onOpen: (p: ProjectMeta) => void }) {
                             .map((p) => (
                                 <li key={p.slug}>
                                     <button type="button" onClick={() => onOpen(p)} aria-label={t(p.titleKey)} className="block w-full text-left">
-                                        <span className="relative block aspect-[16/10] overflow-hidden rounded-xl border border-foreground/15 bg-[#0d0a24]">
+                                        <span className="relative block aspect-[16/10] overflow-hidden rounded-xl border border-foreground/15 bg-[#151412]">
                                             {p.image ? <Image src={p.image} alt="" fill sizes="(min-width:1024px) 30vw, 100vw" className="object-cover object-left-top" /> : null}
                                         </span>
                                         <span className="mt-3 block font-semibold">{t(p.titleKey)}</span>

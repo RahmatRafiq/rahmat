@@ -45,7 +45,7 @@ export default function RevealLines({ lines, as: Tag = 'p', className = '', labe
 
 const toneClass = (tone: RevealLine['tone']) =>
     tone === 'outline'
-        ? 'text-transparent [-webkit-text-stroke:2px_rgb(241_239_247/0.7)]'
+        ? 'text-transparent [-webkit-text-stroke:2px_rgb(236_230_218/0.7)]'
         : tone === 'accent'
           ? 'text-[var(--color-particle-a)]'
           : 'text-foreground';

@@ -94,7 +94,7 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                 <div className="grid gap-4 lg:col-span-8 lg:border-l lg:border-foreground/15 lg:pl-5">
                     {images.length > 0 ? (
                         images.map((src, i) => (
-                            <figure key={src} className="m-0 overflow-hidden bg-[#0d0a24]">
+                            <figure key={src} className="m-0 overflow-hidden bg-[#151412]">
                                 <Image
                                     src={src}
                                     alt={i === 0 ? title : `${title} — ${i + 1}`}
@@ -107,7 +107,7 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                             </figure>
                         ))
                     ) : (
-                        <div className="flex aspect-[16/10] flex-col justify-between bg-[#0d0a24] bg-[radial-gradient(120%_90%_at_100%_0%,rgb(139_156_255/0.35),transparent_60%)] p-8 md:p-12">
+                        <div className="flex aspect-[16/10] flex-col justify-between bg-muted p-8 md:p-12">
                             {Icon ? <Icon className="h-10 w-10 text-[var(--color-particle-b)]" aria-hidden="true" /> : <span />}
                             <span className="font-[family-name:var(--font-mono)] text-sm text-foreground/70">{project.tags.join(' / ')}</span>
                         </div>
@@ -145,7 +145,7 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                 <span className="font-[family-name:var(--font-display)] text-[clamp(3.5rem,9vw,10rem)] font-extrabold uppercase leading-[0.86] transition-colors [font-stretch:75%] group-hover:text-[var(--color-particle-a)] md:col-span-7">
                     {t(next.titleKey)}
                 </span>
-                <span className="relative block aspect-[1400/1095] overflow-hidden bg-[#0d0a24] md:col-span-4 md:col-start-9">
+                <span className="relative block aspect-[1400/1095] overflow-hidden bg-[#151412] md:col-span-4 md:col-start-9">
                     {next.image ? (
                         <Image
                             src={next.image}
@@ -155,7 +155,7 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                             className="object-cover object-left-top transition-transform duration-[900ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.04] motion-reduce:transition-none"
                         />
                     ) : (
-                        <span className="flex h-full items-end bg-[radial-gradient(120%_90%_at_100%_0%,rgb(139_156_255/0.35),transparent_60%)] p-6 font-[family-name:var(--font-mono)] text-sm text-foreground/70">
+                        <span className="flex h-full items-end bg-muted p-6 font-[family-name:var(--font-mono)] text-sm text-foreground/70">
                             {next.tags.join(' / ')}
                         </span>
                     )}

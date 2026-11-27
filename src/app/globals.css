@@ -12,34 +12,33 @@ html {
 }
 
 @theme {
-  /* Night ink, taken from the particle world rather than a framework palette:
-     sea-glass for action and state, periwinkle as the quiet second colour,
-     lavender greys for secondary text. All component colours flow from here. */
-  --color-background: #060311;
-  --color-foreground: #f1eff7;
+  /* Solid colours only: warm black, bone white, and one persimmon accent for
+     action and state. No gradients, no second hue. Everything flows from here. */
+  --color-background: #0d0c0b;
+  --color-foreground: #ece6da;
 
-  --color-primary: #7fe3cf;
-  --color-primary-foreground: #04120f;
+  --color-primary: #f0652a;
+  --color-primary-foreground: #0d0c0b;
 
-  --color-secondary: #0c0a1d;
-  --color-secondary-foreground: #f1eff7;
+  --color-secondary: #151412;
+  --color-secondary-foreground: #ece6da;
 
-  --color-muted: #15122b;
-  --color-muted-foreground: #a19db8;
+  --color-muted: #1c1a17;
+  --color-muted-foreground: #9b958a;
 
-  --color-accent: #a9b4ff;
-  --color-accent-foreground: #0a0820;
+  --color-accent: #f0652a;
+  --color-accent-foreground: #0d0c0b;
 
-  --color-border: #221e3d;
+  --color-border: #2a2724;
 
   /* Particle field colours (read by WorldCanvas; hex/rgb only, three.js
-     cannot parse oklch). Periwinkle into sea-glass. */
-  --color-particle-a: #8b9cff;
-  --color-particle-b: #7fe3cf;
+     cannot parse oklch). Bone into persimmon. */
+  --color-particle-a: #ece6da;
+  --color-particle-b: #f0652a;
 
   /* Panel behind text that sits over the particle field: opaque enough that
      text contrast never depends on what the particles are doing. */
-  --color-surface: rgb(11 9 32 / 0.88);
+  --color-surface: rgb(21 20 18 / 0.9);
 
   --font-sans: var(--font-body), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-display: var(--font-display-face), var(--font-body), system-ui, sans-serif;
@@ -129,10 +128,7 @@ html {
 
 /* Shown when no canvas runs (no WebGL, weak device, project pages). */
 @utility world-fallback {
-  background:
-    radial-gradient(60% 45% at 50% 20%, rgb(139 156 255 / 0.16), transparent 70%),
-    radial-gradient(40% 35% at 85% 70%, rgb(127 227 207 / 0.08), transparent 70%),
-    var(--color-background);
+  background: var(--color-background);
 }
 
 /* Content surface over the particles. */

@@ -107,7 +107,7 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                             </figure>
                         ))
                     ) : (
-                        <div className="flex aspect-[16/10] flex-col justify-between bg-[#0d0a24] bg-[radial-gradient(120%_90%_at_100%_0%,rgb(91_95_240/0.35),transparent_60%)] p-8 md:p-12">
+                        <div className="flex aspect-[16/10] flex-col justify-between bg-[#0d0a24] bg-[radial-gradient(120%_90%_at_100%_0%,rgb(139_156_255/0.35),transparent_60%)] p-8 md:p-12">
                             {Icon ? <Icon className="h-10 w-10 text-[var(--color-particle-b)]" aria-hidden="true" /> : <span />}
                             <span className="font-[family-name:var(--font-mono)] text-sm text-foreground/70">{project.tags.join(' / ')}</span>
                         </div>
@@ -155,7 +155,7 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                             className="object-cover object-left-top transition-transform duration-[900ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.04] motion-reduce:transition-none"
                         />
                     ) : (
-                        <span className="flex h-full items-end bg-[radial-gradient(120%_90%_at_100%_0%,rgb(91_95_240/0.35),transparent_60%)] p-6 font-[family-name:var(--font-mono)] text-sm text-foreground/70">
+                        <span className="flex h-full items-end bg-[radial-gradient(120%_90%_at_100%_0%,rgb(139_156_255/0.35),transparent_60%)] p-6 font-[family-name:var(--font-mono)] text-sm text-foreground/70">
                             {next.tags.join(' / ')}
                         </span>
                     )}

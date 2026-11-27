@@ -120,7 +120,7 @@ function Tunnel({ onOpen }: { onOpen: (p: ProjectMeta) => void }) {
                 {/* Centre title: section name first, then the current category. */}
                 <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-6">
                     <div key={active} className="max-w-[min(92vw,1100px)] text-center motion-safe:animate-fade-in">
-                        <p className="bg-[radial-gradient(76%_95%_at_0%_100%,#ffffff_0%,#c7d2fe_100%)] bg-clip-text font-[family-name:var(--font-display)] text-[clamp(2.75rem,8.5vw,8.5rem)] font-bold uppercase leading-[0.9] tracking-[-0.04em] text-transparent [text-wrap:balance]">
+                        <p className="font-[family-name:var(--font-display)] text-[clamp(2.75rem,8.5vw,8.5rem)] font-bold uppercase leading-[0.9] tracking-[-0.04em] text-foreground [text-wrap:balance]">
                             {active >= 0 ? t(`cat${CATS[active] + 1}`) : t('title')}
                         </p>
                         <p className="mt-5 text-sm text-foreground/75 md:text-lg">
@@ -199,7 +199,7 @@ function TunnelCard({ item, camera, onOpen }: { item: Placed; camera: MotionValu
                 {project.image ? (
                     <Image src={project.image} alt="" fill sizes="22rem" className="object-cover object-left-top" />
                 ) : (
-                    <span className="flex h-full flex-col justify-between bg-[radial-gradient(120%_90%_at_100%_0%,rgb(91_95_240/0.4),transparent_60%)] p-4 md:p-6">
+                    <span className="flex h-full flex-col justify-between bg-[radial-gradient(120%_90%_at_100%_0%,rgb(139_156_255/0.4),transparent_60%)] p-4 md:p-6">
                         <span className="font-[family-name:var(--font-display)] text-base font-bold leading-tight md:text-2xl">{title}</span>
                         <span className="font-[family-name:var(--font-mono)] text-[0.65rem] text-foreground/70 md:text-xs">{project.tags.join(' / ')}</span>
                     </span>

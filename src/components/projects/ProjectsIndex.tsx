@@ -78,7 +78,7 @@ export default function ProjectsIndex() {
                                         />
                                     ) : (
                                         // No screenshot: a typographic cover instead of an empty box.
-                                        <span className="flex h-full flex-col justify-between bg-[radial-gradient(120%_90%_at_100%_0%,rgb(91_95_240/0.35),transparent_60%)] p-8 md:p-10">
+                                        <span className="flex h-full flex-col justify-between bg-[radial-gradient(120%_90%_at_100%_0%,rgb(139_156_255/0.35),transparent_60%)] p-8 md:p-10">
                                             {Icon ? <Icon className="h-9 w-9 text-[var(--color-particle-b)]" aria-hidden="true" /> : <span />}
                                             <span>
                                                 <span className="block font-[family-name:var(--font-display)] text-[clamp(2.5rem,5vw,4.5rem)] font-extrabold uppercase leading-[0.86] [font-stretch:75%]">

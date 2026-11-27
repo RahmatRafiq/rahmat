@@ -153,7 +153,11 @@
         "allWork": "All work",
         "viewAll": "View all",
         "backToPortfolio": "Portfolio",
-        "moreOnGithub": "More on GitHub"
+        "moreOnGithub": "More on GitHub",
+        "metaCategory": "Category",
+        "metaYear": "Year",
+        "metaStack": "Stack",
+        "nextProject": "Next project"
     },
     "Contact": {
         "title1": "Let’s talk.",

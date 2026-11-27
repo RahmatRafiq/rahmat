@@ -153,7 +153,11 @@
         "allWork": "Semua karya",
         "viewAll": "Lihat semua",
         "backToPortfolio": "Portofolio",
-        "moreOnGithub": "Lainnya di GitHub"
+        "moreOnGithub": "Lainnya di GitHub",
+        "metaCategory": "Kategori",
+        "metaYear": "Tahun",
+        "metaStack": "Stack",
+        "nextProject": "Proyek berikutnya"
     },
     "Contact": {
         "title1": "Mari bicara.",

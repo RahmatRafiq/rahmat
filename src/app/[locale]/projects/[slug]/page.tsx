@@ -1,12 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { ArrowLeft } from 'lucide-react';
-import { Link } from '../../../../i18n/routing';
 import { routing } from '../../../../i18n/routing';
 import { siteConfig } from '../../../../config/site';
 import { getProjectBySlug, getAllSlugs } from '../../../../data/projects';
-import ProjectDetail from '../../../../components/projects/ProjectDetail';
+import ProjectCase from '../../../../components/projects/ProjectCase';
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -80,20 +78,9 @@ export default async function ProjectPage({ params }: { params: Params }) {
     const project = getProjectBySlug(slug);
     if (!project) notFound();
 
-    const t = await getTranslations({ locale, namespace: 'Projects' });
-
     return (
-        <div className="min-h-screen relative pt-28 md:pt-32">
-            <Link
-                href="/projects"
-                className="relative z-10 ml-6 md:ml-12 mb-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full panel text-sm font-semibold text-foreground hover:border-foreground/40 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-particle-b)]"
-            >
-                <ArrowLeft size={16} />
-                {t('backToProjects')}
-            </Link>
-            <div className="max-w-7xl mx-auto">
-                <ProjectDetail project={project} variant="page" />
-            </div>
+        <div className="relative min-h-screen pt-28 pb-16 md:pt-36">
+            <ProjectCase project={project} />
         </div>
     );
 }

@@ -11,7 +11,7 @@ import { Link } from '../../i18n/routing';
 import { PROJECT_ICONS, type ProjectMeta } from '../../data/projects';
 
 /** Icon-only share button: copies the project's full-page URL to the clipboard. */
-function ShareIconButton({ slug, copiedLabel }: { slug: string; copiedLabel: string }) {
+export function ShareIconButton({ slug, copiedLabel }: { slug: string; copiedLabel: string }) {
     const locale = useLocale();
     const [copied, setCopied] = React.useState(false);
 
@@ -121,7 +121,7 @@ function IconActionLinks({ project }: { project: ProjectMeta }) {
 }
 
 /** Markdown renderer styled for the dark theme (paragraphs, bullet lists, bold). */
-function MarkdownDescription({ markdown, size }: { markdown: string; size: 'panel' | 'page' }) {
+export function MarkdownDescription({ markdown, size }: { markdown: string; size: 'panel' | 'page' }) {
     const base = size === 'page' ? 'text-lg md:text-xl' : 'text-sm';
     return (
         <div className={cn('flex flex-col gap-5 text-muted-foreground font-medium leading-[1.7]', base)}>

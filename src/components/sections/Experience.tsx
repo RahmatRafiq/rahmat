@@ -127,11 +127,12 @@ export default function Experience() {
     }));
 
     return (
-        <section id="experience" className="w-full py-20 md:py-32 relative overflow-hidden">
+        <section id="experience" data-world-section="experience" className="w-full py-20 md:py-32 relative overflow-hidden">
             <div className="px-6 md:px-16 lg:px-24 max-w-[1800px] mx-auto">
-                <div className="mb-16 md:mb-24 flex flex-col items-center md:items-start w-full max-w-[1600px] mx-auto">
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 md:mb-8 tracking-tight text-center md:text-left w-full leading-[1.05]">{t('title')}</h2>
-                    <p className="text-lg md:text-xl text-muted-foreground max-w-3xl font-medium leading-relaxed text-center md:text-left">
+                <div className="mb-16 md:mb-24 flex flex-col items-start w-full max-w-[1600px] mx-auto">
+                    <p className="section-index mb-5" aria-hidden="true">(01)</p>
+                    <h2 className="display-title mb-8 max-w-[16ch]">{t('title')}</h2>
+                    <p className="text-lg md:text-xl text-muted-foreground max-w-[56ch] leading-relaxed">
                         {t('subtitle', { duration: durationText })}
                     </p>
                 </div>

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { MorphBuffers } from './morphBuffers'
@@ -9,6 +9,27 @@ import { mulberry32 } from './shapes'
 import { worldState } from './worldState'
 
 const SEED_SALT = 0x5eed
+
+/**
+ * Where the field sits for each section (SECTION_ORDER index): x/y offset in
+ * world units, uniform scale, and brightness. Hero is the centrepiece; later
+ * sections move the field right (desktop) or dim it behind content (mobile)
+ * so text stays readable. Flat arrays: read per frame without allocating.
+ */
+//                  hero   exp    proj   skills arch   stats  contact
+const WIDE_X = [0.0, 0.95, 0.95, 0.95, 0.95, 0.95, 0.0]
+const WIDE_Y = [0.32, 0.0, 0.0, 0.0, 0.0, 0.0, 0.05]
+const WIDE_S = [1.25, 0.8, 0.8, 0.8, 0.8, 0.8, 1.0]
+const WIDE_DIM = [1.0, 0.75, 0.75, 0.75, 0.75, 0.75, 0.85]
+const NARROW_X = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+const NARROW_Y = [0.55, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+const NARROW_S = [0.8, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85]
+const NARROW_DIM = [1.0, 0.4, 0.4, 0.4, 0.4, 0.4, 0.5]
+const WIDE_MIN_ASPECT = 1.1
+
+function ease(t: number) {
+  return t * t * (3 - 2 * t)
+}
 
 export type ParticleFieldProps = {
   /** Shapes ordered by SECTION_ORDER index; each has length count * 3. */
@@ -62,6 +83,7 @@ export default function ParticleField({
           uPixelRatio: { value: 1 },
           uColorA: { value: new THREE.Color('#818cf8') },
           uColorB: { value: new THREE.Color('#22d3ee') },
+          uDim: { value: 1 },
         },
         transparent: true,
         depthWrite: false,
@@ -102,6 +124,8 @@ export default function ParticleField({
     [geometry, material],
   )
 
+  const pointsRef = useRef<THREE.Points>(null)
+
   useFrame((state) => {
     if (worldState.paused) return
     if (sync.buffers.sync(worldState.from, worldState.to, shapes)) {
@@ -118,7 +142,27 @@ export default function ParticleField({
       animate ? worldState.pointerY : 0,
     )
     u.uPixelRatio.value = state.gl.getPixelRatio()
+
+    // Section layout: interpolate placement between the two active sections.
+    const pts = pointsRef.current
+    if (pts) {
+      const wide = state.size.width / Math.max(1, state.size.height) >= WIDE_MIN_ASPECT
+      const X = wide ? WIDE_X : NARROW_X
+      const Y = wide ? WIDE_Y : NARROW_Y
+      const S = wide ? WIDE_S : NARROW_S
+      const D = wide ? WIDE_DIM : NARROW_DIM
+      const a = worldState.from
+      const b = worldState.to
+      const k = ease(worldState.t)
+      pts.position.set(X[a] + (X[b] - X[a]) * k, Y[a] + (Y[b] - Y[a]) * k, 0)
+      pts.scale.setScalar(S[a] + (S[b] - S[a]) * k)
+      u.uDim.value = D[a] + (D[b] - D[a]) * k
+      // Gentle parallax toward the cursor (off under reduced motion).
+      const tilt = animate ? 0.12 : 0
+      pts.rotation.y += (worldState.pointerX * tilt - pts.rotation.y) * 0.05
+      pts.rotation.x += (-worldState.pointerY * tilt * 0.5 - pts.rotation.x) * 0.05
+    }
   })
 
-  return <points geometry={geometry} material={material} frustumCulled={false} />
+  return <points ref={pointsRef} geometry={geometry} material={material} frustumCulled={false} />
 }

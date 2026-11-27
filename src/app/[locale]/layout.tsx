@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, Bricolage_Grotesque, Geist_Mono } from "next/font/google";
 import "../globals.css";
 import Layout from "../../components/Layout";
 import { NextIntlClientProvider } from 'next-intl';
@@ -13,6 +13,20 @@ import SmoothScroll from "../../components/SmoothScroll";
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   display: 'swap',
+  variable: '--font-body',
+});
+
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  display: 'swap',
+  variable: '--font-display-face',
+});
+
+const mono = Geist_Mono({
+  subsets: ["latin"],
+  display: 'swap',
+  variable: '--font-mono-face',
+  weight: ['400', '500'],
 });
 
 const appUrl = siteConfig.url;
@@ -106,8 +120,8 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang={locale} className="scroll-smooth">
-      <body className={`${jakarta.className} antialiased selection:bg-primary/30`}>
+    <html lang={locale} className={`${jakarta.variable} ${display.variable} ${mono.variable}`}>
+      <body className={`font-sans antialiased world-fallback selection:bg-primary/30`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

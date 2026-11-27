@@ -180,6 +180,16 @@ export default function WorldCanvas({ tier: initialTier, onTier, onRenderer }: W
     return () => window.clearInterval(id)
   }, [paused, shapes, sampler])
 
+  // Lets CSS hide static stand-ins (e.g. the hero name) once particles draw.
+  useEffect(() => {
+    if (!shapes) return
+    const root = document.documentElement
+    root.dataset.world = 'on'
+    return () => {
+      delete root.dataset.world
+    }
+  }, [shapes])
+
   if (!shapes) return null
 
   const cfg = TIERS[tier]

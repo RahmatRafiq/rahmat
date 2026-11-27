@@ -54,6 +54,7 @@ void main() {
 export const particlesFragment = /* glsl */ `
 uniform vec3 uColorA;
 uniform vec3 uColorB;
+uniform float uDim;
 
 varying float vMix;
 varying float vSeed;
@@ -62,9 +63,9 @@ void main() {
   vec2 c = gl_PointCoord - 0.5;
   float r2 = dot(c, c);
   if (r2 > 0.25) discard;
-  float alpha = smoothstep(0.25, 0.0, r2);
+  float alpha = 1.0 - smoothstep(0.0, 0.25, r2);
   vec3 color = mix(uColorA, uColorB, clamp(vSeed * 0.7 + vMix * 0.3, 0.0, 1.0));
-  gl_FragColor = vec4(color, alpha * 0.85);
+  gl_FragColor = vec4(color * uDim, alpha * 0.85 * uDim);
   // Uniform colors are linear (ColorManagement); encode to the current output
   // target: sRGB for the canvas, linear (no-op) for a postprocessing target.
   #include <colorspace_fragment>

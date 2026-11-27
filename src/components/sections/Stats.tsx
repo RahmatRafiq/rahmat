@@ -99,12 +99,13 @@ export default function Stats() {
         : chartData.map(h => (h / 100 * 8).toFixed(1));
 
     return (
-        <section id="stats" className="w-full py-32 relative overflow-hidden">
+        <section id="stats" data-world-section="stats" className="w-full py-32 relative overflow-hidden">
             <div className="px-6 md:px-16 lg:px-24 max-w-[1800px] mx-auto">
                 {/* Header */}
                 <div className="mb-16 md:mb-24 max-w-[1600px] mx-auto">
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-8 tracking-tight leading-[1.05]">{t('title')}</h2>
-                    <p className="text-lg md:text-xl text-muted-foreground max-w-3xl font-medium leading-relaxed">
+                    <p className="section-index mb-5" aria-hidden="true">(05)</p>
+                    <h2 className="display-title mb-8 max-w-[16ch]">{t('title')}</h2>
+                    <p className="text-lg md:text-xl text-muted-foreground max-w-[56ch] leading-relaxed">
                         {t('description')}
                     </p>
                 </div>

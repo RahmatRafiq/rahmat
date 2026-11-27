@@ -1,123 +1,77 @@
 'use client';
 
-import React, { useRef } from 'react';
-import { ArrowRight, Terminal, Database, Code } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { m, useScroll, useTransform } from 'framer-motion';
-import { InfiniteMovingCards } from '../ui/infinite-moving-cards';
+import { siteConfig } from '../../config/site';
 
+/**
+ * The particle field spells the name in the upper half of this section
+ * (see ParticleField layout, hero row). The DOM keeps that area clear and
+ * anchors the headline and actions at the bottom, so nothing competes with
+ * the particles and the text never sits on top of them.
+ */
 export default function Hero() {
     const t = useTranslations('Hero');
-    const containerRef = useRef<HTMLElement>(null);
-
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start start", "end start"]
-    });
-
-    const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-    const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.9]);
 
     return (
         <section
             id="about"
-            ref={containerRef}
-            className="relative min-h-screen flex flex-col items-center justify-center pt-28 md:pt-32 pb-20 overflow-hidden w-full"
+            data-world-section="hero"
+            className="relative min-h-[100svh] w-full flex flex-col justify-end pt-28 pb-14 md:pb-20"
             aria-label="Introduction"
         >
-            {/* Background Decorative Elements — static (no framer motion values).
-                These are purely decorative; keeping them as plain divs avoids the
-                SSR→hydration transform jump that framer caused, which Lighthouse
-                counted as CLS. */}
-            <div
-                className="absolute top-20 left-1/4 w-[300px] h-[300px] md:w-[500px] md:h-[500px] bg-primary/20 rounded-full blur-[80px] md:blur-[120px] -z-10"
-                aria-hidden="true"
-            />
-            <div
-                className="absolute bottom-20 right-1/4 w-[350px] h-[350px] md:w-[600px] md:h-[600px] bg-primary/10 rounded-full blur-[100px] md:blur-[150px] -z-10"
-                aria-hidden="true"
-            />
+            {/* Reserved stage for the particle name; static fallback when no WebGL. */}
+            <div className="pointer-events-none absolute inset-x-0 top-[18%] flex justify-center" aria-hidden="true">
+                <span className="in-data-[world=on]:invisible font-[family-name:var(--font-display)] font-bold tracking-[-0.04em] text-[18vw] leading-none text-foreground/[0.06] select-none">
+                    {siteConfig.name}
+                </span>
+            </div>
 
-            <m.div
-                style={{ scale, opacity }}
-                className="w-full px-6 md:px-16 lg:px-24 max-w-[1600px] mx-auto text-center z-10"
-            >
-                {/* Profile image with subtle float */}
-                <div className="relative mb-12 inline-block animate-float">
-                    <div className="absolute inset-0 bg-primary/40 blur-[60px] animate-pulse-slow rounded-full" aria-hidden="true" />
-                    <div className="relative w-28 h-28 md:w-44 md:h-44 rounded-full border-2 border-border p-2 glass-premium overflow-hidden">
+            <div className="relative w-full max-w-[1500px] mx-auto px-6 md:px-12 lg:px-16 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+                <div>
+                    <p className="mb-5 flex items-center gap-3 text-sm text-muted-foreground">
+                        <span className="relative flex h-2 w-2" aria-hidden="true">
+                            <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--color-particle-b)] opacity-60 motion-safe:animate-ping" />
+                            <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--color-particle-b)]" />
+                        </span>
+                        <span>{siteConfig.fullName}</span>
+                        <span className="text-foreground/30" aria-hidden="true">/</span>
+                        <span>{t('available')}</span>
+                    </p>
+                    <h1 className="font-[family-name:var(--font-display)] font-bold text-[clamp(2.4rem,5.6vw,5rem)] leading-[0.98] tracking-[-0.035em] max-w-[16ch]">
+                        {t('title_crafting')} {t('title_scalable')} {t('title_seamless')}
+                    </h1>
+                </div>
+
+                <div className="lg:pb-2">
+                    <div className="flex items-start gap-4 mb-8">
                         <Image
                             src="/rahmat.png"
-                            alt="Rahmat's Profile Picture"
-                            width={176}
-                            height={176}
+                            alt={t('profile_picture_alt')}
+                            width={56}
+                            height={56}
                             priority
-                            className="w-full h-full rounded-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                            className="h-14 w-14 shrink-0 rounded-full object-cover border border-border"
                         />
+                        <p className="text-base md:text-lg leading-relaxed text-muted-foreground max-w-[42ch]">
+                            {t('subtitle')}
+                        </p>
                     </div>
-                </div>
-
-                <div
-                    className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-secondary border border-border text-[10px] md:text-[11px] font-bold tracking-widest uppercase text-primary mb-8 md:mb-10"
-                >
-                    <span className="relative flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-                    </span>
-                    <span>{t('available')}</span>
-                </div>
-
-                {/* Massive Typography Headline */}
-                <h1 className="text-3xl sm:text-4xl md:text-massive mb-5 md:mb-6 tracking-tight leading-[1.2]">
-                    {t('title_crafting')} <br />
-                    <span className="text-gradient">{t('title_scalable')}</span> <br />
-                    {t('title_seamless')}
-                </h1>
-
-                <p className="text-lg md:text-2xl text-muted-foreground max-w-2xl mx-auto mb-10 md:mb-12 leading-tight font-medium px-4 md:px-0">
-                    {t.rich('subtitle', { b: (chunks) => <span className="text-foreground font-extrabold">{chunks}</span> })}
-                </p>
-
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-6">
-                    <Link
-                        href="#projects"
-                        className="w-full sm:w-auto group relative px-10 py-4 bg-primary text-primary-foreground rounded-md font-bold overflow-hidden transition-all hover:scale-105 active:scale-95"
-                    >
-                        <span className="relative z-10 flex items-center justify-center">
+                    <div className="flex flex-col sm:flex-row gap-3">
+                        <Link
+                            href="#projects"
+                            className="inline-flex items-center justify-center rounded-full px-7 py-3.5 bg-foreground text-background font-semibold transition-colors hover:bg-[var(--color-particle-a)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-particle-b)]"
+                        >
                             {t('viewWork')}
-                            <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
-                        </span>
-                        <div className="absolute inset-0 bg-gradient-to-r from-primary to-primary opacity-0 group-hover:opacity-100 transition-opacity" />
-                    </Link>
-                    <Link
-                        href="#contact"
-                        className="w-full sm:w-auto px-10 py-4 glass-premium text-foreground rounded-md font-bold border border-border hover:bg-secondary transition-all hover:scale-105 active:scale-95"
-                    >
-                        {t('getInTouch')}
-                    </Link>
-                </div>
-            </m.div>
-
-            {/* Tech Tags - Now part of flow on desktop to avoid overlap */}
-            <div className="hidden lg:block w-full px-6 md:px-16 lg:px-24 max-w-[1600px] mx-auto mt-20">
-                <div className="border-t border-border pt-12">
-                    <InfiniteMovingCards
-                        items={[
-                            { icon: Terminal, title: t('feature1_title'), desc: t('feature1_desc') },
-                            { icon: Code, title: t('feature2_title'), desc: t('feature2_desc') },
-                            { icon: Database, title: t('feature3_title'), desc: t('feature3_desc') },
-                        ].map((item, i) => (
-                            <div key={i} className="flex flex-col items-start min-w-[300px]">
-                                <item.icon className="w-5 h-5 text-primary mb-4" />
-                                <h2 className="font-bold text-sm mb-1 uppercase tracking-widest text-foreground">{item.title}</h2>
-                                <p className="text-[11px] text-muted-foreground font-medium leading-relaxed max-w-[250px]">{item.desc}</p>
-                            </div>
-                        ))}
-                        direction="left"
-                        speed="slow"
-                    />
+                        </Link>
+                        <Link
+                            href="#contact"
+                            className="inline-flex items-center justify-center rounded-full px-7 py-3.5 border border-foreground/25 text-foreground font-semibold transition-colors hover:border-foreground/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-particle-b)]"
+                        >
+                            {t('getInTouch')}
+                        </Link>
+                    </div>
                 </div>
             </div>
         </section>

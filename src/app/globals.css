@@ -30,7 +30,18 @@ html {
 
   --color-border: #1e1e3f;
 
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  /* Particle field colours (read by WorldCanvas; hex/rgb only, three.js
+     cannot parse oklch). Periwinkle into sea-glass. */
+  --color-particle-a: #8b9cff;
+  --color-particle-b: #5eead4;
+
+  /* Panel behind text that sits over the particle field: opaque enough that
+     text contrast never depends on what the particles are doing. */
+  --color-surface: rgb(11 9 32 / 0.88);
+
+  --font-sans: var(--font-body), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, monospace;
 
   --animate-fade-in-up: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-scale-fade: scale-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -147,4 +158,37 @@ html {
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* --- Particle-world layer ------------------------------------------------ */
+
+/* Shown when no canvas runs (no WebGL, weak device, project pages). */
+@utility world-fallback {
+  background:
+    radial-gradient(60% 45% at 50% 20%, rgb(139 156 255 / 0.16), transparent 70%),
+    radial-gradient(40% 35% at 85% 70%, rgb(94 234 212 / 0.08), transparent 70%),
+    var(--color-background);
+}
+
+/* Content surface over the particles. */
+@utility panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+/* Section index, e.g. (02): numbered because sections follow the nav order. */
+@utility section-index {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  color: var(--color-particle-b);
+}
+
+/* Display type for section titles. */
+@utility display-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 6.5vw, 5.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
 }

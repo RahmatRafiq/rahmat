@@ -100,14 +100,32 @@ export default function Navbar() {
     const handleNavClick = useCallback(
         (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
             if (!href.startsWith('#')) return;
+            // On other pages (a project, all work) the link itself goes home
+            // to that section; the effect below lines it up on arrival.
+            if (pathname !== '/') {
+                setIsOpen(false);
+                return;
+            }
             e.preventDefault();
             setIsOpen(false);
             scrollToSection(href);
             // Keep the URL hash shareable without a native jump.
             history.replaceState(null, '', href);
         },
-        [scrollToSection]
+        [scrollToSection, pathname]
     );
+
+    // Arriving on the homepage with a section hash (from another page):
+    // align that section once the page has laid out.
+    useEffect(() => {
+        if (pathname !== '/' || !window.location.hash) return;
+        const hash = window.location.hash;
+        const timer = window.setTimeout(() => scrollToSection(hash), 300);
+        return () => window.clearTimeout(timer);
+    }, [pathname, scrollToSection]);
+
+    // Section links: a plain hash on the homepage, home plus hash elsewhere.
+    const sectionHref = (hash: string) => (pathname === '/' ? hash : `/${locale}${hash}`);
 
     const linkCls = 'px-4 py-2 rounded-full text-[12px] font-bold tracking-tight text-muted-foreground hover:text-foreground hover:bg-secondary active:bg-muted transition-all duration-200';
     const iconCls = 'p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary transition-all duration-200';
@@ -147,7 +165,7 @@ export default function Navbar() {
 
                     <div className="flex items-center gap-0.5">
                         {navLinks.map((link) => (
-                            <Link key={link.name} href={link.href} className={linkCls} onClick={(e) => handleNavClick(e, link.href)}>
+                            <Link key={link.name} href={sectionHref(link.href)} className={linkCls} onClick={(e) => handleNavClick(e, link.href)}>
                                 {link.name}
                             </Link>
                         ))}
@@ -246,7 +264,7 @@ export default function Navbar() {
                                     {navLinks.map((link) => (
                                         <Link
                                             key={link.name}
-                                            href={link.href}
+                                            href={sectionHref(link.href)}
                                             onClick={(e) => handleNavClick(e, link.href)}
                                             className="px-4 py-3 rounded-lg text-[13px] font-bold text-muted-foreground hover:text-foreground hover:bg-secondary transition-all flex items-center justify-between"
                                         >

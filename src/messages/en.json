@@ -223,8 +223,7 @@
         "seq5": "IMPLEMENT",
         "seq6": "VALIDATE",
         "seq7": "FIX / RETRY",
-        "seq8": "DELIVERY",
-        "footer": "Iterative Development Lifecycle"
+        "seq8": "DELIVERY"
     },
     "ModularVisual": {
         "title": "MODULAR LAYERS",

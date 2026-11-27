@@ -39,7 +39,7 @@ export default function DevFlowVisual() {
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     transition={{ delay: 0.5 + (idx * 0.1) }}
-                                    className="text-[7px] md:text-[8px] uppercase font-bold text-muted-foreground"
+                                    className="text-[9px] md:text-[10px] uppercase font-bold text-muted-foreground"
                                 >
                                     {actor.name}
                                 </m.span>
@@ -52,12 +52,12 @@ export default function DevFlowVisual() {
                     <div className="relative h-[240px] w-full mt-4">
                         {/* ALT Box for Design Feedback - Precise alignment */}
                         <div className="absolute top-[35px] left-[10.1%] bottom-[125px] right-[70.1%] border border-primary/20 bg-primary/5 rounded-lg z-0">
-                            <div className="absolute -top-2 left-1 bg-background/45 border border-primary/40 px-1 py-0.5 rounded text-[5px] font-bold text-primary uppercase">{t('loop')}</div>
+                            <div className="absolute -top-2 left-1 bg-background/45 border border-primary/40 px-1 py-0.5 rounded text-[8px] font-bold text-primary uppercase">{t('loop')}</div>
                         </div>
 
                         {/* ALT Box for Error Handling */}
                         <div className="absolute top-[145px] left-[50.1%] bottom-[45px] right-[10.1%] border border-danger/20 bg-danger/5 rounded-lg z-0">
-                            <div className="absolute -top-2 left-1 bg-background/45 border border-danger/40 px-1 py-0.5 rounded text-[5px] font-bold text-danger uppercase">{t('alt')}</div>
+                            <div className="absolute -top-2 left-1 bg-background/45 border border-danger/40 px-1 py-0.5 rounded text-[8px] font-bold text-danger uppercase">{t('alt')}</div>
                         </div>
 
                         {/* Flow: Client <-> Design */}
@@ -77,7 +77,6 @@ export default function DevFlowVisual() {
                 </div>
             </div>
 
-            <p className="text-[8px] text-center text-muted-foreground italic -mt-4 uppercase tracking-widest">{t('footer')}</p>
         </div>
     );
 }

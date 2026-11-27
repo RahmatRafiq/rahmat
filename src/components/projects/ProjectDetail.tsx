@@ -35,7 +35,7 @@ export function ShareIconButton({ slug, copiedLabel }: { slug: string; copiedLab
             onClick={handleShare}
             aria-label={copied ? copiedLabel : 'Share'}
             title={copied ? copiedLabel : 'Share'}
-            className={cn(iconBtn, copied ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400' : 'bg-secondary border-border text-foreground hover:bg-muted')}
+            className={cn(iconBtn, copied ? 'bg-success/15 border-success/30 text-success' : 'bg-secondary border-border text-foreground hover:bg-muted')}
         >
             {copied ? <Check size={18} /> : <Share2 size={18} />}
         </button>

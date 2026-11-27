@@ -72,7 +72,7 @@ export default function Stats() {
                     <h2 className="max-w-[8ch] font-[family-name:var(--font-display)] font-bold leading-[0.95] tracking-[-0.035em] text-[clamp(2.75rem,5.5vw,5.5rem)]">{t('built')}</h2>
                     {figures.some((f) => f.live) ? (
                         <p className="mt-8 flex items-center gap-2 text-sm text-muted-foreground">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-particle-b)]" aria-hidden="true" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-highlight" aria-hidden="true" />
                             {t('live')}
                         </p>
                     ) : null}
@@ -85,13 +85,13 @@ export default function Stats() {
                             i % 2 === 0 ? 'md:pt-[28svh]' : 'md:pb-[28svh]'
                         }`}
                     >
-                        <p className="mb-6 font-[family-name:var(--font-mono)] text-sm text-[var(--color-particle-b)]" aria-hidden="true">
+                        <p className="mb-6 font-[family-name:var(--font-mono)] text-sm text-highlight" aria-hidden="true">
                             {String(i + 1).padStart(2, '0')}
                         </p>
                         <p className="font-[family-name:var(--font-display)] font-bold tabular-nums leading-[0.8] tracking-[-0.05em] text-[clamp(6rem,15vw,13rem)]">
                             {f.value}
                         </p>
-                        {f.unit ? <p className="mt-3 text-xl font-semibold text-[var(--color-particle-b)]">{f.unit}</p> : null}
+                        {f.unit ? <p className="mt-3 text-xl font-semibold text-highlight">{f.unit}</p> : null}
                         <p className="mt-5 max-w-[20ch] text-lg leading-snug text-muted-foreground">{f.label}</p>
                     </div>
                 ))}

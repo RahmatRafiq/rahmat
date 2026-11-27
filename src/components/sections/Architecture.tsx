@@ -73,7 +73,7 @@ export default function Architecture() {
                     return (
                         <li
                             key={s.id}
-                            className="sticky top-0 h-[100svh] rounded-t-[28px] border border-b-0 border-foreground/15 bg-[#121110] md:rounded-t-[44px] shadow-[0_-30px_60px_rgb(0_0_0/0.55)]"
+                            className="sticky top-0 h-[100svh] rounded-t-[28px] border border-b-0 border-foreground/15 bg-background md:rounded-t-[44px] shadow-[0_-30px_60px_rgb(0_0_0/0.55)]"
                             style={{ zIndex: i + 1 }}
                             aria-current={i === active ? 'step' : undefined}
                         >
@@ -81,7 +81,7 @@ export default function Architecture() {
                                 {/* Compact header, so the diagram gets the screen. */}
                                 <div className="grid items-end gap-x-8 gap-y-2 md:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)]">
                                     <p className="flex items-baseline gap-2 font-[family-name:var(--font-display)] font-extrabold leading-[0.8] [font-stretch:75%]">
-                                        <span className="text-[clamp(2.5rem,4.5vw,4.5rem)] text-[var(--color-particle-b)]">{String(s.n).padStart(2, '0')}</span>
+                                        <span className="text-[clamp(2.5rem,4.5vw,4.5rem)] text-highlight">{String(s.n).padStart(2, '0')}</span>
                                         <span className="font-[family-name:var(--font-mono)] text-sm font-normal text-muted-foreground [font-stretch:100%]">/ 04</span>
                                     </p>
                                     <h3 className="font-[family-name:var(--font-display)] text-[clamp(1.75rem,3.2vw,3.25rem)] font-extrabold uppercase leading-[0.9] [font-stretch:75%]">

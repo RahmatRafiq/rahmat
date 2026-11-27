@@ -46,7 +46,7 @@ export default function Experience() {
                     }`}
                 >
                     <p className="mb-4 flex items-center gap-3 text-sm text-muted-foreground">
-                        <span className="font-[family-name:var(--font-mono)] text-[var(--color-particle-b)]">
+                        <span className="font-[family-name:var(--font-mono)] text-highlight">
                             {String(i + 1).padStart(2, '0')}
                         </span>
                         {job.period}
@@ -66,7 +66,7 @@ export default function Experience() {
                     <ul className="mt-6 space-y-3 text-sm leading-relaxed text-muted-foreground">
                         {job.description.map((d) => (
                             <li key={d} className="flex gap-3">
-                                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--color-particle-b)]" aria-hidden="true" />
+                                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-highlight" aria-hidden="true" />
                                 {d}
                             </li>
                         ))}

@@ -45,7 +45,7 @@ export default function Contact() {
 
                 {/* Terminal window */}
                 <div
-                    className="overflow-hidden rounded-xl border border-foreground/15 bg-[#121110]/90 shadow-[0_40px_100px_rgb(0_0_0/0.5)] backdrop-blur-sm"
+                    className="overflow-hidden rounded-xl border border-foreground/15 bg-card/90 shadow-[0_40px_100px_rgb(0_0_0/0.5)] backdrop-blur-sm"
                 >
                     <div className="flex items-center gap-2 border-b border-foreground/10 px-4 py-3">
                         <span className="h-3 w-3 rounded-full bg-[#ff5f57]/80" aria-hidden="true" />
@@ -71,11 +71,11 @@ export default function Contact() {
                                     <a
                                         href={l.href}
                                         {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                                        className="group grid grid-cols-[1.75rem_5.5rem_minmax(0,1fr)_auto] items-center gap-x-2 rounded-md py-1.5 transition-colors hover:bg-foreground/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-particle-b)] sm:grid-cols-[2rem_6.5rem_minmax(0,1fr)_auto]"
+                                        className="group grid grid-cols-[1.75rem_5.5rem_minmax(0,1fr)_auto] items-center gap-x-2 rounded-md py-1.5 transition-colors hover:bg-foreground/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-highlight sm:grid-cols-[2rem_6.5rem_minmax(0,1fr)_auto]"
                                     >
                                         <span className="text-muted-foreground">[{i + 1}]</span>
-                                        <span className="text-[var(--color-particle-b)]">{l.key}</span>
-                                        <span className="truncate text-foreground group-hover:text-[var(--color-particle-a)]">{l.label}</span>
+                                        <span className="text-highlight">{l.key}</span>
+                                        <span className="truncate text-foreground group-hover:text-accent">{l.label}</span>
                                         <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" aria-hidden="true" />
                                     </a>
                                 </li>
@@ -87,7 +87,7 @@ export default function Contact() {
                         </p>
                         <p className="flex items-center gap-2 text-foreground">
                             <span className="relative flex h-2 w-2" aria-hidden="true">
-                                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#28c840]" />
+                                <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
                             </span>
                             {t('available')} · {siteConfig.location}
                         </p>
@@ -95,7 +95,7 @@ export default function Contact() {
                         <div className="flex flex-wrap items-center gap-3 pt-5">
                             <a
                                 href={`mailto:${siteConfig.email}`}
-                                className="inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-2.5 font-sans text-sm font-semibold text-background transition-colors hover:bg-[var(--color-particle-a)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-particle-b)]"
+                                className="inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-2.5 font-sans text-sm font-semibold text-background transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
                             >
                                 {t('emailLabel')}
                                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -103,9 +103,9 @@ export default function Contact() {
                             <button
                                 type="button"
                                 onClick={copyEmail}
-                                className="inline-flex items-center gap-2 rounded-lg border border-foreground/20 px-4 py-2.5 font-sans text-sm font-semibold transition-colors hover:border-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-particle-b)]"
+                                className="inline-flex items-center gap-2 rounded-lg border border-foreground/20 px-4 py-2.5 font-sans text-sm font-semibold transition-colors hover:border-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
                             >
-                                {copied ? <Check className="h-4 w-4 text-[#28c840]" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+                                {copied ? <Check className="h-4 w-4 text-success" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
                                 <span aria-live="polite">{copied ? t('copied') : t('copyEmail')}</span>
                             </button>
                         </div>
@@ -123,7 +123,7 @@ export default function Contact() {
 function Prompt() {
     return (
         <span aria-hidden="true">
-            <span className="text-[var(--color-particle-b)]">~</span> <span className="text-[var(--color-particle-a)]">$</span>
+            <span className="text-highlight">~</span> <span className="text-accent">$</span>
         </span>
     );
 }

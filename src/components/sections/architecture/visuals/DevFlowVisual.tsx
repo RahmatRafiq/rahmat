@@ -29,13 +29,11 @@ export default function DevFlowVisual() {
                                     transition={{ duration: 0.5, delay: idx * 0.15 }}
                                     className="relative"
                                 >
-                                    <m.div
-                                        animate={{ boxShadow: ["0px 0px 0px rgba(240,101,42,0)", "0px 0px 15px rgba(240,101,42,0.4)", "0px 0px 0px rgba(240,101,42,0)"] }}
-                                        transition={{ duration: 2.5, delay: idx * 0.2 }}
+                                    <div
                                         className="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-background border border-border flex items-center justify-center shadow-lg group-hover:border-primary transition-colors relative z-10"
                                     >
                                         <actor.icon className="w-4 h-4 md:w-5 md:h-5 text-primary" />
-                                    </m.div>
+                                    </div>
                                 </m.div>
                                 <m.span
                                     initial={{ opacity: 0 }}
@@ -58,22 +56,22 @@ export default function DevFlowVisual() {
                         </div>
 
                         {/* ALT Box for Error Handling */}
-                        <div className="absolute top-[145px] left-[50.1%] bottom-[45px] right-[10.1%] border border-red-500/20 bg-red-500/5 rounded-lg z-0">
-                            <div className="absolute -top-2 left-1 bg-background border border-red-500/40 px-1 py-0.5 rounded text-[5px] font-bold text-red-400 uppercase">{t('alt')}</div>
+                        <div className="absolute top-[145px] left-[50.1%] bottom-[45px] right-[10.1%] border border-danger/20 bg-danger/5 rounded-lg z-0">
+                            <div className="absolute -top-2 left-1 bg-background border border-danger/40 px-1 py-0.5 rounded text-[5px] font-bold text-danger uppercase">{t('alt')}</div>
                         </div>
 
                         {/* Flow: Client <-> Design */}
                         <SequenceLine delay={0.2} top={20} left="10%" width="20%" label={t('seq1')} color="text-primary" arrow="right" />
                         <SequenceLine delay={1.0} top={50} right="70%" width="20%" label={t('seq2')} color="text-primary" arrow="left" dashed />
-                        <SequenceLine delay={1.8} top={80} left="10%" width="20%" label={t('seq3')} color="text-emerald-400" arrow="right" />
+                        <SequenceLine delay={1.8} top={80} left="10%" width="20%" label={t('seq3')} color="text-highlight" arrow="right" />
 
                         {/* Flow: Design -> Code -> QA -> Prod */}
                         <SequenceLine delay={2.6} top={110} left="30%" width="20%" label={t('seq4')} color="text-primary" arrow="right" />
                         <SequenceLine delay={3.4} top={135} left="50%" width="20%" label={t('seq5')} color="text-primary" arrow="right" />
-                        <SequenceLine delay={4.2} top={160} left="70%" width="20%" label={t('seq6')} color="text-emerald-400" arrow="right" />
+                        <SequenceLine delay={4.2} top={160} left="70%" width="20%" label={t('seq6')} color="text-highlight" arrow="right" />
 
                         {/* Error / Feedback Loops */}
-                        <SequenceLine delay={5.0} top={185} right="30%" width="20%" label={t('seq7')} color="text-red-400" arrow="left" dashed />
+                        <SequenceLine delay={5.0} top={185} right="30%" width="20%" label={t('seq7')} color="text-danger" arrow="left" dashed />
                         <SequenceLine delay={5.8} top={220} right="10.1%" width="80.1%" label={t('seq8')} color="text-primary" arrow="left" dashed />
                     </div>
                 </div>

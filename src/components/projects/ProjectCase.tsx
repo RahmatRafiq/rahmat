@@ -58,7 +58,7 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                                 href={project.links.demo}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-3 rounded-lg bg-foreground px-6 py-4 text-sm font-medium uppercase tracking-[0.06em] text-background transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-particle-b)]"
+                                className="inline-flex items-center gap-3 rounded-lg bg-foreground px-6 py-4 text-sm font-medium uppercase tracking-[0.06em] text-background transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
                             >
                                 {t('livePreview')}
                                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -94,7 +94,7 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                 <div className="grid gap-4 lg:col-span-8 lg:border-l lg:border-foreground/15 lg:pl-5">
                     {images.length > 0 ? (
                         images.map((src, i) => (
-                            <figure key={src} className="m-0 overflow-hidden bg-[#151412]">
+                            <figure key={src} className="m-0 overflow-hidden bg-card">
                                 <Image
                                     src={src}
                                     alt={i === 0 ? title : `${title} — ${i + 1}`}
@@ -108,7 +108,7 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                         ))
                     ) : (
                         <div className="flex aspect-[16/10] flex-col justify-between bg-muted p-8 md:p-12">
-                            {Icon ? <Icon className="h-10 w-10 text-[var(--color-particle-b)]" aria-hidden="true" /> : <span />}
+                            {Icon ? <Icon className="h-10 w-10 text-highlight" aria-hidden="true" /> : <span />}
                             <span className="font-[family-name:var(--font-mono)] text-sm text-foreground/70">{project.tags.join(' / ')}</span>
                         </div>
                     )}
@@ -125,7 +125,7 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                             <ol>
                                 {project.features.map((f, i) => (
                                     <li key={f.titleKey} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 border-t border-foreground/15 py-6 md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1.4fr)] md:gap-x-8">
-                                        <span className="font-[family-name:var(--font-mono)] text-sm text-[var(--color-particle-b)]">{String(i + 1).padStart(2, '0')}</span>
+                                        <span className="font-[family-name:var(--font-mono)] text-sm text-highlight">{String(i + 1).padStart(2, '0')}</span>
                                         <span className="font-[family-name:var(--font-display)] text-xl font-bold md:text-2xl">{t(f.titleKey)}</span>
                                         <span className="col-start-2 mt-2 text-muted-foreground md:col-start-auto md:mt-0">{t(f.textKey)}</span>
                                     </li>
@@ -142,10 +142,10 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                 className="group mt-24 grid items-end gap-y-4 border-t border-foreground/15 pt-10 pb-6 md:mt-36 md:grid-cols-12 md:gap-x-5 md:pt-16"
             >
                 <span className="font-[family-name:var(--font-mono)] text-sm text-muted-foreground md:col-span-12">{t('nextProject')}</span>
-                <span className="font-[family-name:var(--font-display)] text-[clamp(3.5rem,9vw,10rem)] font-extrabold uppercase leading-[0.86] transition-colors [font-stretch:75%] group-hover:text-[var(--color-particle-a)] md:col-span-7">
+                <span className="font-[family-name:var(--font-display)] text-[clamp(3.5rem,9vw,10rem)] font-extrabold uppercase leading-[0.86] transition-colors [font-stretch:75%] group-hover:text-accent md:col-span-7">
                     {t(next.titleKey)}
                 </span>
-                <span className="relative block aspect-[1400/1095] overflow-hidden bg-[#151412] md:col-span-4 md:col-start-9">
+                <span className="relative block aspect-[1400/1095] overflow-hidden bg-card md:col-span-4 md:col-start-9">
                     {next.image ? (
                         <Image
                             src={next.image}

@@ -12,33 +12,40 @@ html {
 }
 
 @theme {
-  /* Solid colours only: warm black, bone white, and one persimmon accent for
-     action and state. No gradients, no second hue. Everything flows from here. */
-  --color-background: #0d0c0b;
-  --color-foreground: #ece6da;
+  /* Colour roles. The palette itself lives in :root below; change colours
+     there. Components only use these role names (bg-card, text-primary, …),
+     never raw hex. Solid colours only: no gradients anywhere. */
+  --color-background: var(--palette-ink);
+  --color-foreground: var(--palette-paper);
 
-  --color-primary: #f0652a;
-  --color-primary-foreground: #0d0c0b;
+  --color-primary: var(--palette-indigo);
+  --color-primary-foreground: #ffffff;
 
-  --color-secondary: #151412;
-  --color-secondary-foreground: #ece6da;
+  --color-secondary: var(--palette-ink-2);
+  --color-secondary-foreground: var(--palette-paper);
 
-  --color-muted: #1c1a17;
-  --color-muted-foreground: #9b958a;
+  --color-card: var(--palette-ink-3);
+  --color-muted: var(--palette-ink-4);
+  --color-muted-foreground: var(--palette-mist);
 
-  --color-accent: #f0652a;
-  --color-accent-foreground: #0d0c0b;
+  --color-accent: var(--palette-periwinkle);
+  --color-accent-foreground: var(--palette-ink);
 
-  --color-border: #2a2724;
+  --color-highlight: var(--palette-seaglass);
+  --color-success: var(--palette-ok);
+  --color-danger: var(--palette-alert);
+  --color-border: var(--palette-line);
 
-  /* Particle field colours (read by WorldCanvas; hex/rgb only, three.js
-     cannot parse oklch). Bone into persimmon. */
-  --color-particle-a: #ece6da;
-  --color-particle-b: #f0652a;
+  /* Soft light around small diagram parts. */
+  --color-glow: color-mix(in oklab, var(--palette-periwinkle) 70%, transparent);
 
-  /* Panel behind text that sits over the particle field: opaque enough that
-     text contrast never depends on what the particles are doing. */
-  --color-surface: rgb(21 20 18 / 0.9);
+  /* Particle field colours (read by WorldCanvas at runtime; must resolve to
+     hex/rgb, three.js cannot parse oklch). */
+  --color-particle-a: var(--palette-periwinkle);
+  --color-particle-b: var(--palette-seaglass);
+
+  /* Panel behind text that sits over the particle field. */
+  --color-surface: color-mix(in oklab, var(--palette-ink-3) 88%, transparent);
 
   --font-sans: var(--font-body), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-body), system-ui, sans-serif;
@@ -59,7 +66,20 @@ html {
   }
 }
 
+/* ── Palette: the single place to change the site's colours ─────────────── */
 :root {
+  --palette-ink: #060311;        /* page background */
+  --palette-ink-2: #0b0b1e;      /* raised surface */
+  --palette-ink-3: #0d0a24;      /* cards, panels, terminal, image wells */
+  --palette-ink-4: #13132b;      /* muted fills */
+  --palette-line: #1e1e3f;       /* borders */
+  --palette-paper: #fafafa;      /* text */
+  --palette-mist: #94a3b8;       /* secondary text */
+  --palette-indigo: #6366f1;     /* primary action */
+  --palette-periwinkle: #8b9cff; /* particles, second colour */
+  --palette-seaglass: #5eead4;   /* particles, small highlights */
+  --palette-ok: #28c840;         /* "available" status */
+  --palette-alert: #f87171;      /* error paths in diagrams */
   --background: var(--color-background);
   --foreground: var(--color-foreground);
 }

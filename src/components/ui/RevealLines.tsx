@@ -45,9 +45,9 @@ export default function RevealLines({ lines, as: Tag = 'p', className = '', labe
 
 const toneClass = (tone: RevealLine['tone']) =>
     tone === 'outline'
-        ? 'text-transparent [-webkit-text-stroke:2px_rgb(236_230_218/0.7)]'
+        ? 'text-transparent [-webkit-text-stroke:2px_color-mix(in_oklab,var(--color-foreground)_70%,transparent)]'
         : tone === 'accent'
-          ? 'text-[var(--color-particle-a)]'
+          ? 'text-accent'
           : 'text-foreground';
 
 /** Section head row: "(03) Title" on the left, a short note on the right. */
@@ -55,7 +55,7 @@ export function SectionHead({ index, title, note }: { index: string; title: stri
     return (
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-foreground/15 pt-4 text-sm">
             <p>
-                <span className="font-[family-name:var(--font-mono)] text-[var(--color-particle-b)]">({index})</span>{' '}
+                <span className="font-[family-name:var(--font-mono)] text-highlight">({index})</span>{' '}
                 <span className="text-foreground">{title}</span>
             </p>
             {note ? <p className="text-muted-foreground">{note}</p> : null}

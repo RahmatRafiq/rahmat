@@ -88,7 +88,7 @@ function IconTile({ id }: { id: keyof typeof TILES }) {
     return (
         <span
             aria-hidden="true"
-            className="mx-[0.08em] inline-grid h-[1.05em] w-[1.05em] place-items-center rounded-[0.24em] border border-foreground/15 bg-muted align-[-0.16em] text-[var(--color-particle-b)]"
+            className="mx-[0.08em] inline-grid h-[1.05em] w-[1.05em] place-items-center rounded-[0.24em] border border-foreground/15 bg-muted align-[-0.16em] text-highlight"
         >
             <Icon className="h-[58%] w-[58%]" strokeWidth={2} />
         </span>

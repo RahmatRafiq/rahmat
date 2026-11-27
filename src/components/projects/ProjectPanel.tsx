@@ -24,12 +24,15 @@ export default function ProjectPanel({
 }) {
     React.useEffect(() => {
         document.body.style.overflow = 'hidden';
+        // Signals the world canvas to pause its render loop while open.
+        document.body.dataset.drawer = 'open';
         const onKey = (e: KeyboardEvent) => {
             if (e.key === 'Escape') onClose();
         };
         window.addEventListener('keydown', onKey);
         return () => {
             document.body.style.overflow = 'unset';
+            delete document.body.dataset.drawer;
             window.removeEventListener('keydown', onKey);
         };
     }, [onClose]);
@@ -52,6 +55,7 @@ export default function ProjectPanel({
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+                data-lenis-prevent
                 className="fixed z-[101] bg-background overflow-y-auto
                            inset-x-0 bottom-0 top-[12vh] rounded-t-lg border-t border-border
                            md:inset-y-0 md:right-0 md:left-auto md:top-0 md:w-1/2 md:rounded-none md:rounded-l-lg md:border-t-0 md:border-l md:shadow-2xl

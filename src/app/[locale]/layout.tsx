@@ -8,6 +8,7 @@ import { notFound } from 'next/navigation';
 import { routing } from '../../i18n/routing';
 import { siteConfig } from '../../config/site';
 import { FramerProvider } from "../../components/FramerProvider";
+import SmoothScroll from "../../components/SmoothScroll";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -113,7 +114,9 @@ export default async function RootLayout({
         />
         <NextIntlClientProvider messages={messages}>
           <FramerProvider>
-            <Layout>{children}</Layout>
+            <SmoothScroll>
+              <Layout>{children}</Layout>
+            </SmoothScroll>
           </FramerProvider>
         </NextIntlClientProvider>
       </body>

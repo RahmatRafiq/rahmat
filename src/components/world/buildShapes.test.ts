@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { handleBuild } from './buildShapes'
+import { handleBuild } from './shapeBuild'
 import { SECTION_ORDER } from './shapes'
 
 const sampler = (_t: string, n: number) => {

@@ -9,6 +9,7 @@ import { useTranslations, useLocale } from 'next-intl';
 import dynamic from 'next/dynamic';
 import { usePathname, useRouter } from '../i18n/routing';
 import { siteConfig } from '../config/site';
+import { smoothScrollTo } from './SmoothScroll';
 
 // Desktop-only liquid glass. Lazy-loaded so the ~54KB component + its runtime
 // never reach mobile, where the navbar uses plain CSS frosted glass instead.
@@ -81,7 +82,7 @@ export default function Navbar() {
         const go = () => {
             // Hero (#about) is the top of the page — scroll all the way up.
             if (id === 'about') {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                smoothScrollTo(0);
                 return;
             }
             const section = document.getElementById(id);
@@ -89,7 +90,7 @@ export default function Navbar() {
             const heading = section.querySelector('h1, h2') ?? section;
             const offset = window.innerWidth >= 768 ? 112 : 20;
             const top = heading.getBoundingClientRect().top + window.scrollY - offset;
-            window.scrollTo({ top, behavior: 'smooth' });
+            smoothScrollTo(top);
         };
         go();
         // Re-align after lazy content below has expanded the layout.

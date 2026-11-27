@@ -1,4 +1,4 @@
-import { handleBuild, sampleTextOffscreen, type BuildRequest } from './buildShapes'
+import { handleBuild, sampleTextOffscreen, type BuildRequest } from './shapeBuild'
 
 const ctx = self as unknown as {
   onmessage: ((e: MessageEvent<BuildRequest>) => void) | null

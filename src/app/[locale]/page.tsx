@@ -2,6 +2,7 @@ import Hero from "../../components/sections/Hero";
 import dynamic from "next/dynamic";
 import { setRequestLocale } from 'next-intl/server';
 import ViewportLazy from "../../components/ViewportLazy";
+import World from "../../components/world/World";
 
 const SkeletonSection = () => (
   <div className="w-full h-[400px] animate-pulse bg-muted/20 rounded-lg border border-border/50" />
@@ -42,33 +43,37 @@ export default async function Home({
 
   return (
     <div className="flex flex-col gap-20 pb-20">
-      <Hero />
-      <div id="experience" className="min-h-[800px]">
+      <World />
+      {/* data-world-section marks section tops for the particle morph. */}
+      <div data-world-section="hero">
+        <Hero />
+      </div>
+      <div id="experience" data-world-section="experience" className="min-h-[800px]">
         <ViewportLazy fallback={<div className="w-full h-[800px] animate-pulse bg-muted/20 rounded-lg" />}>
           <Experience />
         </ViewportLazy>
       </div>
-      <div id="projects" className="min-h-[1000px]">
+      <div id="projects" data-world-section="projects" className="min-h-[1000px]">
         <ViewportLazy fallback={<div className="w-full h-[1000px] animate-pulse bg-muted/20 rounded-lg" />}>
           <Projects />
         </ViewportLazy>
       </div>
-      <div id="skills" className="min-h-[600px]">
+      <div id="skills" data-world-section="skills" className="min-h-[600px]">
         <ViewportLazy fallback={<div className="w-full h-[600px] animate-pulse bg-muted/20 rounded-lg" />}>
           <Skills />
         </ViewportLazy>
       </div>
-      <div id="architecture" className="min-h-[850px]">
+      <div id="architecture" data-world-section="architecture" className="min-h-[850px]">
         <ViewportLazy fallback={<div className="w-full h-[850px] animate-pulse bg-muted/20 rounded-lg" />}>
           <Architecture />
         </ViewportLazy>
       </div>
-      <div id="stats" className="min-h-[400px]">
+      <div id="stats" data-world-section="stats" className="min-h-[400px]">
         <ViewportLazy fallback={<div className="w-full h-[400px] animate-pulse bg-muted/20 rounded-lg" />}>
           <Stats />
         </ViewportLazy>
       </div>
-      <div id="contact" className="min-h-[600px]">
+      <div id="contact" data-world-section="contact" className="min-h-[600px]">
         <ViewportLazy fallback={<div className="w-full h-[600px] animate-pulse bg-muted/20 rounded-lg" />}>
           <Contact />
         </ViewportLazy>

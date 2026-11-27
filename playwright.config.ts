@@ -8,7 +8,14 @@ export default defineConfig({
     reuseExistingServer: true,
     timeout: 300_000,
   },
-  use: { baseURL: "http://localhost:3100" },
+  use: {
+    baseURL: "http://localhost:3100",
+    // Headless Chromium has no GPU: force SwiftShader so WebGL (and the
+    // particle shaders) actually run. Later perf specs share this config.
+    launchOptions: {
+      args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
+    },
+  },
   projects: [
     {
       name: "desktop",

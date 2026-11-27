@@ -4,6 +4,7 @@ export const particlesVertex = /* glsl */ `
 uniform float uProgress;
 uniform float uTime;
 uniform vec2 uPointer;
+uniform float uRepel;
 uniform float uPixelRatio;
 
 attribute vec3 aFrom;
@@ -36,9 +37,9 @@ void main() {
   vec2 ndc = clip.xy / clip.w;
   vec2 d = ndc - uPointer;
   float dist = length(d);
-  if (dist < REPEL_RADIUS && dist > 0.0001) {
+  if (uRepel > 0.0 && dist < REPEL_RADIUS && dist > 0.0001) {
     float force = (1.0 - dist / REPEL_RADIUS);
-    ndc += normalize(d) * force * force * REPEL_STRENGTH;
+    ndc += normalize(d) * force * force * REPEL_STRENGTH * uRepel;
     clip.xy = ndc * clip.w;
   }
 

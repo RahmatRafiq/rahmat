@@ -17,6 +17,8 @@ export type ParticleFieldProps = {
   animate: boolean
   colorA?: string
   colorB?: string
+  /** Draw at most this many points (runtime downgrade). Never reallocates. */
+  drawCount?: number
 }
 
 export default function ParticleField({
@@ -25,6 +27,7 @@ export default function ParticleField({
   animate,
   colorA = '#818cf8',
   colorB = '#22d3ee',
+  drawCount,
 }: ParticleFieldProps) {
   // GPU resources are created once per particle count and never reallocated.
   const geometry = useMemo(() => {
@@ -55,6 +58,7 @@ export default function ParticleField({
           uProgress: { value: 0 },
           uTime: { value: 0 },
           uPointer: { value: new THREE.Vector2(0, 0) },
+          uRepel: { value: 1 },
           uPixelRatio: { value: 1 },
           uColorA: { value: new THREE.Color('#818cf8') },
           uColorB: { value: new THREE.Color('#22d3ee') },
@@ -85,6 +89,11 @@ export default function ParticleField({
     ;(material.uniforms.uColorB.value as THREE.Color).set(colorB)
   }, [material, colorA, colorB])
 
+  // Downgrade path: shrink the draw range in place; buffers stay allocated.
+  useEffect(() => {
+    geometry.setDrawRange(0, Math.min(count, drawCount ?? count))
+  }, [geometry, count, drawCount])
+
   useEffect(
     () => () => {
       geometry.dispose()
@@ -102,7 +111,12 @@ export default function ParticleField({
     const u = material.uniforms
     u.uProgress.value = worldState.t
     u.uTime.value = animate ? state.clock.elapsedTime : 0
-    ;(u.uPointer.value as THREE.Vector2).set(worldState.pointerX, worldState.pointerY)
+    // Reduced motion / static tier: no cursor repel at all.
+    u.uRepel.value = animate ? 1 : 0
+    ;(u.uPointer.value as THREE.Vector2).set(
+      animate ? worldState.pointerX : 0,
+      animate ? worldState.pointerY : 0,
+    )
     u.uPixelRatio.value = state.gl.getPixelRatio()
   })
 

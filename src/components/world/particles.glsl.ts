@@ -64,5 +64,8 @@ void main() {
   float alpha = smoothstep(0.25, 0.0, r2);
   vec3 color = mix(uColorA, uColorB, clamp(vSeed * 0.7 + vMix * 0.3, 0.0, 1.0));
   gl_FragColor = vec4(color, alpha * 0.85);
+  // Uniform colors are linear (ColorManagement); encode to the current output
+  // target: sRGB for the canvas, linear (no-op) for a postprocessing target.
+  #include <colorspace_fragment>
 }
 `

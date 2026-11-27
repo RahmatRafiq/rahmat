@@ -52,12 +52,14 @@ export function LiquidGlass({
   const [filter, setFilter] = useState<{ id: string; svg: string } | null>(
     null,
   );
-  const [mode, setMode] = useState<"pending" | "simple" | "opaque">("pending");
-
-  useEffect(() => {
-    if (prefersReducedTransparency()) setMode("opaque");
-    else if (isSafariLike() || !supportsUrlBackdropFilter()) setMode("simple");
-  }, []);
+  // Client-only component (loaded with ssr: false), so the capability check
+  // can run once in the initializer instead of an effect + extra render.
+  const [mode] = useState<"pending" | "simple" | "opaque">(() => {
+    if (typeof window === "undefined") return "pending";
+    if (prefersReducedTransparency()) return "opaque";
+    if (isSafariLike() || !supportsUrlBackdropFilter()) return "simple";
+    return "pending";
+  });
 
   useEffect(() => {
     const el = rootRef.current;

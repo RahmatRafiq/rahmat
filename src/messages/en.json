@@ -160,10 +160,10 @@
         "nextProject": "Next project"
     },
     "Contact": {
-        "title1": "Let’s talk.",
-        "title2": "Tell me about",
-        "title3": "your project.",
-        "description": "Have a project, a role, or a problem to solve? Email me and I’ll get back to you.",
+        "title1": "Something to build,",
+        "title2": "or something",
+        "title3": "to keep safe?",
+        "description": "Email me what it is and where it runs. I read every message and reply myself.",
         "emailLabel": "Email Me",
         "connectLabel": "Connect",
         "available": "Open to new work",
@@ -201,10 +201,10 @@
         "note": "4 habits, in the order I use them",
         "big1": "How I",
         "big2": "build",
-        "quote1": "Planned",
-        "quote2": "up front —",
-        "quote3": "built",
-        "quote4": "to last.",
+        "quote1": "Draw.",
+        "quote2": "Build.",
+        "quote3": "Ship.",
+        "quote4": "Watch.",
         "swipeHint": "Swipe to see the full diagram"
     },
     "DevFlowVisual": {

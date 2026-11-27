@@ -37,7 +37,7 @@ export default function Contact() {
             <div className="mx-auto grid max-w-[1400px] items-center gap-12 px-6 md:px-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16 lg:px-24">
                 <div>
                     <p className="section-index mb-5" aria-hidden="true">(06)</p>
-                    <h2 className="display-title mb-8 max-w-[12ch]">
+                    <h2 className="mb-8 max-w-[16ch] font-[family-name:var(--font-display)] text-[clamp(2.25rem,4.4vw,4.25rem)] font-bold leading-[1] tracking-[-0.03em]">
                         {t('title1')} {t('title2')} {t('title3')}
                     </h2>
                     <p className="max-w-[44ch] text-lg leading-relaxed text-muted-foreground md:text-xl">{t('description')}</p>

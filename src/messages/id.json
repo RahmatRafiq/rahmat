@@ -160,10 +160,10 @@
         "nextProject": "Proyek berikutnya"
     },
     "Contact": {
-        "title1": "Mari bicara.",
-        "title2": "Ceritakan",
-        "title3": "proyek Anda.",
-        "description": "Punya proyek, posisi, atau masalah yang perlu diselesaikan? Kirim email dan saya akan membalas.",
+        "title1": "Ada yang perlu dibangun,",
+        "title2": "atau yang perlu",
+        "title3": "dijaga?",
+        "description": "Kirim email: sistemnya apa dan berjalan di mana. Setiap pesan saya baca dan balas sendiri.",
         "emailLabel": "Kirim Email",
         "connectLabel": "Terhubung",
         "available": "Terbuka untuk pekerjaan baru",
@@ -201,10 +201,10 @@
         "note": "4 kebiasaan, sesuai urutan saya memakainya",
         "big1": "Cara saya",
         "big2": "membangun",
-        "quote1": "Direncanakan",
-        "quote2": "di awal —",
-        "quote3": "dibangun",
-        "quote4": "agar bertahan.",
+        "quote1": "Gambar.",
+        "quote2": "Bangun.",
+        "quote3": "Rilis.",
+        "quote4": "Awasi.",
         "swipeHint": "Geser untuk melihat diagram penuh"
     },
     "DevFlowVisual": {

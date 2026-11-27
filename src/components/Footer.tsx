@@ -22,7 +22,7 @@ export default function Footer() {
                     {/* Brand Section */}
                     <div className="md:col-span-5 space-y-6">
                         <Link href="/" className="text-2xl font-black tracking-tighter group">
-                            {siteConfig.name.toUpperCase()}<span className="text-primary group-hover:animate-pulse">.</span>
+                            {siteConfig.name.toUpperCase()}<span className="text-primary">.</span>
                         </Link>
                         <p className="text-muted-foreground max-w-sm leading-relaxed text-sm">
                             {t('description')}

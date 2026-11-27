@@ -31,7 +31,7 @@ export default function DevFlowVisual() {
                                 >
                                     <m.div
                                         animate={{ boxShadow: ["0px 0px 0px rgba(127,227,207,0)", "0px 0px 15px rgba(127,227,207,0.4)", "0px 0px 0px rgba(127,227,207,0)"] }}
-                                        transition={{ duration: 2.5, repeat: Infinity, delay: idx * 0.2 }}
+                                        transition={{ duration: 2.5, delay: idx * 0.2 }}
                                         className="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-background border border-border flex items-center justify-center shadow-lg group-hover:border-primary transition-colors relative z-10"
                                     >
                                         <actor.icon className="w-4 h-4 md:w-5 md:h-5 text-primary" />

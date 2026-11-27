@@ -22,7 +22,7 @@ export default function APIVisual() {
                     <m.div
                         initial={{ left: 0, opacity: 0 }}
                         animate={{ left: "100%", opacity: [0, 1, 0] }}
-                        transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
+                        transition={{ duration: 1.5, ease: "linear" }}
                         className="absolute top-1/2 -translate-y-1/2 w-3 h-1 bg-primary rounded-full shadow-[0_0_8px_rgba(127,227,207,0.8)]"
                     />
                 </div>
@@ -31,7 +31,7 @@ export default function APIVisual() {
                 <div className="relative z-10">
                     <m.div
                         animate={{ boxShadow: ["0px 0px 0px rgba(127,227,207,0)", "0px 0px 30px rgba(127,227,207,0.5)", "0px 0px 0px rgba(127,227,207,0)"] }}
-                        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                        transition={{ duration: 2, ease: "easeInOut" }}
                         className="p-5 bg-primary text-primary-foreground rounded-lg shadow-xl"
                     >
                         <Webhook className="w-8 h-8" />
@@ -43,7 +43,7 @@ export default function APIVisual() {
                     <m.div
                         initial={{ left: 0, opacity: 0 }}
                         animate={{ left: "100%", opacity: [0, 1, 0] }}
-                        transition={{ duration: 1.5, repeat: Infinity, ease: "linear", delay: 0.75 }}
+                        transition={{ duration: 1.5, ease: "linear", delay: 0.75 }}
                         className="absolute top-1/2 -translate-y-1/2 w-3 h-1 bg-primary rounded-full shadow-[0_0_8px_rgba(123,182,232,0.8)]"
                     />
                 </div>

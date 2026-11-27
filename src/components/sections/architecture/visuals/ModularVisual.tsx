@@ -28,7 +28,7 @@ export default function ModularVisual() {
                         <m.div
                             className="absolute inset-0 rounded-xl border border-primary/20 pointer-events-none"
                             animate={{ borderColor: ['rgba(127,227,207,0.2)', 'rgba(127,227,207,0.6)', 'rgba(127,227,207,0.2)'] }}
-                            transition={{ duration: 3, repeat: Infinity, delay: i * 0.5 }}
+                            transition={{ duration: 3, delay: i * 0.5 }}
                         />
                         <div className={cn("p-1.5 rounded-lg bg-secondary relative z-10", layer.color)}>
                             <layer.icon className="w-4 h-4" />
@@ -45,7 +45,7 @@ export default function ModularVisual() {
                                 className="absolute left-1/2 -translate-x-1/2 w-0.5 h-3 bg-primary rounded-full shadow-[0_0_5px_rgba(127,227,207,0.8)]"
                                 initial={{ top: "-100%", opacity: 0 }}
                                 animate={{ top: "100%", opacity: [0, 1, 0] }}
-                                transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.4, ease: "linear" }}
+                                transition={{ duration: 1.5, delay: i * 0.4, ease: "linear" }}
                             />
                         </div>
                     )}

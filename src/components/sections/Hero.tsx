@@ -32,7 +32,6 @@ export default function Hero() {
                 <div>
                     <p className="mb-5 flex items-center gap-3 text-sm text-muted-foreground">
                         <span className="relative flex h-2 w-2" aria-hidden="true">
-                            <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--color-particle-b)] opacity-60 motion-safe:animate-ping" />
                             <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--color-particle-b)]" />
                         </span>
                         <span>{siteConfig.fullName}</span>

@@ -146,8 +146,7 @@
         "keyFeatures": "Key Features",
         "share": "Share",
         "shareCopied": "Link copied",
-        "backToProjects": "Back to Work",
-        "more": "Also on GitHub and npm"
+        "backToProjects": "Back to Work"
     },
     "Contact": {
         "title1": "Let’s talk.",
@@ -159,9 +158,7 @@
         "available": "Available for new projects and collaborations",
         "messageLabel": "Your Message",
         "messagePlaceholder": "Briefly describe your project or challenge...",
-        "sendBtn": "Send message",
-        "emailCta": "Write me an email",
-        "orFind": "Or find me on"
+        "sendBtn": "Send message"
     },
     "Footer": {
         "description": "I build reliable web applications and help keep them secure — from the backend systems to the user interface.",

@@ -146,8 +146,7 @@
         "keyFeatures": "Fitur Utama",
         "share": "Bagikan",
         "shareCopied": "Link disalin",
-        "backToProjects": "Kembali ke Karya",
-        "more": "Lainnya di GitHub dan npm"
+        "backToProjects": "Kembali ke Karya"
     },
     "Contact": {
         "title1": "Mari bicara.",
@@ -159,9 +158,7 @@
         "available": "Tersedia untuk proyek dan kolaborasi baru",
         "messageLabel": "Pesan Anda",
         "messagePlaceholder": "Jelaskan singkat proyek atau tantangan Anda...",
-        "sendBtn": "Kirim pesan",
-        "emailCta": "Kirim email ke saya",
-        "orFind": "Atau temukan saya di"
+        "sendBtn": "Kirim pesan"
     },
     "Footer": {
         "description": "Saya membangun aplikasi web yang andal dan membantu menjaganya tetap aman — dari sistem di belakang hingga antarmuka pengguna.",

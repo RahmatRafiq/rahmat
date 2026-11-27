@@ -20,11 +20,11 @@ const SEED_SALT = 0x5eed
 const WIDE_X = [0.0, 0.95, 0.95, 0.95, 0.95, 0.95, 1.05]
 const WIDE_Y = [0.32, -0.55, 0.0, 0.0, 0.0, 0.0, 0.1]
 const WIDE_S = [1.25, 0.6, 0.8, 0.8, 0.8, 0.8, 0.75]
-const WIDE_DIM = [1.0, 0.12, 0.22, 0.3, 0.3, 0.75, 0.6]
+const WIDE_DIM = [1.0, 0.12, 0.75, 0.75, 0.75, 0.75, 0.6]
 const NARROW_X = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 const NARROW_Y = [0.78, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 const NARROW_S = [0.5, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85]
-const NARROW_DIM = [1.0, 0.15, 0.22, 0.25, 0.22, 0.25, 0.4]
+const NARROW_DIM = [1.0, 0.15, 0.4, 0.4, 0.4, 0.4, 0.5]
 const WIDE_MIN_ASPECT = 1.1
 
 function ease(t: number) {

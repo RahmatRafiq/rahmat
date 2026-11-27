@@ -77,7 +77,16 @@
         "activityPulse": "Activity Pulse",
         "last7Days": "LAST 7 DAYS",
         "deepDive": "Deep Dive",
-        "fullProfile": "Full WakaTime Profile"
+        "fullProfile": "Full WakaTime Profile",
+        "in_numbers": "In numbers",
+        "built": "Built so far",
+        "n_years": "years of hands-on work",
+        "n_orgs": "teams and organizations",
+        "n_projects": "projects shipped",
+        "n_week": "of coding this week",
+        "n_contrib": "GitHub contributions this year",
+        "n_prs": "pull requests opened",
+        "live": "Live from WakaTime and GitHub"
     },
     "Projects": {
         "title": "Selected Work",

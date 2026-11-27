@@ -77,7 +77,16 @@
         "activityPulse": "Activity Pulse",
         "last7Days": "7 HARI TERAKHIR",
         "deepDive": "Detail",
-        "fullProfile": "Profil WakaTime Lengkap"
+        "fullProfile": "Profil WakaTime Lengkap",
+        "in_numbers": "Dalam angka",
+        "built": "Sejauh ini",
+        "n_years": "tahun kerja nyata",
+        "n_orgs": "tim dan organisasi",
+        "n_projects": "project dirilis",
+        "n_week": "coding minggu ini",
+        "n_contrib": "kontribusi GitHub tahun ini",
+        "n_prs": "pull request dibuat",
+        "live": "Data langsung dari WakaTime dan GitHub"
     },
     "Projects": {
         "title": "Karya Pilihan",

@@ -12,12 +12,12 @@ import DatabaseVisual from './architecture/visuals/DatabaseVisual';
 import APIVisual from './architecture/visuals/APIVisual';
 
 /**
- * width: the width each diagram is laid out at. The panel then scales it
- * up (or down) to fill the screen. minScale stops the wide UML diagram from
- * shrinking past legibility on phones; there it pans sideways instead.
+ * width: the width each diagram is laid out at; the panel then scales it to
+ * fit the screen. narrowWidth: a tighter layout for phones, so the wide UML
+ * diagram fits without panning and its labels stay readable.
  */
-const STEPS: { id: string; n: 1 | 2 | 3 | 4; Visual: ComponentType; width: number; minScale?: number }[] = [
-    { id: 'uml', n: 1, Visual: DevFlowVisual, width: 760, minScale: 0.9 },
+const STEPS: { id: string; n: 1 | 2 | 3 | 4; Visual: ComponentType; width: number; narrowWidth?: number }[] = [
+    { id: 'uml', n: 1, Visual: DevFlowVisual, width: 760, narrowWidth: 520 },
     { id: 'modular', n: 2, Visual: ModularVisual, width: 340 },
     { id: 'database', n: 3, Visual: DatabaseVisual, width: 420 },
     { id: 'api', n: 4, Visual: APIVisual, width: 420 },
@@ -91,7 +91,7 @@ export default function Architecture() {
                                 </div>
 
                                 {/* The diagram, scaled to fill the rest of the screen. */}
-                                <FitDiagram width={s.width} minScale={s.minScale} hint={t('swipeHint')}>
+                                <FitDiagram width={s.width} narrowWidth={s.narrowWidth}>
                                     {live ? (
                                         <div className="flex w-full justify-center motion-safe:animate-fade-in">
                                             <s.Visual />
@@ -121,15 +121,15 @@ export default function Architecture() {
 }
 
 /**
- * Lays a diagram out at a fixed width, then scales it to fill the space it
- * is given (measured with a ResizeObserver), so it is as large as the
- * screen allows with no scrollbars. Below minScale it stays at minScale and
- * can be panned sideways (scrollbar hidden, a hint shown instead).
+ * Lays a diagram out at a fixed width (a narrower one on phones), then
+ * scales it to fit the space it is given, measured with a ResizeObserver.
+ * It keeps some breathing room and a cap on enlargement, so it reads as a
+ * large figure rather than wall to wall. Never overflows, so no scrollbars.
  */
-function FitDiagram({ width, minScale = 0, hint, children }: { width: number; minScale?: number; hint: string; children: ReactNode }) {
+function FitDiagram({ width: wide, narrowWidth, children }: { width: number; narrowWidth?: number; children: ReactNode }) {
     const box = useRef<HTMLDivElement>(null);
     const inner = useRef<HTMLDivElement>(null);
-    const [fit, setFit] = useState<{ scale: number; height: number; pans: boolean } | null>(null);
+    const [fit, setFit] = useState<{ width: number; scale: number; height: number } | null>(null);
 
     useEffect(() => {
         const b = box.current;
@@ -138,35 +138,31 @@ function FitDiagram({ width, minScale = 0, hint, children }: { width: number; mi
         const measure = () => {
             const height = el.offsetHeight;
             if (!height || !b.clientWidth) return;
-            const ideal = Math.min(b.clientWidth / width, b.clientHeight / height) * 0.9;
-            const scale = Math.max(minScale, Math.min(2.4, ideal));
-            setFit({ scale, height, pans: width * scale > b.clientWidth + 1 });
+            const phone = b.clientWidth < 600;
+            const width = phone && narrowWidth ? narrowWidth : wide;
+            const room = phone ? 0.96 : 0.78;
+            const scale = Math.min(phone ? 1 : 1.7, Math.min(b.clientWidth / width, b.clientHeight / height) * room);
+            setFit((f) => (f && f.width === width && f.scale === scale && f.height === height ? f : { width, scale, height }));
         };
         const ro = new ResizeObserver(measure);
         ro.observe(b);
         ro.observe(el);
         return () => ro.disconnect();
-    }, [width, minScale]);
+    }, [wide, narrowWidth]);
 
+    const width = fit?.width ?? wide;
     const scale = fit?.scale ?? 1;
     return (
-        <div className="relative mt-4 min-h-0 flex-1 md:mt-6">
-            <div ref={box} className="h-full overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                <div className="flex h-full w-max min-w-full">
-                    <div className="relative m-auto shrink-0" style={{ width: width * scale, height: (fit?.height ?? 0) * scale }}>
-                        <div
-                            ref={inner}
-                            className="absolute left-0 top-0 origin-top-left"
-                            style={{ width, transform: `scale(${scale})`, visibility: fit ? 'visible' : 'hidden' }}
-                        >
-                            {children}
-                        </div>
-                    </div>
+        <div ref={box} className="relative mt-4 flex min-h-0 flex-1 items-center justify-center overflow-hidden md:mt-6">
+            <div className="relative shrink-0" style={{ width: width * scale, height: (fit?.height ?? 0) * scale }}>
+                <div
+                    ref={inner}
+                    className="absolute left-0 top-0 origin-top-left"
+                    style={{ width, transform: `scale(${scale})`, visibility: fit ? 'visible' : 'hidden' }}
+                >
+                    {children}
                 </div>
             </div>
-            {fit?.pans ? (
-                <p className="pointer-events-none absolute bottom-0 left-0 rounded-full bg-background/85 px-3 py-1 text-xs text-muted-foreground">{hint} →</p>
-            ) : null}
         </div>
     );
 }

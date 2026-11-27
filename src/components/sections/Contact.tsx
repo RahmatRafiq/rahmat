@@ -59,7 +59,7 @@ export default function Contact() {
                             <Prompt /> whoami
                         </p>
                         <p className="text-foreground">
-                            {siteConfig.fullName} — {t('role')}
+                            {siteConfig.fullName}, {t('role')}
                         </p>
 
                         <p className="pt-3">

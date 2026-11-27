@@ -163,13 +163,16 @@
         "title1": "Let’s talk.",
         "title2": "Tell me about",
         "title3": "your project.",
-        "description": "Have a project, a role, or a problem to solve? Send a message and I’ll get back to you.",
+        "description": "Have a project, a role, or a problem to solve? Email me and I’ll get back to you.",
         "emailLabel": "Email Me",
         "connectLabel": "Connect",
         "available": "Available for new projects and collaborations",
         "messageLabel": "Your Message",
         "messagePlaceholder": "Briefly describe your project or challenge...",
-        "sendBtn": "Send message"
+        "sendBtn": "Send message",
+        "role": "Full Stack Engineer & SOC Analyst",
+        "copyEmail": "Copy email",
+        "copied": "Copied"
     },
     "Footer": {
         "description": "I build reliable web applications and help keep them secure — from the backend systems to the user interface.",

@@ -163,13 +163,16 @@
         "title1": "Mari bicara.",
         "title2": "Ceritakan",
         "title3": "proyek Anda.",
-        "description": "Punya proyek, posisi, atau masalah yang perlu diselesaikan? Kirim pesan dan saya akan membalas.",
+        "description": "Punya proyek, posisi, atau masalah yang perlu diselesaikan? Kirim email dan saya akan membalas.",
         "emailLabel": "Kirim Email",
         "connectLabel": "Terhubung",
         "available": "Tersedia untuk proyek dan kolaborasi baru",
         "messageLabel": "Pesan Anda",
         "messagePlaceholder": "Jelaskan singkat proyek atau tantangan Anda...",
-        "sendBtn": "Kirim pesan"
+        "sendBtn": "Kirim pesan",
+        "role": "Full Stack Engineer & SOC Analyst",
+        "copyEmail": "Salin email",
+        "copied": "Tersalin"
     },
     "Footer": {
         "description": "Saya membangun aplikasi web yang andal dan membantu menjaganya tetap aman — dari sistem di belakang hingga antarmuka pengguna.",

@@ -50,12 +50,11 @@ const toneClass = (tone: RevealLine['tone']) =>
           ? 'text-accent'
           : 'text-foreground';
 
-/** Section head row: "(03) Title" on the left, a short note on the right. */
-export function SectionHead({ index, title, note }: { index: string; title: string; note?: string }) {
+/** Section head row: the section name on the left, a short note on the right. */
+export function SectionHead({ title, note }: { title: string; note?: string }) {
     return (
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-foreground/15 pt-4 text-sm">
             <p>
-                <span className="font-[family-name:var(--font-mono)] text-highlight">({index})</span>{' '}
                 <span className="text-foreground">{title}</span>
             </p>
             {note ? <p className="text-muted-foreground">{note}</p> : null}

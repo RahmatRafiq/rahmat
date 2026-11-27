@@ -66,9 +66,6 @@ export default function Stats() {
         <div className="bg-band text-band-foreground">
             <HorizontalPin id="stats" worldSection="stats" trackClassName="items-stretch px-6 md:px-16 lg:px-24">
                 <div className="flex w-[min(34rem,88vw)] shrink-0 flex-col justify-center py-24 pr-10 md:pr-24">
-                    <p className="mb-5 font-[family-name:var(--font-mono)] text-sm text-band-foreground/80">
-                        (05) {t('in_numbers')}
-                    </p>
                     <h2 className="max-w-[8ch] font-[family-name:var(--font-display)] font-bold leading-[0.95] tracking-[-0.035em] text-[clamp(2.75rem,5.5vw,5.5rem)]">{t('built')}</h2>
                     {figures.some((f) => f.live) ? (
                         <p className="mt-8 flex items-center gap-2 text-sm text-band-foreground/80">
@@ -85,9 +82,6 @@ export default function Stats() {
                             i % 2 === 0 ? 'md:pt-[28svh]' : 'md:pb-[28svh]'
                         }`}
                     >
-                        <p className="mb-6 font-[family-name:var(--font-mono)] text-sm text-band-foreground/70" aria-hidden="true">
-                            {String(i + 1).padStart(2, '0')}
-                        </p>
                         <p className="font-[family-name:var(--font-display)] font-bold tabular-nums leading-[0.8] tracking-[-0.05em] text-[clamp(6rem,15vw,13rem)]">
                             {f.value}
                         </p>

@@ -29,7 +29,6 @@ export default function Experience() {
     return (
         <HorizontalPin id="experience" worldSection="experience" trackClassName="items-stretch px-6 md:px-16 lg:px-24">
             <div className="flex w-[min(36rem,88vw)] shrink-0 flex-col justify-center py-24 pr-10 md:pr-20">
-                <p className="section-index mb-5" aria-hidden="true">(01)</p>
                 <h2 className="mb-8 max-w-[11ch] font-[family-name:var(--font-display)] font-bold leading-[0.95] tracking-[-0.035em] text-[clamp(2.75rem,5vw,5rem)] break-words">
                     {t('title')}
                 </h2>

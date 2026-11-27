@@ -36,7 +36,6 @@ export default function Contact() {
         <section id="contact" data-world-section="contact" className="relative w-full py-28 md:py-40">
             <div className="mx-auto grid max-w-[1400px] items-center gap-12 px-6 md:px-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16 lg:px-24">
                 <div>
-                    <p className="section-index mb-5" aria-hidden="true">(06)</p>
                     <h2 className="mb-8 max-w-[16ch] font-[family-name:var(--font-display)] text-[clamp(2.25rem,4.4vw,4.25rem)] font-bold leading-[1] tracking-[-0.03em]">
                         {t('title1')} {t('title2')} {t('title3')}
                     </h2>
@@ -89,7 +88,7 @@ export default function Contact() {
                             <span className="relative flex h-2 w-2" aria-hidden="true">
                                 <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
                             </span>
-                            {t('available')} · {siteConfig.location}
+                            {t('available')}, {siteConfig.location}
                         </p>
 
                         <div className="flex flex-wrap items-center gap-3 pt-5">

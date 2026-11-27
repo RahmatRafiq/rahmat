@@ -119,7 +119,7 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
 
                     {project.features && project.features.length > 0 ? (
                         <section className="mt-12 md:mt-16" aria-labelledby="case-features">
-                            <h2 id="case-features" className="mb-2 font-[family-name:var(--font-mono)] text-sm text-muted-foreground">
+                            <h2 id="case-features" className="mb-2 text-sm text-muted-foreground">
                                 {t('keyFeatures')}
                             </h2>
                             <ol>
@@ -141,7 +141,7 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                 href={`/projects/${next.slug}`}
                 className="group mt-24 grid items-end gap-y-4 border-t border-foreground/15 pt-10 pb-6 md:mt-36 md:grid-cols-12 md:gap-x-5 md:pt-16"
             >
-                <span className="font-[family-name:var(--font-mono)] text-sm text-muted-foreground md:col-span-12">{t('nextProject')}</span>
+                <span className="text-sm text-muted-foreground md:col-span-12">{t('nextProject')}</span>
                 <span className="font-[family-name:var(--font-display)] text-[clamp(3.5rem,9vw,10rem)] font-extrabold uppercase leading-[0.86] transition-colors [font-stretch:75%] group-hover:text-accent md:col-span-7">
                     {t(next.titleKey)}
                 </span>

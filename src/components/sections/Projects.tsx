@@ -105,7 +105,6 @@ function Tunnel({ onOpen }: { onOpen: (p: ProjectMeta) => void }) {
         smoothScrollTo(top + (CAT_START[ci] / TOTAL) * span + 2);
     };
 
-    const count = active >= 0 ? projects.filter((p) => p.categoryIndex === CATS[active]).length : projects.length;
 
     return (
         <div ref={ref} style={{ height: `calc(100svh + ${Math.round(TOTAL * SCROLL_PER_DEPTH)}px)` }}>
@@ -125,8 +124,8 @@ function Tunnel({ onOpen }: { onOpen: (p: ProjectMeta) => void }) {
                         </p>
                         <p className="mt-5 text-sm text-foreground/75 md:text-lg">
                             {active >= 0
-                                ? `( ${TAGS_BY_CAT[active].join(' · ')} )`
-                                : `( ${CATS.map((c) => t(`cat${c + 1}`)).join(' · ')} )`}
+                                ? TAGS_BY_CAT[active].join(', ')
+                                : CATS.map((c) => t(`cat${c + 1}`)).join(', ')}
                         </p>
                     </div>
                 </div>
@@ -142,10 +141,6 @@ function Tunnel({ onOpen }: { onOpen: (p: ProjectMeta) => void }) {
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                 </div>
-
-                <p className="absolute bottom-6 left-6 z-10 font-[family-name:var(--font-mono)] text-xs text-muted-foreground md:bottom-10 md:left-12">
-                    <span className="text-highlight">(02)</span> {t('title')} · {count}
-                </p>
 
                 <nav className="absolute right-4 top-1/2 z-20 grid -translate-y-1/2 gap-4 md:right-8" aria-label={t('title')}>
                     {CATS.map((c, ci) => (
@@ -217,7 +212,6 @@ function ProjectsGrid({ onOpen }: { onOpen: (p: ProjectMeta) => void }) {
     const t = useTranslations('Projects');
     return (
         <div className="mx-auto max-w-[1400px] px-6 py-32 md:px-16 lg:px-24">
-            <p className="section-index mb-5" aria-hidden="true">(02)</p>
             <p className="display-title mb-14">{t('title')}</p>
             {CATS.map((c) => (
                 <div key={c} className="mb-14">

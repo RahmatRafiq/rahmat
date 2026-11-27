@@ -47,7 +47,7 @@ export default function Architecture() {
     return (
         <section id="architecture" data-world-section="architecture" className="relative w-full pt-28 pb-28 md:pt-36 md:pb-36">
             <div className="mx-auto max-w-[1600px] px-6 md:px-16 lg:px-24">
-                <SectionHead index="04" title={t('title')} note={t('note')} />
+                <SectionHead title={t('title')} note={t('note')} />
             </div>
 
             <div className="mx-auto max-w-[1600px]">

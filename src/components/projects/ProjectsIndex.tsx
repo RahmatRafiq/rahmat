@@ -30,10 +30,7 @@ export default function ProjectsIndex() {
 
     return (
         <div className="mx-auto max-w-[1600px] px-6 md:px-16 lg:px-24">
-            <p className="font-[family-name:var(--font-mono)] text-sm text-muted-foreground">
-                <span className="text-highlight">(02)</span> {t('title')}
-            </p>
-            <h1 className="mt-3 font-[family-name:var(--font-display)] text-[clamp(4.5rem,15vw,15rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.02em] [font-stretch:75%]">
+            <h1 className="font-[family-name:var(--font-display)] text-[clamp(4.5rem,15vw,15rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.02em] [font-stretch:75%]">
                 {t('allWork')}
                 <sup className="relative top-[0.5em] ml-[0.12em] align-top font-[family-name:var(--font-mono)] text-[clamp(1rem,1.4vw,1.5rem)] font-normal tracking-normal text-highlight [font-stretch:100%]">
                     ({list.length})

@@ -32,7 +32,7 @@
         "cat2_title": "Database & Penyimpanan",
         "cat3_title": "API & Tooling",
         "cat4_title": "DevOps & MLOps",
-        "note": "4 bidang · {count} alat",
+        "note": "4 bidang, {count} alat",
         "lead": "Saya membangun backend dengan Golang <go></go> dan Laravel <lv></lv>, antarmuka dengan React <re></re> dan Next.js, menyimpan data di PostgreSQL <db></db> dan Redis, lalu merilis dengan Docker <dk></dk> di Linux. <dim>Ditambah REST API, JWT, Swagger, Supabase, MongoDB, CI/CD, dan MCP.</dim>"
     },
     "Experience": {

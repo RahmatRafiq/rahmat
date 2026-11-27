@@ -35,7 +35,7 @@ export default function Skills() {
     return (
         <section id="skills" data-world-section="skills" className="relative w-full py-28 md:py-36">
             <div className="mx-auto max-w-[1600px] px-6 md:px-16 lg:px-24">
-                <SectionHead index="03" title={t('title')} note={t('note', { count: TOOL_COUNT })} />
+                <SectionHead title={t('title')} note={t('note', { count: TOOL_COUNT })} />
             </div>
 
             <RevealLines

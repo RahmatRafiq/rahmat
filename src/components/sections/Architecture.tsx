@@ -1,8 +1,7 @@
 'use client';
 
-import { useState, type ComponentType } from 'react';
-import { m, useReducedMotion } from 'framer-motion';
-import { Plus } from 'lucide-react';
+import { useRef, useState, type ComponentType } from 'react';
+import { useMotionValueEvent, useScroll } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import DriftLines, { SectionHead } from '../ui/DriftLines';
 import BuildLines from '../ui/BuildLines';
@@ -12,28 +11,34 @@ import ModularVisual from './architecture/visuals/ModularVisual';
 import DatabaseVisual from './architecture/visuals/DatabaseVisual';
 import APIVisual from './architecture/visuals/APIVisual';
 
-const STEPS: { id: string; n: 1 | 2 | 3 | 4; Visual: ComponentType }[] = [
-    { id: 'uml', n: 1, Visual: DevFlowVisual },
+/** minWidth: the width a diagram needs to stay legible; narrower screens scroll it sideways. */
+const STEPS: { id: string; n: 1 | 2 | 3 | 4; Visual: ComponentType; minWidth?: number }[] = [
+    { id: 'uml', n: 1, Visual: DevFlowVisual, minWidth: 720 },
     { id: 'modular', n: 2, Visual: ModularVisual },
     { id: 'database', n: 3, Visual: DatabaseVisual },
     { id: 'api', n: 4, Visual: APIVisual },
 ];
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-
 /**
- * How I build: a giant drifting title, the method as four large numbered
- * rows (rules draw in as they arrive), each opening its animated diagram in
- * place, and a closing line set in mixed styles. Only the open row's
- * diagram is mounted.
+ * How I build: the heading builds letter by letter, then the four steps
+ * arrive one by one as full-screen panels that slide over each other. Each
+ * panel is opaque, so its diagram shows at full size with nothing in front
+ * of it. Only the panel on top (and the one sliding in) mounts its diagram;
+ * covered panels drop theirs, since the diagrams animate continuously.
  */
 export default function Architecture() {
     const t = useTranslations('Architecture');
-    const reduce = useReducedMotion();
-    const [open, setOpen] = useState<string | null>(STEPS[0].id);
+    const stackRef = useRef<HTMLOListElement>(null);
+    const [active, setActive] = useState(0);
+    const { scrollYProgress } = useScroll({ target: stackRef, offset: ['start start', 'end end'] });
+
+    useMotionValueEvent(scrollYProgress, 'change', (p) => {
+        const next = Math.min(STEPS.length - 1, Math.max(0, Math.round(p * (STEPS.length - 1))));
+        if (next !== active) setActive(next);
+    });
 
     return (
-        <section id="architecture" data-world-section="architecture" className="relative w-full py-28 md:py-36">
+        <section id="architecture" data-world-section="architecture" className="relative w-full pt-28 pb-28 md:pt-36 md:pb-36">
             <div className="mx-auto max-w-[1600px] px-6 md:px-16 lg:px-24">
                 <SectionHead index="04" title={t('title')} note={t('note')} />
             </div>
@@ -53,70 +58,58 @@ export default function Architecture() {
                 <p className="mt-14 max-w-[40ch] text-lg leading-relaxed text-muted-foreground md:ml-[33%] md:mt-20 md:text-2xl md:leading-snug">
                     {t('description')}
                 </p>
+            </div>
 
-                <ol className="mt-16 md:mt-24">
-                    {STEPS.map((s, i) => {
-                        const isOpen = open === s.id;
-                        const panelId = `arch-step-${s.id}`;
-                        return (
-                            <m.li
-                                key={s.id}
-                                className="relative"
-                                initial={reduce ? false : 'hidden'}
-                                whileInView="shown"
-                                viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-                            >
-                                <m.span
-                                    aria-hidden="true"
-                                    className="absolute inset-x-0 top-0 h-px origin-left bg-foreground/20"
-                                    variants={{ hidden: { scaleX: 0 }, shown: { scaleX: 1, transition: { duration: 0.9, delay: i * 0.08, ease: EASE } } }}
-                                />
-                                <button
-                                    type="button"
-                                    aria-expanded={isOpen}
-                                    aria-controls={panelId}
-                                    onClick={() => setOpen(isOpen ? null : s.id)}
-                                    className="group grid w-full grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-4 py-6 text-left md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)_auto] md:gap-x-8 md:py-8"
-                                >
-                                    <span className="font-[family-name:var(--font-mono)] text-sm text-[var(--color-particle-b)]">
-                                        {String(s.n).padStart(2, '0')}
-                                    </span>
-                                    <span className="font-[family-name:var(--font-display)] text-[clamp(1.75rem,3.6vw,3.5rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.01em] transition-colors [font-stretch:75%] group-hover:text-[var(--color-particle-a)]">
+            {/* Full-screen steps, stacking as you scroll. */}
+            <ol ref={stackRef} className="mt-16 md:mt-24">
+                {STEPS.map((s, i) => {
+                    // Mount diagrams around the top panel: the one being covered,
+                    // the top one, and the one arriving next.
+                    const live = Math.abs(i - active) <= 1;
+                    return (
+                        <li
+                            key={s.id}
+                            className="sticky top-0 h-[100svh] border-t border-foreground/15 bg-background shadow-[0_-30px_60px_rgb(0_0_0/0.55)]"
+                            style={{ zIndex: i + 1 }}
+                            aria-current={i === active ? 'step' : undefined}
+                        >
+                            <div className="mx-auto flex h-full max-w-[1600px] flex-col px-6 pt-8 pb-24 md:px-16 md:pt-28 md:pb-10 lg:px-24">
+                                <div className="grid items-end gap-x-10 gap-y-3 md:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)]">
+                                    <p className="flex items-baseline gap-2 font-[family-name:var(--font-display)] font-extrabold leading-[0.8] [font-stretch:75%]">
+                                        <span className="text-[clamp(3.5rem,7vw,6.5rem)] text-[var(--color-particle-b)]">{String(s.n).padStart(2, '0')}</span>
+                                        <span className="font-[family-name:var(--font-mono)] text-sm font-normal text-muted-foreground [font-stretch:100%]">/ 04</span>
+                                    </p>
+                                    <h3 className="font-[family-name:var(--font-display)] text-[clamp(2rem,4.4vw,4.25rem)] font-extrabold uppercase leading-[0.9] [font-stretch:75%]">
                                         {t(`f${s.n}_title`)}
-                                    </span>
-                                    <span className="col-span-full row-start-2 mt-2 max-w-[44ch] text-sm leading-relaxed text-muted-foreground md:col-span-1 md:row-start-auto md:mt-0 md:text-base">
-                                        {t(`f${s.n}_desc`)}
-                                    </span>
-                                    <span
-                                        className={`col-start-3 row-start-1 grid h-11 w-11 md:row-start-auto place-items-center rounded-full border transition-[transform,background-color,border-color] duration-300 md:col-start-auto ${
-                                            isOpen ? 'rotate-45 border-foreground bg-foreground text-background' : 'border-foreground/25 group-hover:border-foreground'
-                                        }`}
-                                        aria-hidden="true"
-                                    >
-                                        <Plus className="h-5 w-5" />
-                                    </span>
-                                </button>
+                                    </h3>
+                                    <p className="max-w-[46ch] text-sm leading-relaxed text-muted-foreground md:text-base">{t(`f${s.n}_desc`)}</p>
+                                </div>
 
-                                {/* grid-rows trick: animates height without measuring. */}
-                                <div
-                                    id={panelId}
-                                    className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
-                                >
-                                    <div className="overflow-hidden">
-                                        {isOpen ? (
-                                            <div className="mb-8 flex h-[19rem] items-center justify-center overflow-hidden rounded-2xl border border-foreground/15 bg-[#0d0a24] p-4 sm:h-[24rem] md:mb-10 md:h-[30rem] md:p-10">
-                                                <div className="flex w-full origin-center scale-[0.6] items-center justify-center sm:scale-75 md:scale-90 lg:scale-100 motion-safe:animate-fade-in">
+                                {/* Diagram at full size, nothing over it. */}
+                                <div className="relative mt-6 min-h-0 flex-1 md:mt-8">
+                                    <div className="h-full overflow-x-auto overflow-y-hidden rounded-2xl border border-foreground/15 bg-[#0d0a24]">
+                                        <div
+                                            className="flex h-full w-full items-center justify-center p-6 md:p-10"
+                                            style={s.minWidth ? { minWidth: s.minWidth } : undefined}
+                                        >
+                                            {live ? (
+                                                <div className={`flex w-full items-center justify-center motion-safe:animate-fade-in ${s.minWidth ? '' : 'lg:scale-125 xl:scale-[1.35]'}`}>
                                                     <s.Visual />
                                                 </div>
-                                            </div>
-                                        ) : null}
+                                            ) : null}
+                                        </div>
                                     </div>
+                                    {s.minWidth ? (
+                                        <p className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-background/85 px-3 py-1 text-xs text-muted-foreground md:hidden">
+                                            {t('swipeHint')} →
+                                        </p>
+                                    ) : null}
                                 </div>
-                            </m.li>
-                        );
-                    })}
-                </ol>
-            </div>
+                            </div>
+                        </li>
+                    );
+                })}
+            </ol>
 
             {/* Closing line in mixed styles. */}
             <DriftLines

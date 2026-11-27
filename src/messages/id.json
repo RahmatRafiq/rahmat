@@ -204,7 +204,8 @@
         "quote1": "Direncanakan",
         "quote2": "di awal —",
         "quote3": "dibangun",
-        "quote4": "agar bertahan."
+        "quote4": "agar bertahan.",
+        "swipeHint": "Geser untuk melihat diagram penuh"
     },
     "DevFlowVisual": {
         "title": "SISTEM DEVELOPMENT LIFECYCLE",

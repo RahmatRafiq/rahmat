@@ -204,7 +204,8 @@
         "quote1": "Planned",
         "quote2": "up front —",
         "quote3": "built",
-        "quote4": "to last."
+        "quote4": "to last.",
+        "swipeHint": "Swipe to see the full diagram"
     },
     "DevFlowVisual": {
         "title": "SYSTEM DEVELOPMENT LIFECYCLE",

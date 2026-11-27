@@ -32,6 +32,10 @@ html {
   --color-accent-foreground: var(--palette-ink);
 
   --color-highlight: var(--palette-seaglass);
+  /* Solid colour band behind the "So far" numbers. */
+  --color-band: var(--palette-indigo);
+  --color-band-foreground: #ffffff;
+
   --color-success: var(--palette-ok);
   --color-danger: var(--palette-alert);
   --color-border: var(--palette-line);

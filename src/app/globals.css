@@ -50,6 +50,13 @@ html {
   --animate-scroll: scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite;
 
   --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-tile-bob: tile-bob 4s ease-in-out infinite;
+
+  @keyframes tile-bob {
+    50% {
+      transform: translateY(-0.08em);
+    }
+  }
 
   @keyframes fade-in {
     from {

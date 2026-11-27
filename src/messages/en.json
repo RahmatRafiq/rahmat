@@ -31,7 +31,9 @@
         "cat1_title": "Languages & Frameworks",
         "cat2_title": "Database & Storage",
         "cat3_title": "API & Dev Tooling",
-        "cat4_title": "DevOps & MLOps"
+        "cat4_title": "DevOps & MLOps",
+        "note": "4 areas · {count} tools",
+        "lead": "I build backends in Golang <go></go> and Laravel <lv></lv>, interfaces in React <re></re> and Next.js, keep data in PostgreSQL <db></db> and Redis, and ship with Docker <dk></dk> on Linux. <dim>Plus REST APIs, JWT, Swagger, Supabase, MongoDB, CI/CD and MCP.</dim>"
     },
     "Experience": {
         "title": "Professional Experience",
@@ -183,7 +185,14 @@
         "f3_title": "Database Strategy",
         "f3_desc": "Design how data is stored and indexed so the app stays fast and reliable as it grows.",
         "f4_title": "API Orchestration",
-        "f4_desc": "Connect services with secure sign-in and clear documentation, so everything works together safely."
+        "f4_desc": "Connect services with secure sign-in and clear documentation, so everything works together safely.",
+        "note": "planned up front · built to last",
+        "big1": "How I",
+        "big2": "build",
+        "quote1": "Planned",
+        "quote2": "up front —",
+        "quote3": "built",
+        "quote4": "to last."
     },
     "DevFlowVisual": {
         "title": "SYSTEM DEVELOPMENT LIFECYCLE",

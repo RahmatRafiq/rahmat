@@ -1,180 +1,133 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { m, AnimatePresence } from 'framer-motion';
-import {
-    Network,
-    Layers,
-    Share2,
-    ClipboardList,
-    ChevronDown,
-    LucideIcon
-} from 'lucide-react';
-import { cn } from '../../lib/utils';
+import { useState, type ComponentType } from 'react';
+import { m, useReducedMotion } from 'framer-motion';
+import { Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import DriftLines, { SectionHead } from '../ui/DriftLines';
 
 import DevFlowVisual from './architecture/visuals/DevFlowVisual';
 import ModularVisual from './architecture/visuals/ModularVisual';
 import DatabaseVisual from './architecture/visuals/DatabaseVisual';
 import APIVisual from './architecture/visuals/APIVisual';
 
-interface ArchitectureFeature {
-    id: string;
-    title: string;
-    desc: string;
-    icon: LucideIcon;
-    Visual: React.ComponentType;
-    color: string;
-}
+const STEPS: { id: string; n: 1 | 2 | 3 | 4; Visual: ComponentType }[] = [
+    { id: 'uml', n: 1, Visual: DevFlowVisual },
+    { id: 'modular', n: 2, Visual: ModularVisual },
+    { id: 'database', n: 3, Visual: DatabaseVisual },
+    { id: 'api', n: 4, Visual: APIVisual },
+];
 
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+/**
+ * How I build: a giant drifting title, the method as four large numbered
+ * rows (rules draw in as they arrive), each opening its animated diagram in
+ * place, and a closing line set in mixed styles. Only the open row's
+ * diagram is mounted.
+ */
 export default function Architecture() {
     const t = useTranslations('Architecture');
-
-    const architectureFeatures: ArchitectureFeature[] = [
-        {
-            id: 'uml',
-            title: t('f1_title'),
-            desc: t('f1_desc'),
-            icon: ClipboardList,
-            Visual: DevFlowVisual,
-            color: 'from-blue-600/20 to-primary/20',
-        },
-        {
-            id: 'modular',
-            title: t('f2_title'),
-            desc: t('f2_desc'),
-            icon: Layers,
-            Visual: ModularVisual,
-            color: 'from-emerald-600/20 to-teal-600/20',
-        },
-        {
-            id: 'database',
-            title: t('f3_title'),
-            desc: t('f3_desc'),
-            icon: Network,
-            Visual: DatabaseVisual,
-            color: 'from-primary/5 to-transparent',
-        },
-        {
-            id: 'api',
-            title: t('f4_title'),
-            desc: t('f4_desc'),
-            icon: Share2,
-            Visual: APIVisual,
-            color: 'from-amber-600/20 to-orange-600/20',
-        },
-    ];
-
-    const [activeTab, setActiveTab] = useState('uml');
-    const activeFeature = architectureFeatures.find(f => f.id === activeTab)!;
+    const reduce = useReducedMotion();
+    const [open, setOpen] = useState<string | null>(STEPS[0].id);
 
     return (
-        <section id="architecture" data-world-section="architecture" className="w-full py-32 relative overflow-hidden">
-            <div className="px-6 md:px-16 lg:px-24 max-w-[1800px] mx-auto">
-                <div className="mb-16 md:mb-24 max-w-[1600px] mx-auto">
-                    <p className="section-index mb-5" aria-hidden="true">(04)</p>
-                    <h2 className="display-title mb-8 max-w-[16ch]">{t('title')}</h2>
-                </div>
+        <section id="architecture" data-world-section="architecture" className="relative w-full py-28 md:py-36">
+            <div className="mx-auto max-w-[1600px] px-6 md:px-16 lg:px-24">
+                <SectionHead index="04" title={t('title')} note={t('note')} />
+            </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch min-h-[600px] max-w-[1600px] mx-auto">
-                    {/* Control Panel / Accordion Container */}
-                    <div className="lg:col-span-4 flex flex-col gap-4">
-                        {architectureFeatures.map((feature) => (
-                            <div key={feature.id} className="flex flex-col gap-4">
+            <DriftLines
+                as="h2"
+                label={t('title')}
+                className="mt-8 md:mt-12"
+                lines={[
+                    { text: t('big1'), indent: 0.04, drift: -0.7 },
+                    { text: t('big2'), indent: 0.2, drift: 0.7, tone: 'outline' },
+                ]}
+            />
+
+            <div className="mx-auto max-w-[1600px] px-6 md:px-16 lg:px-24">
+                <p className="mt-14 max-w-[40ch] text-lg leading-relaxed text-muted-foreground md:ml-[33%] md:mt-20 md:text-2xl md:leading-snug">
+                    {t('description')}
+                </p>
+
+                <ol className="mt-16 md:mt-24">
+                    {STEPS.map((s, i) => {
+                        const isOpen = open === s.id;
+                        const panelId = `arch-step-${s.id}`;
+                        return (
+                            <m.li
+                                key={s.id}
+                                className="relative"
+                                initial={reduce ? false : 'hidden'}
+                                whileInView="shown"
+                                viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+                            >
+                                <m.span
+                                    aria-hidden="true"
+                                    className="absolute inset-x-0 top-0 h-px origin-left bg-foreground/20"
+                                    variants={{ hidden: { scaleX: 0 }, shown: { scaleX: 1, transition: { duration: 0.9, delay: i * 0.08, ease: EASE } } }}
+                                />
                                 <button
-                                    onClick={() => setActiveTab(feature.id)}
-                                    className={cn(
-                                        'w-full text-left p-6 md:p-8 rounded-lg border transition-all duration-500 group relative overflow-hidden flex-1 flex flex-col justify-center',
-                                        activeTab === feature.id
-                                            ? 'glass-premium border-primary/50 shadow-2xl'
-                                            : 'bg-secondary border-border hover:border-border'
-                                    )}
+                                    type="button"
+                                    aria-expanded={isOpen}
+                                    aria-controls={panelId}
+                                    onClick={() => setOpen(isOpen ? null : s.id)}
+                                    className="group grid w-full grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-x-4 py-6 text-left md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)_auto] md:gap-x-8 md:py-8"
                                 >
-                                    <div className={cn(
-                                        'absolute inset-0 bg-gradient-to-br opacity-0 transition-opacity duration-500',
-                                        feature.color,
-                                        activeTab === feature.id ? 'opacity-30' : 'group-hover:opacity-10'
-                                    )} />
-
-                                    <div className="flex items-center gap-6 relative z-10">
-                                        <div className={cn(
-                                            'p-3 md:p-4 rounded-lg transition-all duration-500',
-                                            activeTab === feature.id ? 'bg-primary text-primary-foreground scale-110 shadow-lg' : 'bg-secondary text-muted-foreground'
-                                        )}>
-                                            <feature.icon className="w-5 h-5 md:w-6 md:h-6" />
-                                        </div>
-                                        <div className="flex-1">
-                                            <h3 className={cn(
-                                                'text-base md:text-lg font-black tracking-tight transition-colors',
-                                                activeTab === feature.id ? 'text-foreground' : 'text-muted-foreground group-hover:text-muted-foreground'
-                                            )}>
-                                                {feature.title}
-                                            </h3>
-                                            <p className={cn(
-                                                "text-xs font-semibold mt-1 opacity-70",
-                                                activeTab === feature.id ? "text-primary" : "text-muted-foreground"
-                                            )}>{feature.desc}</p>
-                                        </div>
-                                        {/* Chevron indicator for mobile accordion */}
-                                        <ChevronDown
-                                            size={20}
-                                            className={cn(
-                                                'md:hidden transition-transform duration-500 text-muted-foreground',
-                                                activeTab === feature.id && 'rotate-180 text-foreground'
-                                            )}
-                                        />
-                                    </div>
+                                    <span className="font-[family-name:var(--font-mono)] text-sm text-[var(--color-particle-b)]">
+                                        {String(s.n).padStart(2, '0')}
+                                    </span>
+                                    <span className="font-[family-name:var(--font-display)] text-[clamp(1.75rem,3.6vw,3.5rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.01em] transition-colors [font-stretch:75%] group-hover:text-[var(--color-particle-a)]">
+                                        {t(`f${s.n}_title`)}
+                                    </span>
+                                    <span className="col-span-full row-start-2 mt-2 max-w-[44ch] text-sm leading-relaxed text-muted-foreground md:col-span-1 md:row-start-auto md:mt-0 md:text-base">
+                                        {t(`f${s.n}_desc`)}
+                                    </span>
+                                    <span
+                                        className={`col-start-3 row-start-1 grid h-11 w-11 md:row-start-auto place-items-center rounded-full border transition-[transform,background-color,border-color] duration-300 md:col-start-auto ${
+                                            isOpen ? 'rotate-45 border-foreground bg-foreground text-background' : 'border-foreground/25 group-hover:border-foreground'
+                                        }`}
+                                        aria-hidden="true"
+                                    >
+                                        <Plus className="h-5 w-5" />
+                                    </span>
                                 </button>
 
-                                {/* Mobile Accordion Content */}
-                                <AnimatePresence>
-                                    {activeTab === feature.id && (
-                                        <m.div
-                                            initial={{ height: 0, opacity: 0 }}
-                                            animate={{ height: 'auto', opacity: 1 }}
-                                            exit={{ height: 0, opacity: 0 }}
-                                            transition={{ duration: 0.5, ease: "circOut" }}
-                                            className="lg:hidden glass-premium rounded-lg overflow-hidden"
-                                        >
-                                            <div className="p-8 flex flex-col items-center justify-center min-h-[300px] relative">
-                                                <div className={cn('absolute inset-0 bg-gradient-to-br opacity-20', feature.color)} />
-                                                <div className="relative z-10 w-full h-full flex items-center justify-center scale-90">
-                                                    <feature.Visual />
+                                {/* grid-rows trick: animates height without measuring. */}
+                                <div
+                                    id={panelId}
+                                    className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+                                >
+                                    <div className="overflow-hidden">
+                                        {isOpen ? (
+                                            <div className="mb-8 flex h-[19rem] items-center justify-center overflow-hidden rounded-2xl border border-foreground/15 bg-[#0d0a24] p-4 sm:h-[24rem] md:mb-10 md:h-[30rem] md:p-10">
+                                                <div className="flex w-full origin-center scale-[0.6] items-center justify-center sm:scale-75 md:scale-90 lg:scale-100 motion-safe:animate-fade-in">
+                                                    <s.Visual />
                                                 </div>
                                             </div>
-                                        </m.div>
-                                    )}
-                                </AnimatePresence>
-                            </div>
-                        ))}
-                    </div>
-
-                    {/* Visualization Panel - Desktop Only */}
-                    <div className="hidden lg:flex lg:col-span-8 glass-premium rounded-lg p-12 relative flex-col items-center justify-center overflow-hidden min-h-[400px]">
-                        <div className={cn('absolute inset-0 bg-gradient-to-br opacity-20 transition-all duration-1000', activeFeature.color)} />
-
-                        <div className="relative z-10 w-full h-full flex items-center justify-center scale-90 md:scale-100">
-                            <AnimatePresence mode="wait">
-                                <m.div
-                                    key={activeTab}
-                                    initial={{ opacity: 0, scale: 0.9, filter: 'blur(20px)' }}
-                                    animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                                    exit={{ opacity: 0, scale: 0.9, filter: 'blur(20px)' }}
-                                    transition={{ duration: 0.5, ease: "circOut" }}
-                                    className="w-full h-full flex items-center justify-center"
-                                >
-                                    <activeFeature.Visual />
-                                </m.div>
-                            </AnimatePresence>
-                        </div>
-
-                        <div className="absolute bottom-10 right-10 flex flex-col items-end opacity-20 pointer-events-none select-none">
-                            <div className="text-xs font-black mb-2">{activeFeature.id}</div>
-                            <div className="h-px w-20 bg-muted" />
-                        </div>
-                    </div>
-                </div>
+                                        ) : null}
+                                    </div>
+                                </div>
+                            </m.li>
+                        );
+                    })}
+                </ol>
             </div>
+
+            {/* Closing line in mixed styles. */}
+            <DriftLines
+                className="mt-20 md:mt-32"
+                size="lg"
+                label={`${t('quote1')} ${t('quote2')} ${t('quote3')} ${t('quote4')}`}
+                lines={[
+                    { text: t('quote1'), indent: 0.04, drift: -0.4 },
+                    { text: t('quote2'), indent: 0.3, drift: 0.4, tone: 'outline' },
+                    { text: t('quote3'), indent: 0.12, drift: -0.3, tone: 'accent' },
+                    { text: t('quote4'), indent: 0.4, drift: 0.35 },
+                ]}
+            />
         </section>
     );
 }

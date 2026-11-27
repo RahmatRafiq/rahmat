@@ -18,6 +18,8 @@ const jakarta = Plus_Jakarta_Sans({
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
+  // Width axis: the giant section lines use the condensed cut (font-stretch).
+  axes: ["wdth"],
   display: 'swap',
   variable: '--font-display-face',
 });

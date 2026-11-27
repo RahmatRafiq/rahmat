@@ -31,7 +31,9 @@
         "cat1_title": "Bahasa & Framework",
         "cat2_title": "Database & Penyimpanan",
         "cat3_title": "API & Tooling",
-        "cat4_title": "DevOps & MLOps"
+        "cat4_title": "DevOps & MLOps",
+        "note": "4 bidang · {count} alat",
+        "lead": "Saya membangun backend dengan Golang <go></go> dan Laravel <lv></lv>, antarmuka dengan React <re></re> dan Next.js, menyimpan data di PostgreSQL <db></db> dan Redis, lalu merilis dengan Docker <dk></dk> di Linux. <dim>Ditambah REST API, JWT, Swagger, Supabase, MongoDB, CI/CD, dan MCP.</dim>"
     },
     "Experience": {
         "title": "Pengalaman Profesional",
@@ -183,7 +185,14 @@
         "f3_title": "Strategi Database",
         "f3_desc": "Merancang cara data disimpan dan diindeks agar aplikasi tetap cepat dan andal saat berkembang.",
         "f4_title": "Orkestrasi API",
-        "f4_desc": "Menghubungkan layanan dengan autentikasi yang aman dan dokumentasi yang jelas, sehingga semuanya bekerja bersama dengan aman."
+        "f4_desc": "Menghubungkan layanan dengan autentikasi yang aman dan dokumentasi yang jelas, sehingga semuanya bekerja bersama dengan aman.",
+        "note": "direncanakan di awal · dibangun agar bertahan",
+        "big1": "Cara saya",
+        "big2": "membangun",
+        "quote1": "Direncanakan",
+        "quote2": "di awal —",
+        "quote3": "dibangun",
+        "quote4": "agar bertahan."
     },
     "DevFlowVisual": {
         "title": "SISTEM DEVELOPMENT LIFECYCLE",

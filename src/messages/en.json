@@ -148,7 +148,12 @@
         "keyFeatures": "Key Features",
         "share": "Share",
         "shareCopied": "Link copied",
-        "backToProjects": "Back to Work"
+        "backToProjects": "Back to Work",
+        "all": "All",
+        "allWork": "All work",
+        "viewAll": "View all",
+        "backToPortfolio": "Portfolio",
+        "moreOnGithub": "More on GitHub"
     },
     "Contact": {
         "title1": "Let’s talk.",

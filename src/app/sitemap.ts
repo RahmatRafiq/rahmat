@@ -34,14 +34,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
         },
     ];
 
-    const projectPages: MetadataRoute.Sitemap = routing.locales.flatMap((locale) =>
-        getAllSlugs().map((slug) => ({
+    const projectPages: MetadataRoute.Sitemap = routing.locales.flatMap((locale) => [
+        {
+            url: `${appUrl}/${locale}/projects`,
+            lastModified,
+            changeFrequency: 'monthly' as const,
+            priority: 0.8,
+        },
+        ...getAllSlugs().map((slug) => ({
             url: `${appUrl}/${locale}/projects/${slug}`,
             lastModified,
             changeFrequency: 'monthly' as const,
             priority: 0.7,
-        }))
-    );
+        })),
+    ]);
 
     return [...base, ...projectPages];
 }

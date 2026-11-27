@@ -148,7 +148,12 @@
         "keyFeatures": "Fitur Utama",
         "share": "Bagikan",
         "shareCopied": "Link disalin",
-        "backToProjects": "Kembali ke Karya"
+        "backToProjects": "Kembali ke Karya",
+        "all": "Semua",
+        "allWork": "Semua karya",
+        "viewAll": "Lihat semua",
+        "backToPortfolio": "Portofolio",
+        "moreOnGithub": "Lainnya di GitHub"
     },
     "Contact": {
         "title1": "Mari bicara.",

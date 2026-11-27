@@ -85,7 +85,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
     return (
         <div className="min-h-screen relative pt-28 md:pt-32">
             <Link
-                href="/#projects"
+                href="/projects"
                 className="relative z-10 ml-6 md:ml-12 mb-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full panel text-sm font-semibold text-foreground hover:border-foreground/40 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-particle-b)]"
             >
                 <ArrowLeft size={16} />

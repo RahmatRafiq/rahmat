@@ -1,0 +1,117 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import { useTranslations } from 'next-intl';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { Link } from '../../i18n/routing';
+import { siteConfig } from '../../config/site';
+import { projects, PROJECT_ICONS } from '../../data/projects';
+
+const ALL = -1;
+
+/**
+ * The full work index (/projects), opened from "View all" in the homepage
+ * tunnel: a giant "All work (n)" heading, category chips, and a two-column
+ * grid of large covers linking to each project page. Filtering is safe
+ * here: the grid is normal flow, nothing is tied to scroll position.
+ */
+export default function ProjectsIndex() {
+    const t = useTranslations('Projects');
+    const [filter, setFilter] = useState(ALL);
+
+    const chips = [
+        { index: ALL, label: t('all') },
+        ...[0, 1, 2, 3]
+            .filter((c) => projects.some((p) => p.categoryIndex === c))
+            .map((index) => ({ index, label: t(`cat${index + 1}`) })),
+    ];
+    const list = filter === ALL ? projects : projects.filter((p) => p.categoryIndex === filter);
+
+    return (
+        <div className="mx-auto max-w-[1600px] px-6 md:px-16 lg:px-24">
+            <p className="font-[family-name:var(--font-mono)] text-sm text-muted-foreground">
+                <span className="text-[var(--color-particle-b)]">(02)</span> {t('title')}
+            </p>
+            <h1 className="mt-3 font-[family-name:var(--font-display)] text-[clamp(4.5rem,15vw,15rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.02em] [font-stretch:75%]">
+                {t('allWork')}
+                <sup className="relative top-[0.5em] ml-[0.12em] align-top font-[family-name:var(--font-mono)] text-[clamp(1rem,1.4vw,1.5rem)] font-normal tracking-normal text-[var(--color-particle-b)] [font-stretch:100%]">
+                    ({list.length})
+                </sup>
+            </h1>
+
+            <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label={t('title')}>
+                {chips.map((chip) => {
+                    const on = filter === chip.index;
+                    return (
+                        <button
+                            key={chip.index}
+                            type="button"
+                            role="tab"
+                            aria-selected={on}
+                            onClick={() => setFilter(chip.index)}
+                            className={`rounded-full border px-[1.125rem] py-3 text-sm font-medium leading-none transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-particle-b)] ${
+                                on ? 'border-foreground bg-foreground text-background' : 'border-foreground/20 text-foreground hover:border-foreground'
+                            }`}
+                        >
+                            {chip.label}
+                        </button>
+                    );
+                })}
+            </div>
+
+            <ul className="mt-10 grid gap-x-5 gap-y-12 md:mt-14 md:grid-cols-2">
+                {list.map((project) => {
+                    const Icon = PROJECT_ICONS[project.iconName];
+                    const title = t(project.titleKey);
+                    return (
+                        <li key={project.slug} className="motion-safe:animate-fade-in">
+                            <Link href={`/projects/${project.slug}`} className="group block rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-particle-b)]">
+                                <span className="relative block aspect-[1400/1095] overflow-hidden bg-[#0d0a24]">
+                                    {project.image ? (
+                                        <Image
+                                            src={project.image}
+                                            alt={title}
+                                            fill
+                                            sizes="(min-width: 768px) 50vw, 100vw"
+                                            className="object-cover object-left-top transition-transform duration-[900ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                                        />
+                                    ) : (
+                                        // No screenshot: a typographic cover instead of an empty box.
+                                        <span className="flex h-full flex-col justify-between bg-[radial-gradient(120%_90%_at_100%_0%,rgb(91_95_240/0.35),transparent_60%)] p-8 md:p-10">
+                                            {Icon ? <Icon className="h-9 w-9 text-[var(--color-particle-b)]" aria-hidden="true" /> : <span />}
+                                            <span>
+                                                <span className="block font-[family-name:var(--font-display)] text-[clamp(2.5rem,5vw,4.5rem)] font-extrabold uppercase leading-[0.86] [font-stretch:75%]">
+                                                    {title}
+                                                </span>
+                                                <span className="mt-4 block font-[family-name:var(--font-mono)] text-sm text-foreground/70">{project.tags.join(' / ')}</span>
+                                            </span>
+                                        </span>
+                                    )}
+                                </span>
+                                <span className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                                    <span className="rounded-full bg-foreground px-2.5 py-1.5 text-[0.7rem] font-semibold uppercase leading-none tracking-[0.12em] text-background">
+                                        {project.year}
+                                    </span>
+                                    <b className="text-base font-semibold transition-colors group-hover:text-[var(--color-particle-a)] md:text-lg">{title}</b>
+                                    <span className="w-full text-sm text-muted-foreground md:ml-auto md:w-auto">{t(`cat${project.categoryIndex + 1}`)}</span>
+                                </span>
+                            </Link>
+                        </li>
+                    );
+                })}
+            </ul>
+
+            <div className="mt-20 flex flex-wrap items-center justify-between gap-6 border-t border-foreground/15 pt-8 text-sm font-medium uppercase tracking-[0.1em] md:mt-28">
+                <Link href="/#projects" className="inline-flex items-center gap-2.5 hover:underline hover:underline-offset-4">
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                    {t('backToPortfolio')}
+                </Link>
+                <a href={siteConfig.links.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 hover:underline hover:underline-offset-4">
+                    {t('moreOnGithub')}
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+            </div>
+        </div>
+    );
+}

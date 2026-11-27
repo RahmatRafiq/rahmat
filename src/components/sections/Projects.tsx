@@ -13,6 +13,8 @@ import {
     type MotionValue,
 } from 'framer-motion';
 import { useTranslations } from 'next-intl';
+import { ArrowRight } from 'lucide-react';
+import { Link } from '../../i18n/routing';
 import { projects, type ProjectMeta } from '../../data/projects';
 import { smoothScrollTo } from '../SmoothScroll';
 
@@ -127,6 +129,18 @@ function Tunnel({ onOpen }: { onOpen: (p: ProjectMeta) => void }) {
                                 : `( ${CATS.map((c) => t(`cat${c + 1}`)).join(' · ')} )`}
                         </p>
                     </div>
+                </div>
+
+                {/* "View all" stays put under the title while titles swap. */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-[16svh] z-20 flex justify-center md:bottom-[18svh]">
+                    <Link
+                        href="/projects"
+                        className="pointer-events-auto inline-flex items-center gap-3 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.08em] text-background shadow-[0_10px_40px_rgb(0_0_0/0.4)] transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-[var(--color-particle-a)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-particle-b)]"
+                    >
+                        {t('viewAll')}
+                        <span className="font-[family-name:var(--font-mono)] text-xs font-normal opacity-60">({projects.length})</span>
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
                 </div>
 
                 <p className="absolute bottom-6 left-6 z-10 font-[family-name:var(--font-mono)] text-xs text-muted-foreground md:bottom-10 md:left-12">

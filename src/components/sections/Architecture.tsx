@@ -3,7 +3,7 @@
 import { useRef, useState, type ComponentType } from 'react';
 import { useMotionValueEvent, useScroll } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import DriftLines, { SectionHead } from '../ui/DriftLines';
+import RevealLines, { SectionHead } from '../ui/RevealLines';
 import BuildLines from '../ui/BuildLines';
 
 import DevFlowVisual from './architecture/visuals/DevFlowVisual';
@@ -11,12 +11,16 @@ import ModularVisual from './architecture/visuals/ModularVisual';
 import DatabaseVisual from './architecture/visuals/DatabaseVisual';
 import APIVisual from './architecture/visuals/APIVisual';
 
-/** minWidth: the width a diagram needs to stay legible; narrower screens scroll it sideways. */
-const STEPS: { id: string; n: 1 | 2 | 3 | 4; Visual: ComponentType; minWidth?: number }[] = [
+/**
+ * minWidth: the width a diagram needs to stay legible; narrower screens scroll it sideways.
+ * zoom: how much a small diagram is enlarged on wide screens to fill its panel.
+ */
+const ZOOM = 'lg:scale-125 xl:scale-[1.35]';
+const STEPS: { id: string; n: 1 | 2 | 3 | 4; Visual: ComponentType; minWidth?: number; zoom?: string }[] = [
     { id: 'uml', n: 1, Visual: DevFlowVisual, minWidth: 720 },
     { id: 'modular', n: 2, Visual: ModularVisual },
     { id: 'database', n: 3, Visual: DatabaseVisual },
-    { id: 'api', n: 4, Visual: APIVisual },
+    { id: 'api', n: 4, Visual: APIVisual, zoom: 'lg:scale-[1.6] xl:scale-[1.8]' },
 ];
 
 /**
@@ -93,7 +97,7 @@ export default function Architecture() {
                                             style={s.minWidth ? { minWidth: s.minWidth } : undefined}
                                         >
                                             {live ? (
-                                                <div className={`flex w-full items-center justify-center motion-safe:animate-fade-in ${s.minWidth ? '' : 'lg:scale-125 xl:scale-[1.35]'}`}>
+                                                <div className={`flex w-full items-center justify-center motion-safe:animate-fade-in ${s.minWidth ? '' : (s.zoom ?? ZOOM)}`}>
                                                     <s.Visual />
                                                 </div>
                                             ) : null}
@@ -112,15 +116,15 @@ export default function Architecture() {
             </ol>
 
             {/* Closing line in mixed styles. */}
-            <DriftLines
+            <RevealLines
                 className="mt-20 md:mt-32"
                 size="lg"
                 label={`${t('quote1')} ${t('quote2')} ${t('quote3')} ${t('quote4')}`}
                 lines={[
-                    { text: t('quote1'), indent: 0.04, drift: -0.4 },
-                    { text: t('quote2'), indent: 0.3, drift: 0.4, tone: 'outline' },
-                    { text: t('quote3'), indent: 0.12, drift: -0.3, tone: 'accent' },
-                    { text: t('quote4'), indent: 0.4, drift: 0.35 },
+                    { text: t('quote1'), indent: 0.04 },
+                    { text: t('quote2'), indent: 0.3, tone: 'outline' },
+                    { text: t('quote3'), indent: 0.12, tone: 'accent' },
+                    { text: t('quote4'), indent: 0.4 },
                 ]}
             />
         </section>

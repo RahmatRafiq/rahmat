@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { m, useReducedMotion } from 'framer-motion';
 import { Atom, Container, Database, Server, Zap, type LucideIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import DriftLines, { SectionHead } from '../ui/DriftLines';
+import RevealLines, { SectionHead } from '../ui/RevealLines';
 
 const GROUPS = [
     { key: 'cat1_title', skills: ['Golang', 'Laravel', 'TypeScript', 'React', 'Next.js', 'Tailwind', 'Fiber'] },
@@ -39,15 +39,15 @@ export default function Skills() {
                 <SectionHead index="03" title={t('title')} note={t('note', { count: TOOL_COUNT })} />
             </div>
 
-            <DriftLines
+            <RevealLines
                 as="h2"
                 label={t('title')}
                 className="mt-8 md:mt-12"
                 lines={[
-                    { text: 'Backend', indent: 0.04, drift: -0.6 },
-                    { text: 'Frontend', indent: 0.22, drift: 0.6, tone: 'outline' },
-                    { text: 'Data', indent: 0.1, drift: -0.4 },
-                    { text: 'DevOps', indent: 0.34, drift: 0.5, tone: 'accent' },
+                    { text: 'Backend', indent: 0.04 },
+                    { text: 'Frontend', indent: 0.22, tone: 'outline' },
+                    { text: 'Data', indent: 0.1 },
+                    { text: 'DevOps', indent: 0.34, tone: 'accent' },
                 ]}
             />
 

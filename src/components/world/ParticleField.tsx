@@ -7,6 +7,7 @@ import { MorphBuffers } from './morphBuffers'
 import { particlesFragment, particlesVertex } from './particles.glsl'
 import { mulberry32 } from './shapes'
 import { worldState } from './worldState'
+import { palette } from '../../config/theme'
 
 const SEED_SALT = 0x5eed
 
@@ -46,8 +47,8 @@ export default function ParticleField({
   shapes,
   count,
   animate,
-  colorA = '#818cf8',
-  colorB = '#22d3ee',
+  colorA = palette.periwinkle,
+  colorB = palette.seaglass,
   drawCount,
 }: ParticleFieldProps) {
   // GPU resources are created once per particle count and never reallocated.
@@ -81,8 +82,8 @@ export default function ParticleField({
           uPointer: { value: new THREE.Vector2(0, 0) },
           uRepel: { value: 1 },
           uPixelRatio: { value: 1 },
-          uColorA: { value: new THREE.Color('#818cf8') },
-          uColorB: { value: new THREE.Color('#22d3ee') },
+          uColorA: { value: new THREE.Color(palette.periwinkle) },
+          uColorB: { value: new THREE.Color(palette.seaglass) },
           uDim: { value: 1 },
         },
         transparent: true,

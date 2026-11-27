@@ -58,7 +58,7 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                                 href={project.links.demo}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-3 rounded-[14px] bg-foreground px-6 py-4 text-sm font-medium uppercase tracking-[0.06em] text-background transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-particle-b)]"
+                                className="inline-flex items-center gap-3 rounded-lg bg-foreground px-6 py-4 text-sm font-medium uppercase tracking-[0.06em] text-background transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
                             >
                                 {t('livePreview')}
                                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -69,7 +69,7 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                                 href={project.links.github}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2.5 rounded-[14px] border border-foreground/25 px-5 py-4 text-sm font-medium uppercase tracking-[0.06em] transition-colors hover:border-foreground"
+                                className="inline-flex items-center gap-2.5 rounded-lg border border-foreground/25 px-5 py-4 text-sm font-medium uppercase tracking-[0.06em] transition-colors hover:border-foreground"
                             >
                                 <Github className="h-4 w-4" aria-hidden="true" />
                                 GitHub
@@ -80,7 +80,7 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                                 href={project.links.npm}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2.5 rounded-[14px] border border-foreground/25 px-5 py-4 text-sm font-medium uppercase tracking-[0.06em] transition-colors hover:border-foreground"
+                                className="inline-flex items-center gap-2.5 rounded-lg border border-foreground/25 px-5 py-4 text-sm font-medium uppercase tracking-[0.06em] transition-colors hover:border-foreground"
                             >
                                 <Package className="h-4 w-4" aria-hidden="true" />
                                 npm
@@ -94,7 +94,7 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                 <div className="grid gap-4 lg:col-span-8 lg:border-l lg:border-foreground/15 lg:pl-5">
                     {images.length > 0 ? (
                         images.map((src, i) => (
-                            <figure key={src} className="m-0 overflow-hidden bg-[#0d0a24]">
+                            <figure key={src} className="m-0 overflow-hidden bg-card">
                                 <Image
                                     src={src}
                                     alt={i === 0 ? title : `${title} — ${i + 1}`}
@@ -107,8 +107,8 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                             </figure>
                         ))
                     ) : (
-                        <div className="flex aspect-[16/10] flex-col justify-between bg-[#0d0a24] bg-[radial-gradient(120%_90%_at_100%_0%,rgb(91_95_240/0.35),transparent_60%)] p-8 md:p-12">
-                            {Icon ? <Icon className="h-10 w-10 text-[var(--color-particle-b)]" aria-hidden="true" /> : <span />}
+                        <div className="flex aspect-[16/10] flex-col justify-between bg-muted p-8 md:p-12">
+                            {Icon ? <Icon className="h-10 w-10 text-highlight" aria-hidden="true" /> : <span />}
                             <span className="font-[family-name:var(--font-mono)] text-sm text-foreground/70">{project.tags.join(' / ')}</span>
                         </div>
                     )}
@@ -119,13 +119,13 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
 
                     {project.features && project.features.length > 0 ? (
                         <section className="mt-12 md:mt-16" aria-labelledby="case-features">
-                            <h2 id="case-features" className="mb-2 font-[family-name:var(--font-mono)] text-sm text-muted-foreground">
+                            <h2 id="case-features" className="mb-2 text-sm text-muted-foreground">
                                 {t('keyFeatures')}
                             </h2>
                             <ol>
                                 {project.features.map((f, i) => (
                                     <li key={f.titleKey} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 border-t border-foreground/15 py-6 md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1.4fr)] md:gap-x-8">
-                                        <span className="font-[family-name:var(--font-mono)] text-sm text-[var(--color-particle-b)]">{String(i + 1).padStart(2, '0')}</span>
+                                        <span className="font-[family-name:var(--font-mono)] text-sm text-highlight">{String(i + 1).padStart(2, '0')}</span>
                                         <span className="font-[family-name:var(--font-display)] text-xl font-bold md:text-2xl">{t(f.titleKey)}</span>
                                         <span className="col-start-2 mt-2 text-muted-foreground md:col-start-auto md:mt-0">{t(f.textKey)}</span>
                                     </li>
@@ -141,11 +141,11 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                 href={`/projects/${next.slug}`}
                 className="group mt-24 grid items-end gap-y-4 border-t border-foreground/15 pt-10 pb-6 md:mt-36 md:grid-cols-12 md:gap-x-5 md:pt-16"
             >
-                <span className="font-[family-name:var(--font-mono)] text-sm text-muted-foreground md:col-span-12">{t('nextProject')}</span>
-                <span className="font-[family-name:var(--font-display)] text-[clamp(3.5rem,9vw,10rem)] font-extrabold uppercase leading-[0.86] transition-colors [font-stretch:75%] group-hover:text-[var(--color-particle-a)] md:col-span-7">
+                <span className="text-sm text-muted-foreground md:col-span-12">{t('nextProject')}</span>
+                <span className="font-[family-name:var(--font-display)] text-[clamp(3.5rem,9vw,10rem)] font-extrabold uppercase leading-[0.86] transition-colors [font-stretch:75%] group-hover:text-accent md:col-span-7">
                     {t(next.titleKey)}
                 </span>
-                <span className="relative block aspect-[1400/1095] overflow-hidden bg-[#0d0a24] md:col-span-4 md:col-start-9">
+                <span className="relative block aspect-[1400/1095] overflow-hidden bg-card md:col-span-4 md:col-start-9">
                     {next.image ? (
                         <Image
                             src={next.image}
@@ -155,7 +155,7 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                             className="object-cover object-left-top transition-transform duration-[900ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.04] motion-reduce:transition-none"
                         />
                     ) : (
-                        <span className="flex h-full items-end bg-[radial-gradient(120%_90%_at_100%_0%,rgb(91_95_240/0.35),transparent_60%)] p-6 font-[family-name:var(--font-mono)] text-sm text-foreground/70">
+                        <span className="flex h-full items-end bg-muted p-6 font-[family-name:var(--font-mono)] text-sm text-foreground/70">
                             {next.tags.join(' / ')}
                         </span>
                     )}

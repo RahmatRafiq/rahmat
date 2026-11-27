@@ -30,12 +30,9 @@ export default function ProjectsIndex() {
 
     return (
         <div className="mx-auto max-w-[1600px] px-6 md:px-16 lg:px-24">
-            <p className="font-[family-name:var(--font-mono)] text-sm text-muted-foreground">
-                <span className="text-[var(--color-particle-b)]">(02)</span> {t('title')}
-            </p>
-            <h1 className="mt-3 font-[family-name:var(--font-display)] text-[clamp(4.5rem,15vw,15rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.02em] [font-stretch:75%]">
+            <h1 className="font-[family-name:var(--font-display)] text-[clamp(4.5rem,15vw,15rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.02em] [font-stretch:75%]">
                 {t('allWork')}
-                <sup className="relative top-[0.5em] ml-[0.12em] align-top font-[family-name:var(--font-mono)] text-[clamp(1rem,1.4vw,1.5rem)] font-normal tracking-normal text-[var(--color-particle-b)] [font-stretch:100%]">
+                <sup className="relative top-[0.5em] ml-[0.12em] align-top font-[family-name:var(--font-mono)] text-[clamp(1rem,1.4vw,1.5rem)] font-normal tracking-normal text-highlight [font-stretch:100%]">
                     ({list.length})
                 </sup>
             </h1>
@@ -50,7 +47,7 @@ export default function ProjectsIndex() {
                             role="tab"
                             aria-selected={on}
                             onClick={() => setFilter(chip.index)}
-                            className={`rounded-full border px-[1.125rem] py-3 text-sm font-medium leading-none transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-particle-b)] ${
+                            className={`rounded-full border px-[1.125rem] py-3 text-sm font-medium leading-none transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight ${
                                 on ? 'border-foreground bg-foreground text-background' : 'border-foreground/20 text-foreground hover:border-foreground'
                             }`}
                         >
@@ -66,8 +63,8 @@ export default function ProjectsIndex() {
                     const title = t(project.titleKey);
                     return (
                         <li key={project.slug} className="motion-safe:animate-fade-in">
-                            <Link href={`/projects/${project.slug}`} className="group block rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-particle-b)]">
-                                <span className="relative block aspect-[1400/1095] overflow-hidden bg-[#0d0a24]">
+                            <Link href={`/projects/${project.slug}`} className="group block rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight">
+                                <span className="relative block aspect-[1400/1095] overflow-hidden bg-card">
                                     {project.image ? (
                                         <Image
                                             src={project.image}
@@ -78,8 +75,8 @@ export default function ProjectsIndex() {
                                         />
                                     ) : (
                                         // No screenshot: a typographic cover instead of an empty box.
-                                        <span className="flex h-full flex-col justify-between bg-[radial-gradient(120%_90%_at_100%_0%,rgb(91_95_240/0.35),transparent_60%)] p-8 md:p-10">
-                                            {Icon ? <Icon className="h-9 w-9 text-[var(--color-particle-b)]" aria-hidden="true" /> : <span />}
+                                        <span className="flex h-full flex-col justify-between bg-muted p-8 md:p-10">
+                                            {Icon ? <Icon className="h-9 w-9 text-highlight" aria-hidden="true" /> : <span />}
                                             <span>
                                                 <span className="block font-[family-name:var(--font-display)] text-[clamp(2.5rem,5vw,4.5rem)] font-extrabold uppercase leading-[0.86] [font-stretch:75%]">
                                                     {title}
@@ -93,7 +90,7 @@ export default function ProjectsIndex() {
                                     <span className="rounded-full bg-foreground px-2.5 py-1.5 text-[0.7rem] font-semibold uppercase leading-none tracking-[0.12em] text-background">
                                         {project.year}
                                     </span>
-                                    <b className="text-base font-semibold transition-colors group-hover:text-[var(--color-particle-a)] md:text-lg">{title}</b>
+                                    <b className="text-base font-semibold transition-colors group-hover:text-accent md:text-lg">{title}</b>
                                     <span className="w-full text-sm text-muted-foreground md:ml-auto md:w-auto">{t(`cat${project.categoryIndex + 1}`)}</span>
                                 </span>
                             </Link>

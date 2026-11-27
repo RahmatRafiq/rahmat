@@ -35,7 +35,7 @@ export function ShareIconButton({ slug, copiedLabel }: { slug: string; copiedLab
             onClick={handleShare}
             aria-label={copied ? copiedLabel : 'Share'}
             title={copied ? copiedLabel : 'Share'}
-            className={cn(iconBtn, copied ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400' : 'bg-secondary border-border text-foreground hover:bg-muted')}
+            className={cn(iconBtn, copied ? 'bg-success/15 border-success/30 text-success' : 'bg-secondary border-border text-foreground hover:bg-muted')}
         >
             {copied ? <Check size={18} /> : <Share2 size={18} />}
         </button>
@@ -225,8 +225,7 @@ export default function ProjectDetail({ project, variant }: ProjectDetailProps) 
     // variant === 'page' — wide 2-column layout, full Markdown description
     return (
         <div className="flex flex-col">
-            <div className="relative w-full aspect-video md:aspect-[21/9] overflow-hidden bg-gradient-to-b from-primary/10 to-transparent">
-                <div className={cn('absolute inset-0 bg-gradient-to-br opacity-40', project.color)} />
+            <div className="relative w-full aspect-video md:aspect-[21/9] overflow-hidden bg-muted">
                 {project.image ? (
                     <m.img
                         initial={{ opacity: 0, scale: 1.05 }}

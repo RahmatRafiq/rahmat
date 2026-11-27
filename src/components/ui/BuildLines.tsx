@@ -29,7 +29,7 @@ export default function BuildLines({ lines, label, className = '' }: { lines: Li
                 <span
                     key={li}
                     aria-hidden="true"
-                    className={`block whitespace-nowrap ${line.outline ? 'text-transparent [-webkit-text-stroke:2px_rgb(237_233_254/0.7)]' : 'text-foreground'}`}
+                    className={`block whitespace-nowrap ${line.outline ? 'text-transparent [-webkit-text-stroke:2px_color-mix(in_oklab,var(--color-foreground)_70%,transparent)]' : 'text-foreground'}`}
                     style={{ paddingLeft: `calc(${(line.indent ?? 0) * 100}% * var(--indent))` }}
                 >
                     {[...line.text].map((ch, ci) => {

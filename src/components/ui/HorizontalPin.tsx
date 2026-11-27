@@ -13,7 +13,7 @@ type Props = {
     worldSection?: string;
 };
 
-const PIN_QUERY = '(prefers-reduced-motion: no-preference)';
+const DESKTOP_QUERY = '(min-width: 768px) and (prefers-reduced-motion: no-preference)';
 
 /**
  * Pinned horizontal scroll: the section sticks to the viewport while vertical
@@ -22,8 +22,8 @@ const PIN_QUERY = '(prefers-reduced-motion: no-preference)';
  * panel arrives.
  *
  * Per scroll it only writes one transform (no React state, no allocation).
- * With reduced motion it renders as a normal swipeable row instead (native
- * horizontal scroll with snap).
+ * On small screens or with reduced motion it renders as a normal swipeable
+ * row instead (native horizontal scroll with snap).
  */
 export default function HorizontalPin({ id, className = '', children, trackClassName = '', worldSection }: Props) {
     const sectionRef = useRef<HTMLElement>(null);
@@ -33,7 +33,7 @@ export default function HorizontalPin({ id, className = '', children, trackClass
 
     // Decide mode on the client (SSR renders the swipeable row).
     useEffect(() => {
-        const mq = window.matchMedia(PIN_QUERY);
+        const mq = window.matchMedia(DESKTOP_QUERY);
         const sync = () => setPinned(mq.matches);
         sync();
         mq.addEventListener('change', sync);

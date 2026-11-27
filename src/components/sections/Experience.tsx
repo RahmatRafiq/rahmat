@@ -29,7 +29,6 @@ export default function Experience() {
     return (
         <HorizontalPin id="experience" worldSection="experience" trackClassName="items-stretch px-6 md:px-16 lg:px-24">
             <div className="flex w-[min(36rem,88vw)] shrink-0 flex-col justify-center py-24 pr-10 md:pr-20">
-                <p className="section-index mb-5" aria-hidden="true">(01)</p>
                 <h2 className="mb-8 max-w-[11ch] font-[family-name:var(--font-display)] font-bold leading-[0.95] tracking-[-0.035em] text-[clamp(2.75rem,5vw,5rem)] break-words">
                     {t('title')}
                 </h2>
@@ -46,7 +45,7 @@ export default function Experience() {
                     }`}
                 >
                     <p className="mb-4 flex items-center gap-3 text-sm text-muted-foreground">
-                        <span className="font-[family-name:var(--font-mono)] text-[var(--color-particle-b)]">
+                        <span className="font-[family-name:var(--font-mono)] text-highlight">
                             {String(i + 1).padStart(2, '0')}
                         </span>
                         {job.period}
@@ -66,7 +65,7 @@ export default function Experience() {
                     <ul className="mt-6 space-y-3 text-sm leading-relaxed text-muted-foreground">
                         {job.description.map((d) => (
                             <li key={d} className="flex gap-3">
-                                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--color-particle-b)]" aria-hidden="true" />
+                                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-highlight" aria-hidden="true" />
                                 {d}
                             </li>
                         ))}

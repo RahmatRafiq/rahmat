@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { routing } from '../../../../i18n/routing';
 import { siteConfig } from '../../../../config/site';
 import { getProjectBySlug, getAllSlugs } from '../../../../data/projects';
+import { palette } from '../../../../config/theme';
 
 export const alt = 'Project';
 export const size = { width: 1200, height: 630 };
@@ -34,7 +35,7 @@ export default async function Image({ params }: { params: Params }) {
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
-                    background: '#0b0b0d',
+                    background: palette.ink,
                     padding: '80px',
                     fontFamily: 'sans-serif',
                 }}
@@ -43,7 +44,7 @@ export default async function Image({ params }: { params: Params }) {
                     style={{
                         display: 'flex',
                         alignItems: 'center',
-                        color: '#5a9fd4',
+                        color: palette.periwinkle,
                         fontSize: 28,
                         fontWeight: 800,
                         letterSpacing: '0.2em',
@@ -64,7 +65,7 @@ export default async function Image({ params }: { params: Params }) {
                         style={{
                             fontSize: 84,
                             fontWeight: 900,
-                            color: '#ffffff',
+                            color: palette.paper,
                             lineHeight: 1.05,
                             letterSpacing: '-0.03em',
                             maxWidth: 1000,
@@ -77,7 +78,7 @@ export default async function Image({ params }: { params: Params }) {
                             height: 10,
                             width: 220,
                             borderRadius: 999,
-                            background: 'linear-gradient(90deg, #5a9fd4, #7bb6e8)',
+                            background: palette.periwinkle,
                         }}
                     />
                 </div>
@@ -85,7 +86,7 @@ export default async function Image({ params }: { params: Params }) {
                 <div
                     style={{
                         display: 'flex',
-                        color: 'rgba(255,255,255,0.45)',
+                        color: palette.mist,
                         fontSize: 30,
                         fontWeight: 700,
                     }}

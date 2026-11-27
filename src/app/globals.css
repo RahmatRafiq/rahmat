@@ -12,55 +12,60 @@ html {
 }
 
 @theme {
-  /* Original palette, restored. All component colours flow from these tokens. */
-  --color-background: #060311;
-  --color-foreground: #fafafa;
+  /* Colour roles. The palette itself lives in :root below; change colours
+     there. Components only use these role names (bg-card, text-primary, …),
+     never raw hex. Solid colours only: no gradients anywhere. */
+  --color-background: var(--palette-ink);
+  --color-foreground: var(--palette-paper);
 
-  --color-primary: #6366f1;
+  --color-primary: var(--palette-indigo);
   --color-primary-foreground: #ffffff;
 
-  --color-secondary: #0b0b1e;
-  --color-secondary-foreground: #fafafa;
+  --color-secondary: var(--palette-ink-2);
+  --color-secondary-foreground: var(--palette-paper);
 
-  --color-muted: #13132b;
-  --color-muted-foreground: #94a3b8;
+  --color-card: var(--palette-ink-3);
+  --color-muted: var(--palette-ink-4);
+  --color-muted-foreground: var(--palette-mist);
 
-  --color-accent: #818cf8;
-  --color-accent-foreground: #ffffff;
+  --color-accent: var(--palette-periwinkle);
+  --color-accent-foreground: var(--palette-ink);
 
-  --color-border: #1e1e3f;
+  --color-highlight: var(--palette-seaglass);
+  /* Solid backgrounds of the four "How I build" panels. */
+  --color-step-1: var(--palette-step-1);
+  --color-step-2: var(--palette-step-2);
+  --color-step-3: var(--palette-step-3);
+  --color-step-4: var(--palette-step-4);
 
-  /* Particle field colours (read by WorldCanvas; hex/rgb only, three.js
-     cannot parse oklch). Periwinkle into sea-glass. */
-  --color-particle-a: #8b9cff;
-  --color-particle-b: #5eead4;
+  /* Solid colour band behind the "So far" numbers. */
+  --color-band: var(--palette-periwinkle);
+  --color-band-foreground: var(--palette-ink);
 
-  /* Panel behind text that sits over the particle field: opaque enough that
-     text contrast never depends on what the particles are doing. */
-  --color-surface: rgb(11 9 32 / 0.88);
+  --color-success: var(--palette-ok);
+  --color-danger: var(--palette-alert);
+  --color-border: var(--palette-line);
 
-  --font-sans: var(--font-body), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-display-face), var(--font-body), system-ui, sans-serif;
+  /* Soft light around small diagram parts. */
+  --color-glow: color-mix(in oklab, var(--palette-periwinkle) 70%, transparent);
+
+  /* Particle field colours (read by WorldCanvas at runtime; must resolve to
+     hex/rgb, three.js cannot parse oklch). */
+  --color-particle-a: var(--palette-periwinkle);
+  --color-particle-b: var(--palette-seaglass);
+
+  /* Panel behind text that sits over the particle field. */
+  --color-surface: color-mix(in oklab, var(--palette-ink-3) 88%, transparent);
+
+  --font-sans: var(--font-body), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-body), system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, monospace;
 
-  --animate-fade-in-up: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-  --animate-scale-fade: scale-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-  --animate-pulse-slow: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-scroll: scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite;
-
   --animate-fade-in: fade-in 0.3s ease-out both;
-  --animate-tile-bob: tile-bob 4s ease-in-out infinite;
 
   @keyframes caret {
     50% {
       opacity: 0;
-    }
-  }
-
-  @keyframes tile-bob {
-    50% {
-      transform: translateY(-0.08em);
     }
   }
 
@@ -69,63 +74,26 @@ html {
       opacity: 0;
     }
   }
-
-  @keyframes scroll {
-    to {
-      transform: translate(calc(-50% - 0.5rem));
-    }
-  }
-
-  @keyframes fade-in-up {
-    0% {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes scale-fade {
-    0% {
-      opacity: 0;
-      transform: scale(0.95);
-    }
-
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  @keyframes pulse-slow {
-    0%,
-    100% {
-      opacity: 0.1;
-      transform: scale(1);
-    }
-
-    50% {
-      opacity: 0.2;
-      transform: scale(1.05);
-    }
-  }
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0px);
-    }
-
-    50% {
-      transform: translateY(-20px);
-    }
-  }
 }
 
+/* ── Palette: the single place to change the site's colours ─────────────── */
 :root {
+  --palette-ink: #060311;        /* page background */
+  --palette-ink-2: #0b0b1e;      /* raised surface */
+  --palette-ink-3: #0d0a24;      /* cards, panels, terminal, image wells */
+  --palette-ink-4: #13132b;      /* muted fills */
+  --palette-line: #1e1e3f;       /* borders */
+  --palette-paper: #f3f1fb;      /* text */
+  --palette-mist: #a3a1c2;       /* secondary text */
+  --palette-indigo: #6c5cf5;     /* primary action (iris) */
+  --palette-periwinkle: #8b9cff; /* particles, second colour */
+  --palette-seaglass: #72e6cf;   /* particles, small highlights */
+  --palette-ok: #28c840;         /* "available" status */
+  --palette-alert: #ff7a85;      /* error paths in diagrams */
+  --palette-step-1: #13113a;     /* How I build 01, UML: indigo night */
+  --palette-step-2: #0d1a3d;     /* 02, modular: deep navy */
+  --palette-step-3: #082a2c;     /* 03, database: deep sea-glass */
+  --palette-step-4: #1d1140;     /* 04, API: deep violet */
   --background: var(--color-background);
   --foreground: var(--color-foreground);
 }
@@ -140,6 +108,15 @@ html {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+  }
+
+  /* Even line lengths: balanced headings, no one-word last lines in text. */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p, li, dd {
+    text-wrap: pretty;
   }
 }
 
@@ -185,24 +162,13 @@ html {
 
 /* Shown when no canvas runs (no WebGL, weak device, project pages). */
 @utility world-fallback {
-  background:
-    radial-gradient(60% 45% at 50% 20%, rgb(139 156 255 / 0.16), transparent 70%),
-    radial-gradient(40% 35% at 85% 70%, rgb(94 234 212 / 0.08), transparent 70%),
-    var(--color-background);
+  background: var(--color-background);
 }
 
 /* Content surface over the particles. */
 @utility panel {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-}
-
-/* Section index, e.g. (02): numbered because sections follow the nav order. */
-@utility section-index {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.02em;
-  color: var(--color-particle-b);
 }
 
 /* Display type for section titles. */

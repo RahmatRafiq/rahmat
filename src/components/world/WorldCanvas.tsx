@@ -11,6 +11,7 @@ import { SECTION_ORDER } from './shapes'
 import { sectionProgressInto, type SectionProgress } from './scrollMap'
 import { worldState } from './worldState'
 import { siteConfig } from '../../config/site'
+import { palette } from '../../config/theme'
 
 type ActiveTier = Exclude<Tier, 'off'>
 
@@ -24,8 +25,8 @@ export type WorldCanvasProps = {
 const SHAPE_SEED = 7
 const MID_DRAW_COUNT = TIERS.mid.particles
 const SAMPLE_MS = 2000
-const FALLBACK_A = '#818cf8'
-const FALLBACK_B = '#22d3ee'
+const FALLBACK_A = palette.periwinkle
+const FALLBACK_B = palette.seaglass
 
 function readColor(name: string, fallback: string) {
   const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim()

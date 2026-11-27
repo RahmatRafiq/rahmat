@@ -15,7 +15,7 @@
         "title_scalable": "that works reliably",
         "title_seamless": "and stays secure.",
         "profile_picture_alt": "Rahmat's Profile Picture",
-        "subtitle": "Full Stack Engineer and SOC Analyst. I build web applications end to end — from the systems behind them to the screens people use — and help keep them running safely.",
+        "subtitle": "Full stack engineer and SOC analyst. I write the backend, build the screens on top of it, and watch for threats once it is live.",
         "quote": "Quietly reliable systems, built to last.",
         "viewWork": "View work",
         "getInTouch": "Contact",
@@ -32,8 +32,8 @@
         "cat2_title": "Database & Storage",
         "cat3_title": "API & Dev Tooling",
         "cat4_title": "DevOps & MLOps",
-        "note": "4 areas · {count} tools",
-        "lead": "I build backends in Golang <go></go> and Laravel <lv></lv>, interfaces in React <re></re> and Next.js, keep data in PostgreSQL <db></db> and Redis, and ship with Docker <dk></dk> on Linux. <dim>Plus REST APIs, JWT, Swagger, Supabase, MongoDB, CI/CD and MCP.</dim>"
+        "note": "4 areas, {count} tools",
+        "lead": "I build backends in Golang and Laravel, interfaces in React and Next.js, keep data in PostgreSQL and Redis, and ship with Docker on Linux. <dim>Plus REST APIs, JWT, Swagger, Supabase, MongoDB, CI/CD and MCP.</dim>"
     },
     "Experience": {
         "title": "Professional Experience",
@@ -68,7 +68,7 @@
     },
     "Stats": {
         "title": "Developer Metrics",
-        "description": "A live look at what I’ve been working on — my main languages and recent activity.",
+        "description": "What I have been working on lately: my main languages and recent activity.",
         "languagePulse": "Language Pulse",
         "focus": "Mainly working with <b>Golang</b> and clean, maintainable systems (2025).",
         "metric_time": "Weekly Total Dev Time",
@@ -124,8 +124,8 @@
         "p9_summary": "An immersive web platform for a local Water Gel Blaster tournament with a 'Tactical Intelligence' dashboard and real-time live updates.",
         "p9_desc": "A highly **immersive** web platform for a local **Water Gel Blaster** tournament.\n\n**Highlights:**\n- A **'Tactical Intelligence'** dashboard with **real-time live updates** for zone standings and operations feeds\n- Seamless unit enrollment\n- A bold **dark-mode** UI with fluid animations\n\nDesigned to maximize event excitement and the participant experience.",
         "p10_title": "Husnul Bakery ERP",
-        "p10_summary": "A full-scale ERP for bakery operations — production, inventory, sales, and accounting in one platform with cross-module data integrity.",
-        "p10_desc": "A full-scale ERP system I built to run an entire bakery business on a single platform. It unifies four modules that usually live apart — **production, inventory, sales, and accounting** — while enforcing cross-module data integrity: when the kitchen completes a batch, raw-material stock is deducted automatically, finished goods land in the outlet display, and the accounting journal is posted consistently.\n\nBuilt on **Laravel 12 + Inertia + React (TypeScript)**, with a real-time Kitchen Display System, granular role-based access control, and backed by **1,100+ automated tests**.",
+        "p10_summary": "A full ERP for a bakery: production, inventory, sales and accounting in one platform, with data kept consistent across modules.",
+        "p10_desc": "A full-scale ERP system I built to run an entire bakery business on a single platform. It unifies four modules that usually live apart (**production, inventory, sales, and accounting**) while enforcing cross-module data integrity: when the kitchen completes a batch, raw-material stock is deducted automatically, finished goods land in the outlet display, and the accounting journal is posted consistently.\n\nBuilt on **Laravel 12 + Inertia + React (TypeScript)**, with a real-time Kitchen Display System, granular role-based access control, and backed by **1,100+ automated tests**.",
         "p10_f1_t": "Production & Kitchen",
         "p10_f1_d": "Multi-level recipes (BOM), automatic COGS calculation, real-time Kitchen Display System over websockets.",
         "p10_f2_t": "Inventory",
@@ -160,13 +160,13 @@
         "nextProject": "Next project"
     },
     "Contact": {
-        "title1": "Let’s talk.",
-        "title2": "Tell me about",
-        "title3": "your project.",
-        "description": "Have a project, a role, or a problem to solve? Email me and I’ll get back to you.",
+        "title1": "Something to build,",
+        "title2": "or something",
+        "title3": "to keep safe?",
+        "description": "Email me what it is and where it runs. I read every message and reply myself.",
         "emailLabel": "Email Me",
         "connectLabel": "Connect",
-        "available": "Available for new projects and collaborations",
+        "available": "Open to new work",
         "messageLabel": "Your Message",
         "messagePlaceholder": "Briefly describe your project or challenge...",
         "sendBtn": "Send message",
@@ -175,7 +175,7 @@
         "copied": "Copied"
     },
     "Footer": {
-        "description": "I build reliable web applications and help keep them secure — from the backend systems to the user interface.",
+        "description": "Full stack engineer and SOC analyst. I build web apps, and after they ship I keep an eye on them.",
         "navTitle": "Navigation",
         "navAbout": "About",
         "navSkills": "Skills",
@@ -183,28 +183,28 @@
         "navExperience": "Experience",
         "navProjects": "Projects",
         "contactTitle": "Get in Touch",
-        "basedIn": "Based in Indonesia • Available globally",
+        "basedIn": "Based in Indonesia, working remotely",
         "copyright": "© {year} Rahmat. ALL RIGHTS RESERVED.",
         "backToTop": "Back to Top"
     },
     "Architecture": {
         "title": "How I build",
-        "description": "I design systems to be clear, dependable, and easy to grow — planned up front, then built to hold up in production.",
+        "description": "Before I write code, I draw it: who calls what, where the data lives, and what happens when something fails. These four habits are how.",
         "f1_title": "UML & Diagrams",
-        "f1_desc": "Convert business rules into clear class, sequence, and flow diagrams for engineering alignment.",
+        "f1_desc": "I sketch the flow as sequence and class diagrams first, so the client and the team agree on it before any code exists.",
         "f2_title": "Modular Architecture",
-        "f2_desc": "Build systems in clean, independent parts, so each piece is easy to change and test without breaking the rest.",
+        "f2_desc": "Handlers, services and repositories stay separate, so I can swap a database or an endpoint without touching the business rules.",
         "f3_title": "Database Strategy",
-        "f3_desc": "Design how data is stored and indexed so the app stays fast and reliable as it grows.",
+        "f3_desc": "Tables and indexes follow how the data is actually read, like FIFO stock and daily transactions, so queries stay fast as rows pile up.",
         "f4_title": "API Orchestration",
-        "f4_desc": "Connect services with secure sign-in and clear documentation, so everything works together safely.",
-        "note": "planned up front · built to last",
+        "f4_desc": "JWT sign-in, Swagger docs and webhooks, so other services and teams can plug in without having to ask me how.",
+        "note": "4 habits, in the order I use them",
         "big1": "How I",
         "big2": "build",
-        "quote1": "Planned",
-        "quote2": "up front —",
-        "quote3": "built",
-        "quote4": "to last.",
+        "quote1": "Draw.",
+        "quote2": "Build.",
+        "quote3": "Ship.",
+        "quote4": "Watch.",
         "swipeHint": "Swipe to see the full diagram"
     },
     "DevFlowVisual": {
@@ -223,8 +223,7 @@
         "seq5": "IMPLEMENT",
         "seq6": "VALIDATE",
         "seq7": "FIX / RETRY",
-        "seq8": "DELIVERY",
-        "footer": "Iterative Development Lifecycle"
+        "seq8": "DELIVERY"
     },
     "ModularVisual": {
         "title": "MODULAR LAYERS",

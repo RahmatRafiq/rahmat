@@ -13,7 +13,6 @@ import {
     type MotionValue,
 } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { ArrowRight } from 'lucide-react';
 import { Link } from '../../i18n/routing';
 import { projects, type ProjectMeta } from '../../data/projects';
 import { smoothScrollTo } from '../SmoothScroll';
@@ -105,7 +104,6 @@ function Tunnel({ onOpen }: { onOpen: (p: ProjectMeta) => void }) {
         smoothScrollTo(top + (CAT_START[ci] / TOTAL) * span + 2);
     };
 
-    const count = active >= 0 ? projects.filter((p) => p.categoryIndex === CATS[active]).length : projects.length;
 
     return (
         <div ref={ref} style={{ height: `calc(100svh + ${Math.round(TOTAL * SCROLL_PER_DEPTH)}px)` }}>
@@ -120,13 +118,13 @@ function Tunnel({ onOpen }: { onOpen: (p: ProjectMeta) => void }) {
                 {/* Centre title: section name first, then the current category. */}
                 <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-6">
                     <div key={active} className="max-w-[min(92vw,1100px)] text-center motion-safe:animate-fade-in">
-                        <p className="bg-[radial-gradient(76%_95%_at_0%_100%,#ffffff_0%,#c7d2fe_100%)] bg-clip-text font-[family-name:var(--font-display)] text-[clamp(2.75rem,8.5vw,8.5rem)] font-bold uppercase leading-[0.9] tracking-[-0.04em] text-transparent [text-wrap:balance]">
+                        <p className="font-[family-name:var(--font-display)] text-[clamp(2.75rem,8.5vw,8.5rem)] font-bold uppercase leading-[0.9] tracking-[-0.04em] text-foreground [text-wrap:balance]">
                             {active >= 0 ? t(`cat${CATS[active] + 1}`) : t('title')}
                         </p>
                         <p className="mt-5 text-sm text-foreground/75 md:text-lg">
                             {active >= 0
-                                ? `( ${TAGS_BY_CAT[active].join(' · ')} )`
-                                : `( ${CATS.map((c) => t(`cat${c + 1}`)).join(' · ')} )`}
+                                ? TAGS_BY_CAT[active].join(', ')
+                                : CATS.map((c) => t(`cat${c + 1}`)).join(', ')}
                         </p>
                     </div>
                 </div>
@@ -135,17 +133,12 @@ function Tunnel({ onOpen }: { onOpen: (p: ProjectMeta) => void }) {
                 <div className="pointer-events-none absolute inset-x-0 bottom-[16svh] z-20 flex justify-center md:bottom-[18svh]">
                     <Link
                         href="/projects"
-                        className="pointer-events-auto inline-flex items-center gap-3 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.08em] text-background shadow-[0_10px_40px_rgb(0_0_0/0.4)] transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-[var(--color-particle-a)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-particle-b)]"
+                        className="pointer-events-auto inline-flex items-center gap-3 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.08em] text-background shadow-[0_10px_40px_rgb(0_0_0/0.4)] transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight"
                     >
                         {t('viewAll')}
                         <span className="font-[family-name:var(--font-mono)] text-xs font-normal opacity-60">({projects.length})</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                 </div>
-
-                <p className="absolute bottom-6 left-6 z-10 font-[family-name:var(--font-mono)] text-xs text-muted-foreground md:bottom-10 md:left-12">
-                    <span className="text-[var(--color-particle-b)]">(02)</span> {t('title')} · {count}
-                </p>
 
                 <nav className="absolute right-4 top-1/2 z-20 grid -translate-y-1/2 gap-4 md:right-8" aria-label={t('title')}>
                     {CATS.map((c, ci) => (
@@ -155,11 +148,11 @@ function Tunnel({ onOpen }: { onOpen: (p: ProjectMeta) => void }) {
                             onClick={() => jumpTo(ci)}
                             aria-label={t(`cat${c + 1}`)}
                             aria-current={ci === active ? 'step' : undefined}
-                            className={`group relative h-3 w-3 rounded-full transition-[background-color,box-shadow] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-particle-b)] ${
-                                ci === active ? 'bg-foreground shadow-[0_0_0_5px_rgb(237_233_254/0.15)]' : 'bg-foreground/35 hover:bg-foreground/70'
+                            className={`group relative h-3 w-3 rounded-full transition-[background-color,box-shadow] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight ${
+                                ci === active ? 'bg-foreground shadow-[0_0_0_5px_color-mix(in_oklab,var(--color-foreground)_15%,transparent)]' : 'bg-foreground/35 hover:bg-foreground/70'
                             }`}
                         >
-                            <span className="pointer-events-none absolute right-6 top-1/2 -translate-y-1/2 translate-x-1 whitespace-nowrap rounded-full border border-foreground/25 bg-[#0d0a24]/90 px-3 py-1.5 text-xs text-foreground opacity-0 transition-[opacity,translate] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
+                            <span className="pointer-events-none absolute right-6 top-1/2 -translate-y-1/2 translate-x-1 whitespace-nowrap rounded-full border border-foreground/25 bg-card/90 px-3 py-1.5 text-xs text-foreground opacity-0 transition-[opacity,translate] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
                                 {t(`cat${c + 1}`)}
                             </span>
                         </button>
@@ -194,17 +187,17 @@ function TunnelCard({ item, camera, onOpen }: { item: Placed; camera: MotionValu
                 onClick={() => onOpen(project)}
                 aria-label={title}
                 style={{ x: '-50%', y: '-50%', z, opacity, visibility }}
-                className="group relative block aspect-[16/10] w-[var(--card)] overflow-hidden rounded-xl border border-foreground/20 bg-[#0d0a24] text-left shadow-[0_30px_80px_rgb(0_0_0/0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-particle-b)]"
+                className="group relative block aspect-[16/10] w-[var(--card)] overflow-hidden rounded-xl border border-foreground/20 bg-card text-left shadow-[0_30px_80px_rgb(0_0_0/0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-highlight"
             >
                 {project.image ? (
                     <Image src={project.image} alt="" fill sizes="22rem" className="object-cover object-left-top" />
                 ) : (
-                    <span className="flex h-full flex-col justify-between bg-[radial-gradient(120%_90%_at_100%_0%,rgb(91_95_240/0.4),transparent_60%)] p-4 md:p-6">
+                    <span className="flex h-full flex-col justify-between bg-muted p-4 md:p-6">
                         <span className="font-[family-name:var(--font-display)] text-base font-bold leading-tight md:text-2xl">{title}</span>
                         <span className="font-[family-name:var(--font-mono)] text-[0.65rem] text-foreground/70 md:text-xs">{project.tags.join(' / ')}</span>
                     </span>
                 )}
-                <span className="absolute inset-x-0 bottom-0 translate-y-full bg-[#0d0a24]/90 px-3 py-2 text-xs font-semibold text-foreground transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0">
+                <span className="absolute inset-x-0 bottom-0 translate-y-full bg-card/90 px-3 py-2 text-xs font-semibold text-foreground transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0">
                     {title} <span className="text-muted-foreground">· {project.year}</span>
                 </span>
             </m.button>
@@ -217,7 +210,6 @@ function ProjectsGrid({ onOpen }: { onOpen: (p: ProjectMeta) => void }) {
     const t = useTranslations('Projects');
     return (
         <div className="mx-auto max-w-[1400px] px-6 py-32 md:px-16 lg:px-24">
-            <p className="section-index mb-5" aria-hidden="true">(02)</p>
             <p className="display-title mb-14">{t('title')}</p>
             {CATS.map((c) => (
                 <div key={c} className="mb-14">
@@ -228,7 +220,7 @@ function ProjectsGrid({ onOpen }: { onOpen: (p: ProjectMeta) => void }) {
                             .map((p) => (
                                 <li key={p.slug}>
                                     <button type="button" onClick={() => onOpen(p)} aria-label={t(p.titleKey)} className="block w-full text-left">
-                                        <span className="relative block aspect-[16/10] overflow-hidden rounded-xl border border-foreground/15 bg-[#0d0a24]">
+                                        <span className="relative block aspect-[16/10] overflow-hidden rounded-xl border border-foreground/15 bg-card">
                                             {p.image ? <Image src={p.image} alt="" fill sizes="(min-width:1024px) 30vw, 100vw" className="object-cover object-left-top" /> : null}
                                         </span>
                                         <span className="mt-3 block font-semibold">{t(p.titleKey)}</span>

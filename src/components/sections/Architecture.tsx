@@ -16,6 +16,9 @@ import APIVisual from './architecture/visuals/APIVisual';
  * fit the screen. narrowWidth: a tighter layout for phones, so the wide UML
  * diagram fits without panning and its labels stay readable.
  */
+/** Each panel's solid background (tokens in globals.css). */
+const STEP_BG = ['bg-step-1', 'bg-step-2', 'bg-step-3', 'bg-step-4'];
+
 const STEPS: { id: string; n: 1 | 2 | 3 | 4; Visual: ComponentType; width: number; narrowWidth?: number }[] = [
     { id: 'uml', n: 1, Visual: DevFlowVisual, width: 760, narrowWidth: 520 },
     { id: 'modular', n: 2, Visual: ModularVisual, width: 340 },
@@ -44,7 +47,7 @@ export default function Architecture() {
     return (
         <section id="architecture" data-world-section="architecture" className="relative w-full pt-28 pb-28 md:pt-36 md:pb-36">
             <div className="mx-auto max-w-[1600px] px-6 md:px-16 lg:px-24">
-                <SectionHead index="04" title={t('title')} note={t('note')} />
+                <SectionHead title={t('title')} note={t('note')} />
             </div>
 
             <div className="mx-auto max-w-[1600px]">
@@ -73,7 +76,7 @@ export default function Architecture() {
                     return (
                         <li
                             key={s.id}
-                            className="sticky top-0 h-[100svh] rounded-t-[28px] border border-b-0 border-foreground/15 bg-[#0b0820] md:rounded-t-[44px] shadow-[0_-30px_60px_rgb(0_0_0/0.55)]"
+                            className={`sticky top-0 h-[100svh] rounded-t-[28px] border border-b-0 border-foreground/15 md:rounded-t-[44px] ${STEP_BG[i]} shadow-[0_-30px_60px_rgb(0_0_0/0.55)]`}
                             style={{ zIndex: i + 1 }}
                             aria-current={i === active ? 'step' : undefined}
                         >
@@ -81,7 +84,7 @@ export default function Architecture() {
                                 {/* Compact header, so the diagram gets the screen. */}
                                 <div className="grid items-end gap-x-8 gap-y-2 md:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)]">
                                     <p className="flex items-baseline gap-2 font-[family-name:var(--font-display)] font-extrabold leading-[0.8] [font-stretch:75%]">
-                                        <span className="text-[clamp(2.5rem,4.5vw,4.5rem)] text-[var(--color-particle-b)]">{String(s.n).padStart(2, '0')}</span>
+                                        <span className="text-[clamp(2.5rem,4.5vw,4.5rem)] text-highlight">{String(s.n).padStart(2, '0')}</span>
                                         <span className="font-[family-name:var(--font-mono)] text-sm font-normal text-muted-foreground [font-stretch:100%]">/ 04</span>
                                     </p>
                                     <h3 className="font-[family-name:var(--font-display)] text-[clamp(1.75rem,3.2vw,3.25rem)] font-extrabold uppercase leading-[0.9] [font-stretch:75%]">

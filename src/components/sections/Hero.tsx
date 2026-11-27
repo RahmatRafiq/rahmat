@@ -32,8 +32,7 @@ export default function Hero() {
                 <div>
                     <p className="mb-5 flex items-center gap-3 text-sm text-muted-foreground">
                         <span className="relative flex h-2 w-2" aria-hidden="true">
-                            <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--color-particle-b)] opacity-60 motion-safe:animate-ping" />
-                            <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--color-particle-b)]" />
+                            <span className="relative inline-flex h-2 w-2 rounded-full bg-highlight" />
                         </span>
                         <span>{siteConfig.fullName}</span>
                         <span className="text-foreground/30" aria-hidden="true">/</span>
@@ -61,13 +60,13 @@ export default function Hero() {
                     <div className="flex flex-col sm:flex-row gap-3">
                         <Link
                             href="#projects"
-                            className="inline-flex items-center justify-center rounded-full px-7 py-3.5 bg-foreground text-background font-semibold transition-colors hover:bg-[var(--color-particle-a)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-particle-b)]"
+                            className="inline-flex items-center justify-center rounded-full px-7 py-3.5 bg-foreground text-background font-semibold transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
                         >
                             {t('viewWork')}
                         </Link>
                         <Link
                             href="#contact"
-                            className="inline-flex items-center justify-center rounded-full px-7 py-3.5 border border-foreground/25 text-foreground font-semibold transition-colors hover:border-foreground/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-particle-b)]"
+                            className="inline-flex items-center justify-center rounded-full px-7 py-3.5 border border-foreground/25 text-foreground font-semibold transition-colors hover:border-foreground/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
                         >
                             {t('getInTouch')}
                         </Link>

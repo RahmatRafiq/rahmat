@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Bricolage_Grotesque, Geist_Mono } from "next/font/google";
+import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import "../globals.css";
 import Layout from "../../components/Layout";
 import { NextIntlClientProvider } from 'next-intl';
@@ -10,21 +10,17 @@ import { siteConfig } from '../../config/site';
 import { FramerProvider } from "../../components/FramerProvider";
 import SmoothScroll from "../../components/SmoothScroll";
 
-const jakarta = Plus_Jakarta_Sans({
+// One family for display and text: Archivo's width axis gives the condensed
+// cut for big headings (font-stretch) and the normal cut for reading, from a
+// single variable font file. Plex Mono for labels and the terminal.
+const archivo = Archivo({
   subsets: ["latin"],
+  axes: ["wdth"],
   display: 'swap',
   variable: '--font-body',
 });
 
-const display = Bricolage_Grotesque({
-  subsets: ["latin"],
-  // Width axis: the giant section lines use the condensed cut (font-stretch).
-  axes: ["wdth"],
-  display: 'swap',
-  variable: '--font-display-face',
-});
-
-const mono = Geist_Mono({
+const mono = IBM_Plex_Mono({
   subsets: ["latin"],
   display: 'swap',
   variable: '--font-mono-face',
@@ -122,7 +118,7 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang={locale} className={`${jakarta.variable} ${display.variable} ${mono.variable}`}>
+    <html lang={locale} className={`${archivo.variable} ${mono.variable}`}>
       <body className={`font-sans antialiased world-fallback selection:bg-primary/30`}>
         <script
           type="application/ld+json"

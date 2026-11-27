@@ -15,7 +15,7 @@
         "title_scalable": "yang bekerja dengan andal",
         "title_seamless": "dan tetap aman.",
         "profile_picture_alt": "Foto Profil Rahmat",
-        "subtitle": "Full Stack Engineer dan SOC Analyst. Saya membangun aplikasi web dari ujung ke ujung — dari sistem di baliknya hingga tampilan yang digunakan orang — dan membantu menjaganya tetap aman.",
+        "subtitle": "Full stack engineer dan SOC analyst. Saya menulis backend, membangun tampilan di atasnya, lalu mengawasi ancaman setelah semuanya berjalan.",
         "quote": "Sistem yang andal dan tenang, dibangun untuk bertahan.",
         "viewWork": "Lihat karya",
         "getInTouch": "Kontak",
@@ -32,8 +32,8 @@
         "cat2_title": "Database & Penyimpanan",
         "cat3_title": "API & Tooling",
         "cat4_title": "DevOps & MLOps",
-        "note": "4 bidang · {count} alat",
-        "lead": "Saya membangun backend dengan Golang <go></go> dan Laravel <lv></lv>, antarmuka dengan React <re></re> dan Next.js, menyimpan data di PostgreSQL <db></db> dan Redis, lalu merilis dengan Docker <dk></dk> di Linux. <dim>Ditambah REST API, JWT, Swagger, Supabase, MongoDB, CI/CD, dan MCP.</dim>"
+        "note": "4 bidang, {count} alat",
+        "lead": "Saya membangun backend dengan Golang dan Laravel, antarmuka dengan React dan Next.js, menyimpan data di PostgreSQL dan Redis, lalu merilis dengan Docker di Linux. <dim>Ditambah REST API, JWT, Swagger, Supabase, MongoDB, CI/CD, dan MCP.</dim>"
     },
     "Experience": {
         "title": "Pengalaman Profesional",
@@ -68,7 +68,7 @@
     },
     "Stats": {
         "title": "Metrik Pengembang",
-        "description": "Gambaran langsung dari yang sedang saya kerjakan — bahasa utama dan aktivitas terkini.",
+        "description": "Yang sedang saya kerjakan belakangan ini: bahasa utama dan aktivitas terbaru.",
         "languagePulse": "Distribusi Bahasa",
         "focus": "Terutama bekerja dengan <b>Golang</b> dan sistem yang bersih serta mudah dirawat (2025).",
         "metric_time": "Total Waktu Dev Mingguan",
@@ -124,8 +124,8 @@
         "p9_summary": "Platform web imersif untuk turnamen Water Gel Blaster lokal dengan dashboard 'Tactical Intelligence' dan live update real-time.",
         "p9_desc": "Platform web **imersif** untuk turnamen **Water Gel Blaster** lokal.\n\n**Sorotan:**\n- Dashboard **'Tactical Intelligence'** dengan **live update real-time** untuk klasemen zona & pantauan operasi\n- Fitur pendaftaran unit yang mulus\n- UI **mode gelap** yang garang dengan animasi dinamis\n\nDirancang untuk memaksimalkan antusiasme dan pengalaman peserta.",
         "p10_title": "Husnul Bakery ERP",
-        "p10_summary": "Sistem ERP menyeluruh untuk operasional toko roti — produksi, inventory, penjualan, dan akuntansi dalam satu platform dengan integritas data lintas modul.",
-        "p10_desc": "Sistem ERP yang saya bangun untuk mengelola operasional bisnis toko roti secara menyeluruh dalam satu platform. Menghubungkan empat modul besar yang biasanya berdiri sendiri — **produksi, inventory, penjualan, dan akuntansi** — dengan menjaga integritas data lintas modul: ketika dapur menyelesaikan produksi, stok bahan otomatis berkurang, produk jadi masuk etalase outlet, dan jurnal akuntansi tercatat secara konsisten.\n\nDibangun dengan **Laravel 12 + Inertia + React (TypeScript)**, dilengkapi Kitchen Display System real-time, kontrol akses berbasis peran yang granular, dan ditopang **1100+ automated test**.",
+        "p10_summary": "ERP lengkap untuk toko roti: produksi, inventory, penjualan, dan akuntansi dalam satu platform, dengan data yang konsisten antarmodul.",
+        "p10_desc": "Sistem ERP yang saya bangun untuk mengelola operasional bisnis toko roti secara menyeluruh dalam satu platform. Menghubungkan empat modul besar yang biasanya berdiri sendiri (**produksi, inventory, penjualan, dan akuntansi**) dengan menjaga integritas data lintas modul: ketika dapur menyelesaikan produksi, stok bahan otomatis berkurang, produk jadi masuk etalase outlet, dan jurnal akuntansi tercatat secara konsisten.\n\nDibangun dengan **Laravel 12 + Inertia + React (TypeScript)**, dilengkapi Kitchen Display System real-time, kontrol akses berbasis peran yang granular, dan ditopang **1100+ automated test**.",
         "p10_f1_t": "Produksi & Dapur",
         "p10_f1_d": "Resep bertingkat (BOM), perhitungan HPP otomatis, Kitchen Display System real-time via websocket.",
         "p10_f2_t": "Inventory",
@@ -160,13 +160,13 @@
         "nextProject": "Proyek berikutnya"
     },
     "Contact": {
-        "title1": "Mari bicara.",
-        "title2": "Ceritakan",
-        "title3": "proyek Anda.",
-        "description": "Punya proyek, posisi, atau masalah yang perlu diselesaikan? Kirim email dan saya akan membalas.",
+        "title1": "Ada yang perlu dibangun,",
+        "title2": "atau yang perlu",
+        "title3": "dijaga?",
+        "description": "Kirim email: sistemnya apa dan berjalan di mana. Setiap pesan saya baca dan balas sendiri.",
         "emailLabel": "Kirim Email",
         "connectLabel": "Terhubung",
-        "available": "Tersedia untuk proyek dan kolaborasi baru",
+        "available": "Terbuka untuk pekerjaan baru",
         "messageLabel": "Pesan Anda",
         "messagePlaceholder": "Jelaskan singkat proyek atau tantangan Anda...",
         "sendBtn": "Kirim pesan",
@@ -175,7 +175,7 @@
         "copied": "Tersalin"
     },
     "Footer": {
-        "description": "Saya membangun aplikasi web yang andal dan membantu menjaganya tetap aman — dari sistem di belakang hingga antarmuka pengguna.",
+        "description": "Full stack engineer dan SOC analyst. Saya membangun aplikasi web, lalu tetap mengawasinya setelah rilis.",
         "navTitle": "Navigasi",
         "navAbout": "Tentang",
         "navSkills": "Keahlian",
@@ -183,28 +183,28 @@
         "navExperience": "Pengalaman",
         "navProjects": "Proyek",
         "contactTitle": "Hubungi",
-        "basedIn": "Berasal dari Indonesia • Tersedia secara global",
+        "basedIn": "Tinggal di Indonesia, bekerja remote",
         "copyright": "© {year} Rahmat. ALL RIGHTS RESERVED.",
         "backToTop": "Kembali ke Atas"
     },
     "Architecture": {
         "title": "Cara saya membangun",
-        "description": "Saya merancang sistem agar jelas, dapat diandalkan, dan mudah dikembangkan — direncanakan di awal, lalu dibangun agar kuat saat dipakai.",
+        "description": "Sebelum menulis kode, saya menggambarnya dulu: siapa memanggil apa, di mana data disimpan, dan apa yang terjadi saat ada yang gagal. Empat kebiasaan ini caranya.",
         "f1_title": "UML & Diagram",
-        "f1_desc": "Mengubah aturan bisnis menjadi diagram kelas, urutan, dan alur yang jelas untuk keselarasan engineering.",
+        "f1_desc": "Alurnya saya sketsa dulu sebagai diagram sequence dan class, supaya klien dan tim sepakat sebelum ada satu baris kode pun.",
         "f2_title": "Arsitektur Modular",
-        "f2_desc": "Membangun sistem dalam bagian-bagian yang bersih dan mandiri, sehingga setiap bagian mudah diubah dan diuji tanpa merusak yang lain.",
+        "f2_desc": "Handler, service, dan repository dipisah, jadi database atau endpoint bisa diganti tanpa menyentuh aturan bisnisnya.",
         "f3_title": "Strategi Database",
-        "f3_desc": "Merancang cara data disimpan dan diindeks agar aplikasi tetap cepat dan andal saat berkembang.",
+        "f3_desc": "Tabel dan indeks mengikuti cara data benar-benar dibaca, seperti stok FIFO dan transaksi harian, supaya query tetap cepat saat data terus bertambah.",
         "f4_title": "Orkestrasi API",
-        "f4_desc": "Menghubungkan layanan dengan autentikasi yang aman dan dokumentasi yang jelas, sehingga semuanya bekerja bersama dengan aman.",
-        "note": "direncanakan di awal · dibangun agar bertahan",
+        "f4_desc": "Login JWT, dokumentasi Swagger, dan webhook, supaya layanan dan tim lain bisa terhubung tanpa perlu bertanya ke saya caranya.",
+        "note": "4 kebiasaan, sesuai urutan saya memakainya",
         "big1": "Cara saya",
         "big2": "membangun",
-        "quote1": "Direncanakan",
-        "quote2": "di awal —",
-        "quote3": "dibangun",
-        "quote4": "agar bertahan.",
+        "quote1": "Gambar.",
+        "quote2": "Bangun.",
+        "quote3": "Rilis.",
+        "quote4": "Awasi.",
         "swipeHint": "Geser untuk melihat diagram penuh"
     },
     "DevFlowVisual": {
@@ -223,8 +223,7 @@
         "seq5": "IMPLEMENT",
         "seq6": "VALIDATE",
         "seq7": "FIX / RETRY",
-        "seq8": "DELIVERY",
-        "footer": "Iterative Development Lifecycle"
+        "seq8": "DELIVERY"
     },
     "ModularVisual": {
         "title": "LAPISAN MODULAR",

@@ -26,7 +26,7 @@ export default function RevealLines({ lines, as: Tag = 'p', className = '', labe
         <div className={`overflow-clip [--indent:0.45] md:[--indent:1] ${className}`}>
             <Tag
                 aria-label={label}
-                className={`font-[family-name:var(--font-display)] ${size === 'xl' ? 'text-[clamp(4.5rem,15vw,15rem)]' : 'text-[clamp(2.25rem,9vw,9.5rem)]'} font-extrabold uppercase leading-[0.84] tracking-[-0.02em] [font-stretch:75%]`}
+                className={`font-[family-name:var(--font-display)] ${size === 'xl' ? 'text-[clamp(3rem,15vw,15rem)]' : 'text-[clamp(2.25rem,9vw,9.5rem)]'} font-extrabold uppercase leading-[0.84] tracking-[-0.02em] [font-stretch:75%]`}
             >
                 {lines.map((line, i) => (
                     <span

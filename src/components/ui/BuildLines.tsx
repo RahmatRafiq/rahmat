@@ -23,7 +23,7 @@ export default function BuildLines({ lines, label, className = '' }: { lines: Li
         <h2
             ref={ref}
             aria-label={label}
-            className={`overflow-clip font-[family-name:var(--font-display)] text-[clamp(4.5rem,15vw,15rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.02em] [font-stretch:75%] [--indent:0.45] md:[--indent:1] ${className}`}
+            className={`overflow-clip font-[family-name:var(--font-display)] text-[clamp(3rem,15vw,15rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.02em] [font-stretch:75%] [--indent:0.45] md:[--indent:1] ${className}`}
         >
             {lines.map((line, li) => (
                 <span

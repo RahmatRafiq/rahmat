@@ -19,7 +19,7 @@ const LiquidGlass = dynamic(
 );
 
 const GLASS_SHADOW =
-    'shadow-[0_10px_40px_rgb(0_0_0/0.18),inset_0_1px_0_rgb(255_255_255/0.45)]';
+    'shadow-[0_10px_40px_rgb(0_0_0/0.25),inset_0_0_0_1px_rgb(255_255_255/0.08)]';
 
 export default function Navbar() {
     const t = useTranslations('Navbar');
@@ -148,7 +148,8 @@ export default function Navbar() {
                     animate={{ y: 0, opacity: 1 }}
                 >
                     <LiquidGlass
-                        tint={0.1}
+                        tint={0.55}
+                        tintColor="6 3 17"
                         scale={28}
                         bevelDepth={12}
                         className={GLASS_SHADOW}

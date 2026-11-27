@@ -65,6 +65,9 @@ export default function Projects() {
                                             {t(project.titleKey)}
                                         </span>
                                         <span className="mt-1 block text-sm text-muted-foreground">{project.tags.join(', ')}</span>
+                                        <span className="mt-3 inline-block rounded-full border border-foreground/15 px-2.5 py-1 text-[0.7rem] text-foreground/75">
+                                            {t(`cat${project.categoryIndex + 1}`)}
+                                        </span>
                                     </span>
                                     <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" aria-hidden="true" />
                                 </button>
@@ -112,7 +115,12 @@ function StackCard({
                         <span>
                             <span className="text-[var(--color-particle-b)]">{String(index + 1).padStart(2, '0')}</span> / {String(total).padStart(2, '0')}
                         </span>
-                        <span>{project.year}</span>
+                        <span className="flex items-center gap-3">
+                            <span className="rounded-full border border-foreground/15 px-2.5 py-1 font-sans text-[0.7rem] text-foreground/75">
+                                {t(`cat${project.categoryIndex + 1}`)}
+                            </span>
+                            {project.year}
+                        </span>
                     </p>
                     <h3 className="mt-6 font-[family-name:var(--font-display)] text-[clamp(1.75rem,3.6vw,3.25rem)] font-bold leading-[1] tracking-[-0.035em] md:mt-auto">
                         {t(project.titleKey)}

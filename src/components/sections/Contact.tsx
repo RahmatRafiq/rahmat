@@ -65,7 +65,7 @@ export default function Contact() {
                                 </div>
 
                                 <div className="relative z-10">
-                                    <div className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground mb-1">{link.label}</div>
+                                    <div className="text-xs font-black text-muted-foreground mb-1">{link.label}</div>
                                     <div className="text-xl font-black tracking-tight group-hover:text-primary transition-colors truncate">
                                         {link.value}
                                     </div>
@@ -88,12 +88,12 @@ export default function Contact() {
                         <div className="relative z-10">
                             <div className="flex items-center gap-3 mb-10">
                                 <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-500/80">{t('available')}</span>
+                                <span className="text-xs font-black text-emerald-500/80">{t('available')}</span>
                             </div>
 
                             <div className="space-y-8">
                                 <div className="space-y-3">
-                                    <label className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground ml-1">{t('messageLabel')}</label>
+                                    <label className="text-xs font-black text-muted-foreground ml-1">{t('messageLabel')}</label>
                                     <textarea
                                         placeholder={t('messagePlaceholder')}
                                         rows={4}
@@ -101,7 +101,7 @@ export default function Contact() {
                                     />
                                 </div>
 
-                                <button className="w-full bg-primary hover:bg-accent text-foreground text-xs font-black uppercase tracking-[0.4em] py-6 rounded-lg flex items-center justify-center gap-4 transition-all active:scale-[0.98] shadow-2xl shadow-black/20">
+                                <button className="w-full bg-primary hover:bg-accent text-foreground text-xs font-black py-6 rounded-lg flex items-center justify-center gap-4 transition-all active:scale-[0.98] shadow-2xl shadow-black/20">
                                     <span>{t('sendBtn')}</span>
                                     <Send className="w-4 h-4" />
                                 </button>

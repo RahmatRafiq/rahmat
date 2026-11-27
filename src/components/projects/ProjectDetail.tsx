@@ -48,7 +48,7 @@ interface ProjectDetailProps {
 }
 
 /** Shared pill-button sizing — compact in the panel, roomy on the full page. */
-const btnBase = 'w-full rounded-md font-black tracking-[0.2em] uppercase transition-all flex items-center justify-center';
+const btnBase = 'w-full rounded-md font-bold transition-all flex items-center justify-center';
 const btnSize = (compact?: boolean) => (compact ? 'py-3.5 text-[10px] gap-2.5' : 'py-6 text-xs gap-4');
 
 function ActionLinks({ project, t, compact }: { project: ProjectMeta; t: ReturnType<typeof useTranslations>; compact?: boolean }) {
@@ -181,10 +181,10 @@ export default function ProjectDetail({ project, variant }: ProjectDetailProps) 
 
                 <div className="px-6 py-6 flex flex-col gap-4 shrink-0">
                     <div className="flex items-center gap-3">
-                        <span className="text-[9px] font-bold tracking-[0.2em] uppercase px-3 py-1 rounded bg-primary/15 text-primary border border-primary/20">
+                        <span className="text-[9px] font-bold px-3 py-1 rounded bg-primary/15 text-primary border border-primary/20">
                             {category}
                         </span>
-                        <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-muted-foreground border-l border-border pl-3">
+                        <span className="text-[9px] font-bold text-muted-foreground border-l border-border pl-3">
                             {project.year}
                         </span>
                     </div>
@@ -193,7 +193,7 @@ export default function ProjectDetail({ project, variant }: ProjectDetailProps) 
 
                     <div className="flex flex-wrap gap-2">
                         {project.tags.map((tag) => (
-                            <span key={tag} className="px-2.5 py-1 rounded bg-secondary border border-border text-[9px] font-bold uppercase tracking-widest text-muted-foreground">
+                            <span key={tag} className="px-2.5 py-1 rounded bg-secondary border border-border text-[9px] font-bold text-muted-foreground">
                                 {tag}
                             </span>
                         ))}
@@ -246,10 +246,10 @@ export default function ProjectDetail({ project, variant }: ProjectDetailProps) 
 
             <div className="px-8 md:px-24 py-20">
                 <div className="flex items-center gap-6 mb-10">
-                    <span className="text-[10px] font-black tracking-[0.2em] uppercase px-6 py-2 rounded-full bg-primary/20 text-primary border border-primary/20">
+                    <span className="text-[10px] font-black px-6 py-2 rounded-full bg-primary/20 text-primary border border-primary/20">
                         {category}
                     </span>
-                    <span className="text-[10px] font-black tracking-[0.2em] uppercase text-muted-foreground border-l border-border pl-6">
+                    <span className="text-[10px] font-black text-muted-foreground border-l border-border pl-6">
                         {project.year}
                     </span>
                 </div>
@@ -258,7 +258,7 @@ export default function ProjectDetail({ project, variant }: ProjectDetailProps) 
 
                 <div className="flex flex-wrap gap-4 mb-16">
                     {project.tags.map((tag) => (
-                        <span key={tag} className="px-6 py-3 rounded-full bg-secondary border border-border text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                        <span key={tag} className="px-6 py-3 rounded-full bg-secondary border border-border text-[10px] font-black text-muted-foreground">
                             {tag}
                         </span>
                     ))}
@@ -270,7 +270,7 @@ export default function ProjectDetail({ project, variant }: ProjectDetailProps) 
 
                         {project.features && project.features.length > 0 && (
                             <div className="mt-14">
-                                <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground mb-8">{t('keyFeatures')}</h3>
+                                <h3 className="text-[10px] font-black text-muted-foreground mb-8">{t('keyFeatures')}</h3>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                     {project.features.map((feat) => {
                                         const FeatIcon = PROJECT_ICONS[feat.iconName];
@@ -302,7 +302,7 @@ export default function ProjectDetail({ project, variant }: ProjectDetailProps) 
                     </div>
 
                     <div className="lg:col-span-4 flex flex-col gap-6">
-                        <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground mb-4">Project Actions</h4>
+                        <h4 className="text-[10px] font-black text-muted-foreground mb-4">Project Actions</h4>
                         <ActionLinks project={project} t={t} />
                     </div>
                 </div>

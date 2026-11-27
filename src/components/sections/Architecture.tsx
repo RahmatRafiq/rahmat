@@ -111,7 +111,7 @@ export default function Architecture() {
                                                 {feature.title}
                                             </h3>
                                             <p className={cn(
-                                                "text-[9px] md:text-[10px] font-black uppercase tracking-widest mt-1 opacity-50",
+                                                "text-xs font-semibold mt-1 opacity-70",
                                                 activeTab === feature.id ? "text-primary" : "text-muted-foreground"
                                             )}>{feature.desc}</p>
                                         </div>
@@ -169,7 +169,7 @@ export default function Architecture() {
                         </div>
 
                         <div className="absolute bottom-10 right-10 flex flex-col items-end opacity-20 pointer-events-none select-none">
-                            <div className="text-[10px] font-black uppercase tracking-[0.5em] mb-2">{activeFeature.id}</div>
+                            <div className="text-xs font-black mb-2">{activeFeature.id}</div>
                             <div className="h-px w-20 bg-muted" />
                         </div>
                     </div>

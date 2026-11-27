@@ -64,7 +64,7 @@ function MetricCard({
                         {value ?? '—'}
                     </div>
                 )}
-                <div className="text-[10px] font-black uppercase tracking-widest text-muted-foreground group-hover:text-muted-foreground transition-colors">
+                <div className="text-xs font-black text-muted-foreground group-hover:text-muted-foreground transition-colors">
                     {label}
                 </div>
             </div>
@@ -142,7 +142,7 @@ export default function Stats() {
                                         <div key={lang.name} className="space-y-2">
                                             <div className="flex justify-between items-center px-1">
                                                 <span className="text-sm font-bold text-muted-foreground">{lang.name}</span>
-                                                <span className="text-xs font-black tracking-widest uppercase" style={{ color: lang.color }}>
+                                                <span className="text-xs font-black" style={{ color: lang.color }}>
                                                     {Math.round(lang.percent)}%
                                                 </span>
                                             </div>
@@ -180,8 +180,8 @@ export default function Stats() {
                                 className="flex items-center justify-between p-6 rounded-lg border border-border hover:border-primary/40 hover:bg-secondary transition-all group"
                             >
                                 <div>
-                                    <div className="text-[9px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-1">{t('deepDive')}</div>
-                                    <div className="text-base font-black tracking-tight group-hover:text-primary transition-colors uppercase">{t('fullProfile')}</div>
+                                    <div className="text-xs font-black text-muted-foreground mb-1">{t('deepDive')}</div>
+                                    <div className="text-base font-black tracking-tight group-hover:text-primary transition-colors">{t('fullProfile')}</div>
                                 </div>
                                 <div className="p-3 bg-secondary rounded-lg group-hover:bg-primary/20 transition-all">
                                     <ExternalLink className="w-5 h-5 text-foreground group-hover:text-primary transition-colors" />
@@ -246,9 +246,9 @@ export default function Stats() {
                                 <div className="p-4 rounded-lg bg-secondary border border-border group-hover:bg-primary/20 transition-all duration-500">
                                     <BarChart3 className="w-7 h-7 text-primary" />
                                 </div>
-                                <h3 className="text-xl font-black uppercase tracking-widest">{t('activityPulse')}</h3>
+                                <h3 className="text-xl font-black">{t('activityPulse')}</h3>
                             </div>
-                            <span className="text-[10px] font-black bg-primary/20 px-6 py-2 rounded-full text-primary border border-primary/20 uppercase tracking-[0.2em]">
+                            <span className="text-xs font-black bg-primary/20 px-6 py-2 rounded-full text-primary border border-primary/20">
                                 {t('last7Days')}
                             </span>
                         </div>
@@ -273,7 +273,7 @@ export default function Stats() {
                                             <div className="absolute inset-x-0 top-0 h-1 bg-muted rounded-t-2xl" />
                                         </m.div>
 
-                                        <div className="absolute -top-12 left-1/2 -translate-x-1/2 opacity-0 group-hover/bar:opacity-100 transition-all duration-500 bg-primary text-primary-foreground text-[10px] px-4 py-1.5 rounded-full font-black whitespace-nowrap z-20 pointer-events-none group-hover/bar:-translate-y-2 shadow-2xl">
+                                        <div className="absolute -top-12 left-1/2 -translate-x-1/2 opacity-0 group-hover/bar:opacity-100 transition-all duration-500 bg-primary text-primary-foreground text-xs px-4 py-1.5 rounded-full font-black whitespace-nowrap z-20 pointer-events-none group-hover/bar:-translate-y-2 shadow-2xl">
                                             {chartHours[i]} HRS
                                         </div>
                                     </div>
@@ -283,7 +283,7 @@ export default function Stats() {
 
                         <div className="flex mt-8 justify-between px-2 relative z-10">
                             {DAY_LABELS.map(d => (
-                                <span key={d} className="flex-1 text-center text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">{d}</span>
+                                <span key={d} className="flex-1 text-center text-xs font-black text-muted-foreground">{d}</span>
                             ))}
                         </div>
 

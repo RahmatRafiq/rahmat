@@ -83,10 +83,10 @@ export default async function ProjectPage({ params }: { params: Params }) {
     const t = await getTranslations({ locale, namespace: 'Projects' });
 
     return (
-        <div className="min-h-screen bg-background relative">
+        <div className="min-h-screen relative pt-28 md:pt-32">
             <Link
                 href="/#projects"
-                className="absolute top-8 left-8 z-50 flex items-center gap-3 px-6 py-3 rounded-full bg-secondary border border-border text-foreground hover:bg-muted active:scale-95 transition-all text-[10px] font-black tracking-[0.2em] uppercase"
+                className="relative z-10 ml-6 md:ml-12 mb-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full panel text-sm font-semibold text-foreground hover:border-foreground/40 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-particle-b)]"
             >
                 <ArrowLeft size={16} />
                 {t('backToProjects')}

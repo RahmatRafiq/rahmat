@@ -17,13 +17,13 @@ const SEED_SALT = 0x5eed
  * so text stays readable. Flat arrays: read per frame without allocating.
  */
 //                  hero   exp    proj   skills arch   stats  contact
-const WIDE_X = [0.0, 0.95, 0.95, 0.95, 0.95, 0.95, 0.0]
-const WIDE_Y = [0.32, 0.0, 0.0, 0.0, 0.0, 0.0, 0.05]
-const WIDE_S = [1.25, 0.8, 0.8, 0.8, 0.8, 0.8, 1.0]
-const WIDE_DIM = [1.0, 0.75, 0.75, 0.75, 0.75, 0.75, 0.85]
+const WIDE_X = [0.0, 0.95, 0.95, 0.95, 0.95, 0.95, 1.05]
+const WIDE_Y = [0.32, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1]
+const WIDE_S = [1.25, 0.8, 0.8, 0.8, 0.8, 0.8, 0.75]
+const WIDE_DIM = [1.0, 0.75, 0.75, 0.75, 0.75, 0.75, 0.6]
 const NARROW_X = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
-const NARROW_Y = [0.55, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
-const NARROW_S = [0.8, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85]
+const NARROW_Y = [0.78, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+const NARROW_S = [0.5, 0.85, 0.85, 0.85, 0.85, 0.85, 0.85]
 const NARROW_DIM = [1.0, 0.4, 0.4, 0.4, 0.4, 0.4, 0.5]
 const WIDE_MIN_ASPECT = 1.1
 

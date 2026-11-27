@@ -43,7 +43,7 @@ export default function Projects() {
                                     role="tab"
                                     aria-selected={activeTab === cat}
                                     className={cn(
-                                        'px-4 md:px-6 py-2.5 rounded-xl text-[10px] md:text-xs font-bold tracking-widest uppercase transition-all flex items-center gap-2',
+                                        'px-4 md:px-6 py-2.5 rounded-xl text-xs md:text-sm font-semibold transition-all flex items-center gap-2',
                                         activeTab === cat
                                             ? 'bg-primary text-primary-foreground shadow-xl scale-105'
                                             : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
@@ -51,7 +51,7 @@ export default function Projects() {
                                 >
                                     <span>{cat}</span>
                                     <span className={cn(
-                                        'px-2 py-0.5 rounded-full text-[9px] font-black',
+                                        'px-2 py-0.5 rounded-full text-xs font-black',
                                         activeTab === cat ? 'bg-muted text-foreground' : 'bg-secondary text-muted-foreground'
                                     )}>
                                         {count}
@@ -107,7 +107,7 @@ export default function Projects() {
                                             <div className="p-4 rounded-lg bg-secondary border border-border group-hover:scale-110 group-hover:bg-primary/20 transition-all duration-500">
                                                 {Icon && <Icon className="w-8 h-8 text-foreground group-hover:text-primary transition-colors" />}
                                             </div>
-                                            <span className="text-[11px] font-black tracking-widest uppercase bg-muted px-4 py-1.5 rounded-full border border-border">
+                                            <span className="text-sm font-black bg-muted px-4 py-1.5 rounded-full border border-border">
                                                 {project.year}
                                             </span>
                                         </div>
@@ -118,12 +118,12 @@ export default function Projects() {
                                             </h3>
                                             <div className="flex flex-wrap gap-2 mb-4">
                                                 {project.tags.slice(0, 3).map((tag) => (
-                                                    <span key={tag} className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">
+                                                    <span key={tag} className="text-xs font-black text-muted-foreground">
                                                         {tag}
                                                     </span>
                                                 ))}
                                             </div>
-                                            <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-primary group-hover:gap-3 transition-all">
+                                            <div className="flex items-center gap-2 text-xs font-black text-primary group-hover:gap-3 transition-all">
                                                 {t('viewDetails')} <ChevronRight size={12} />
                                             </div>
                                         </div>

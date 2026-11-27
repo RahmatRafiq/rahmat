@@ -6,20 +6,12 @@ import { m, AnimatePresence, useScroll } from 'framer-motion';
 import { Menu, X, Github, Linkedin } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { useTranslations, useLocale } from 'next-intl';
-import dynamic from 'next/dynamic';
 import { usePathname, useRouter } from '../i18n/routing';
 import { siteConfig } from '../config/site';
 import { smoothScrollTo } from './SmoothScroll';
 
-// Desktop-only liquid glass. Lazy-loaded so the ~54KB component + its runtime
-// never reach mobile, where the navbar uses plain CSS frosted glass instead.
-const LiquidGlass = dynamic(
-    () => import('./ui/liquid-glass').then((m) => m.LiquidGlass),
-    { ssr: false }
-);
-
-const GLASS_SHADOW =
-    'shadow-[0_10px_40px_rgb(0_0_0/0.18),inset_0_1px_0_rgb(255_255_255/0.45)]';
+// Opaque-enough bar: text under it never shows through while scrolling.
+const GLASS_SHADOW = 'shadow-[0_10px_40px_rgb(0_0_0/0.35)]';
 
 export default function Navbar() {
     const t = useTranslations('Navbar');
@@ -28,7 +20,7 @@ export default function Navbar() {
     const pathname = usePathname();
     const [isOpen, setIsOpen] = useState(false);
     const [mobileVisible, setMobileVisible] = useState(true);
-    // Only mount the desktop navbar (and its lazy LiquidGlass chunk) at md+.
+    // Only mount the desktop navbar at md+.
     const [isDesktop, setIsDesktop] = useState(false);
 
     useEffect(() => {
@@ -122,20 +114,14 @@ export default function Navbar() {
                 style={{ scaleX: scrollYProgress }}
             />
 
-            {/* Desktop Navbar — mounted only at md+ so mobile never loads LiquidGlass */}
+            {/* Desktop Navbar — mounted only at md+ */}
             {isDesktop && (
             <nav className="hidden md:flex fixed top-8 left-1/2 -translate-x-1/2 z-50">
                 <m.div
                     initial={{ y: -20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                 >
-                    <LiquidGlass
-                        tint={0.1}
-                        scale={28}
-                        bevelDepth={12}
-                        className={GLASS_SHADOW}
-                        contentClassName="px-2 py-2 flex items-center gap-1"
-                    >
+                    <div className={`panel rounded-full px-2 py-2 flex items-center gap-1 backdrop-blur-md ${GLASS_SHADOW}`}>
                     <Link
                         href="/"
                         className="px-5 py-2 text-sm font-black tracking-tighter text-foreground hover:text-primary transition-colors select-none"
@@ -187,7 +173,7 @@ export default function Navbar() {
                             EN
                         </button>
                     </div>
-                    </LiquidGlass>
+                    </div>
                 </m.div>
             </nav>
             )}

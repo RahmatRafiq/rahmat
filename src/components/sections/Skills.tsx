@@ -48,7 +48,7 @@ export default function Skills() {
                     <h2 className="display-title mb-8 max-w-[16ch]">{t('title')}</h2>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 auto-rows-[280px] max-w-[1600px] mx-auto">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 auto-rows-auto lg:auto-rows-[280px] max-w-[1600px] mx-auto">
                     {skillCategories.map((category, idx) => (
                         <m.div
                             key={idx}
@@ -78,7 +78,7 @@ export default function Skills() {
                                 {category.skills.map((skill, sIdx) => (
                                     <span
                                         key={sIdx}
-                                        className="px-4 py-1.5 rounded-xl bg-secondary border border-border text-[10px] font-black uppercase tracking-widest text-muted-foreground group-hover:text-muted-foreground transition-colors"
+                                        className="px-4 py-1.5 rounded-xl bg-secondary border border-border text-xs font-black text-muted-foreground group-hover:text-muted-foreground transition-colors"
                                     >
                                         {skill}
                                     </span>

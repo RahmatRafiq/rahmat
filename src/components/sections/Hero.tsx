@@ -18,11 +18,11 @@ export default function Hero() {
         <section
             id="about"
             data-world-section="hero"
-            className="relative min-h-[100svh] w-full flex flex-col justify-end pt-28 pb-14 md:pb-20"
+            className="relative min-h-[100svh] w-full flex flex-col justify-end pt-[34svh] md:pt-28 pb-14 md:pb-20"
             aria-label="Introduction"
         >
             {/* Reserved stage for the particle name; static fallback when no WebGL. */}
-            <div className="pointer-events-none absolute inset-x-0 top-[18%] flex justify-center" aria-hidden="true">
+            <div className="pointer-events-none absolute inset-x-0 top-[14%] md:top-[18%] flex justify-center" aria-hidden="true">
                 <span className="in-data-[world=on]:invisible font-[family-name:var(--font-display)] font-bold tracking-[-0.04em] text-[18vw] leading-none text-foreground/[0.06] select-none">
                     {siteConfig.name}
                 </span>

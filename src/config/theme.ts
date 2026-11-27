@@ -7,9 +7,9 @@
 export const palette = {
     ink: '#060311',
     ink3: '#0d0a24',
-    paper: '#fafafa',
-    mist: '#94a3b8',
-    indigo: '#6366f1',
+    paper: '#f3f1fb',
+    mist: '#a3a1c2',
+    indigo: '#6c5cf5',
     periwinkle: '#8b9cff',
-    seaglass: '#5eead4',
+    seaglass: '#72e6cf',
 } as const;

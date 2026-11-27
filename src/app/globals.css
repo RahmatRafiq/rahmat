@@ -39,8 +39,8 @@ html {
   --color-step-4: var(--palette-step-4);
 
   /* Solid colour band behind the "So far" numbers. */
-  --color-band: var(--palette-indigo);
-  --color-band-foreground: #ffffff;
+  --color-band: var(--palette-periwinkle);
+  --color-band-foreground: var(--palette-ink);
 
   --color-success: var(--palette-ok);
   --color-danger: var(--palette-alert);
@@ -83,13 +83,13 @@ html {
   --palette-ink-3: #0d0a24;      /* cards, panels, terminal, image wells */
   --palette-ink-4: #13132b;      /* muted fills */
   --palette-line: #1e1e3f;       /* borders */
-  --palette-paper: #fafafa;      /* text */
-  --palette-mist: #94a3b8;       /* secondary text */
-  --palette-indigo: #6366f1;     /* primary action */
+  --palette-paper: #f3f1fb;      /* text */
+  --palette-mist: #a3a1c2;       /* secondary text */
+  --palette-indigo: #6c5cf5;     /* primary action (iris) */
   --palette-periwinkle: #8b9cff; /* particles, second colour */
-  --palette-seaglass: #5eead4;   /* particles, small highlights */
+  --palette-seaglass: #72e6cf;   /* particles, small highlights */
   --palette-ok: #28c840;         /* "available" status */
-  --palette-alert: #f87171;      /* error paths in diagrams */
+  --palette-alert: #ff7a85;      /* error paths in diagrams */
   --palette-step-1: #13113a;     /* How I build 01, UML: indigo night */
   --palette-step-2: #0d1a3d;     /* 02, modular: deep navy */
   --palette-step-3: #082a2c;     /* 03, database: deep sea-glass */

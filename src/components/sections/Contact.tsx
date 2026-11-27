@@ -45,7 +45,7 @@ export default function Contact() {
 
                 {/* Terminal window */}
                 <div
-                    className="overflow-hidden rounded-2xl border border-foreground/15 bg-[#0b0820]/90 shadow-[0_40px_100px_rgb(0_0_0/0.5)] backdrop-blur-sm"
+                    className="overflow-hidden rounded-xl border border-foreground/15 bg-[#0b0820]/90 shadow-[0_40px_100px_rgb(0_0_0/0.5)] backdrop-blur-sm"
                 >
                     <div className="flex items-center gap-2 border-b border-foreground/10 px-4 py-3">
                         <span className="h-3 w-3 rounded-full bg-[#ff5f57]/80" aria-hidden="true" />

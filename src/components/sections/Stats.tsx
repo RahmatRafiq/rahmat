@@ -88,7 +88,7 @@ export default function Stats() {
                         <p className="mb-6 font-[family-name:var(--font-mono)] text-sm text-[var(--color-particle-b)]" aria-hidden="true">
                             {String(i + 1).padStart(2, '0')}
                         </p>
-                        <p className="font-[family-name:var(--font-display)] font-bold leading-[0.8] tracking-[-0.05em] text-[clamp(6rem,15vw,13rem)]">
+                        <p className="font-[family-name:var(--font-display)] font-bold tabular-nums leading-[0.8] tracking-[-0.05em] text-[clamp(6rem,15vw,13rem)]">
                             {f.value}
                         </p>
                         {f.unit ? <p className="mt-3 text-xl font-semibold text-[var(--color-particle-b)]">{f.unit}</p> : null}

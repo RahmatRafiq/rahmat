@@ -76,6 +76,15 @@ html {
     color: var(--color-foreground);
     font-family: var(--font-sans);
   }
+
+  /* Even line lengths: balanced headings, no one-word last lines in text. */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p, li, dd {
+    text-wrap: pretty;
+  }
 }
 
 /* Flat surfaces instead of glassmorphism — no blur/shadow (lighter to paint,

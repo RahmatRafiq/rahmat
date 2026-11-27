@@ -58,7 +58,7 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                                 href={project.links.demo}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-3 rounded-[14px] bg-foreground px-6 py-4 text-sm font-medium uppercase tracking-[0.06em] text-background transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-particle-b)]"
+                                className="inline-flex items-center gap-3 rounded-lg bg-foreground px-6 py-4 text-sm font-medium uppercase tracking-[0.06em] text-background transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-particle-b)]"
                             >
                                 {t('livePreview')}
                                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -69,7 +69,7 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                                 href={project.links.github}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2.5 rounded-[14px] border border-foreground/25 px-5 py-4 text-sm font-medium uppercase tracking-[0.06em] transition-colors hover:border-foreground"
+                                className="inline-flex items-center gap-2.5 rounded-lg border border-foreground/25 px-5 py-4 text-sm font-medium uppercase tracking-[0.06em] transition-colors hover:border-foreground"
                             >
                                 <Github className="h-4 w-4" aria-hidden="true" />
                                 GitHub
@@ -80,7 +80,7 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                                 href={project.links.npm}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2.5 rounded-[14px] border border-foreground/25 px-5 py-4 text-sm font-medium uppercase tracking-[0.06em] transition-colors hover:border-foreground"
+                                className="inline-flex items-center gap-2.5 rounded-lg border border-foreground/25 px-5 py-4 text-sm font-medium uppercase tracking-[0.06em] transition-colors hover:border-foreground"
                             >
                                 <Package className="h-4 w-4" aria-hidden="true" />
                                 npm

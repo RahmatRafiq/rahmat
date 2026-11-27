@@ -59,9 +59,6 @@ export const PROJECT_ICONS: Record<string, LucideIcon> = {
     Users,
 };
 
-/** Folder-style name for each category (by categoryIndex), shown as a path in the UI. */
-export const CAT_SLUGS = ['production', 'starter-kits', 'open-source', 'ai-ml'];
-
 /**
  * Single source of truth for project metadata. Titles/descriptions live in
  * the i18n message catalogues (keys below); everything else is here.

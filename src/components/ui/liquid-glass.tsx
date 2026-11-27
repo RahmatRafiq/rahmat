@@ -22,8 +22,10 @@ export type LiquidGlassProps = HTMLAttributes<HTMLDivElement> & {
   aberration?: number;
   /** Extra blur after refraction, in px. */
   frost?: number;
-  /** White body tint 0–1. */
+  /** Body tint strength 0–1. */
   tint?: number;
+  /** Body tint colour as an "r g b" triplet; white by default. */
+  tintColor?: string;
 };
 
 /**
@@ -42,6 +44,7 @@ export function LiquidGlass({
   aberration = 4,
   frost = 0.4,
   tint = 0.12,
+  tintColor = "255 255 255",
   style,
   ...rest
 }: LiquidGlassProps) {
@@ -147,14 +150,14 @@ export function LiquidGlass({
       data-refract={mode === "pending" && filter ? "true" : "false"}
       className={cn(
         "relative overflow-hidden",
-        mode === "simple" && "bg-white/70 dark:bg-neutral-900/60",
-        mode === "opaque" && "bg-white dark:bg-neutral-900",
+        mode === "simple" && "bg-background/80",
+        mode === "opaque" && "bg-background",
         className,
       )}
       style={{
         borderRadius: radius,
         backgroundColor:
-          mode === "pending" ? `rgb(255 255 255 / ${tint})` : undefined,
+          mode === "pending" ? `rgb(${tintColor} / ${tint})` : undefined,
         backdropFilter: backdrop,
         WebkitBackdropFilter: backdrop,
         ...style,

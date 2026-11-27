@@ -13,7 +13,7 @@ export default function APIVisual() {
             <div className="flex items-center gap-4 scale-90 md:scale-100 relative">
 
                 {/* User Node */}
-                <div className="p-4 bg-background border border-border rounded-full shadow-lg relative z-10">
+                <div className="p-4 bg-background/45 border border-border rounded-full shadow-lg relative z-10">
                     <User className="w-6 h-6 text-primary" />
                 </div>
 

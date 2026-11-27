@@ -30,7 +30,7 @@ export default function DevFlowVisual() {
                                     className="relative"
                                 >
                                     <div
-                                        className="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-background border border-border flex items-center justify-center shadow-lg group-hover:border-primary transition-colors relative z-10"
+                                        className="w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-background/45 border border-border flex items-center justify-center shadow-lg group-hover:border-primary transition-colors relative z-10"
                                     >
                                         <actor.icon className="w-4 h-4 md:w-5 md:h-5 text-primary" />
                                     </div>
@@ -52,12 +52,12 @@ export default function DevFlowVisual() {
                     <div className="relative h-[240px] w-full mt-4">
                         {/* ALT Box for Design Feedback - Precise alignment */}
                         <div className="absolute top-[35px] left-[10.1%] bottom-[125px] right-[70.1%] border border-primary/20 bg-primary/5 rounded-lg z-0">
-                            <div className="absolute -top-2 left-1 bg-background border border-primary/40 px-1 py-0.5 rounded text-[5px] font-bold text-primary uppercase">{t('loop')}</div>
+                            <div className="absolute -top-2 left-1 bg-background/45 border border-primary/40 px-1 py-0.5 rounded text-[5px] font-bold text-primary uppercase">{t('loop')}</div>
                         </div>
 
                         {/* ALT Box for Error Handling */}
                         <div className="absolute top-[145px] left-[50.1%] bottom-[45px] right-[10.1%] border border-danger/20 bg-danger/5 rounded-lg z-0">
-                            <div className="absolute -top-2 left-1 bg-background border border-danger/40 px-1 py-0.5 rounded text-[5px] font-bold text-danger uppercase">{t('alt')}</div>
+                            <div className="absolute -top-2 left-1 bg-background/45 border border-danger/40 px-1 py-0.5 rounded text-[5px] font-bold text-danger uppercase">{t('alt')}</div>
                         </div>
 
                         {/* Flow: Client <-> Design */}

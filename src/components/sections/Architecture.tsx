@@ -16,6 +16,9 @@ import APIVisual from './architecture/visuals/APIVisual';
  * fit the screen. narrowWidth: a tighter layout for phones, so the wide UML
  * diagram fits without panning and its labels stay readable.
  */
+/** Each panel's solid background (tokens in globals.css). */
+const STEP_BG = ['bg-step-1', 'bg-step-2', 'bg-step-3', 'bg-step-4'];
+
 const STEPS: { id: string; n: 1 | 2 | 3 | 4; Visual: ComponentType; width: number; narrowWidth?: number }[] = [
     { id: 'uml', n: 1, Visual: DevFlowVisual, width: 760, narrowWidth: 520 },
     { id: 'modular', n: 2, Visual: ModularVisual, width: 340 },
@@ -73,7 +76,7 @@ export default function Architecture() {
                     return (
                         <li
                             key={s.id}
-                            className="sticky top-0 h-[100svh] rounded-t-[28px] border border-b-0 border-foreground/15 bg-background md:rounded-t-[44px] shadow-[0_-30px_60px_rgb(0_0_0/0.55)]"
+                            className={`sticky top-0 h-[100svh] rounded-t-[28px] border border-b-0 border-foreground/15 md:rounded-t-[44px] ${STEP_BG[i]} shadow-[0_-30px_60px_rgb(0_0_0/0.55)]`}
                             style={{ zIndex: i + 1 }}
                             aria-current={i === active ? 'step' : undefined}
                         >

@@ -32,6 +32,12 @@ html {
   --color-accent-foreground: var(--palette-ink);
 
   --color-highlight: var(--palette-seaglass);
+  /* Solid backgrounds of the four "How I build" panels. */
+  --color-step-1: var(--palette-step-1);
+  --color-step-2: var(--palette-step-2);
+  --color-step-3: var(--palette-step-3);
+  --color-step-4: var(--palette-step-4);
+
   /* Solid colour band behind the "So far" numbers. */
   --color-band: var(--palette-indigo);
   --color-band-foreground: #ffffff;
@@ -84,6 +90,10 @@ html {
   --palette-seaglass: #5eead4;   /* particles, small highlights */
   --palette-ok: #28c840;         /* "available" status */
   --palette-alert: #f87171;      /* error paths in diagrams */
+  --palette-step-1: #13113a;     /* How I build 01, UML: indigo night */
+  --palette-step-2: #0d1a3d;     /* 02, modular: deep navy */
+  --palette-step-3: #082a2c;     /* 03, database: deep sea-glass */
+  --palette-step-4: #1d1140;     /* 04, API: deep violet */
   --background: var(--color-background);
   --foreground: var(--color-foreground);
 }

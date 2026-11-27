@@ -22,7 +22,7 @@ export default function ModularVisual() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5, delay: i * 0.2 }}
-                        className="p-3 bg-background/50 backdrop-blur-md rounded-xl relative w-full flex items-center gap-3 group shadow-sm z-10 overflow-hidden"
+                        className="p-3 bg-background/45 rounded-xl relative w-full flex items-center gap-3 group shadow-sm z-10 overflow-hidden"
                     >
                         {/* Animated Border Glow */}
                         <m.div
@@ -31,7 +31,7 @@ export default function ModularVisual() {
                             animate={{ opacity: [0.3, 1, 0.3] }}
                             transition={{ duration: 3, delay: i * 0.5 }}
                         />
-                        <div className={cn("p-1.5 rounded-lg bg-secondary relative z-10", layer.color)}>
+                        <div className={cn("p-1.5 rounded-lg bg-background/45 relative z-10", layer.color)}>
                             <layer.icon className="w-4 h-4" />
                         </div>
                         <span className="text-[10px] font-mono font-bold tracking-tight uppercase tracking-tighter relative z-10">{layer.name}</span>

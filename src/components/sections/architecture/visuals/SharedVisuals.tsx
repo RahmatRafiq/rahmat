@@ -27,7 +27,7 @@ export function SequenceLine({ delay, top, left, right, width, label, color, arr
 
 export function Table({ title, fields, top, left }: { title: string; fields: string[]; top?: string | number; left?: string | number }) {
     return (
-        <div className="absolute glass border border-border rounded-lg overflow-hidden w-24 md:w-32 shadow-xl" style={{ top, left }}>
+        <div className="absolute rounded-lg border border-border bg-background/45 overflow-hidden w-24 md:w-32 shadow-xl" style={{ top, left }}>
             <div className="bg-primary/10 px-2 py-1 border-b border-border">
                 <span className="text-[8px] font-black font-mono text-primary uppercase">{title}</span>
             </div>

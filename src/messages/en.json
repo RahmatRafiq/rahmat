@@ -33,7 +33,7 @@
         "cat3_title": "API & Dev Tooling",
         "cat4_title": "DevOps & MLOps",
         "note": "4 areas, {count} tools",
-        "lead": "I build backends in Golang <go></go> and Laravel <lv></lv>, interfaces in React <re></re> and Next.js, keep data in PostgreSQL <db></db> and Redis, and ship with Docker <dk></dk> on Linux. <dim>Plus REST APIs, JWT, Swagger, Supabase, MongoDB, CI/CD and MCP.</dim>"
+        "lead": "I build backends in Golang and Laravel, interfaces in React and Next.js, keep data in PostgreSQL and Redis, and ship with Docker on Linux. <dim>Plus REST APIs, JWT, Swagger, Supabase, MongoDB, CI/CD and MCP.</dim>"
     },
     "Experience": {
         "title": "Professional Experience",

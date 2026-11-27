@@ -52,7 +52,7 @@ export default function DevFlowVisual() {
                     <div className="relative h-[240px] w-full mt-4">
                         {/* ALT Box for Design Feedback - Precise alignment */}
                         <div className="absolute top-[35px] left-[10.1%] bottom-[125px] right-[70.1%] border border-primary/20 bg-primary/5 rounded-lg z-0">
-                            <div className="absolute -top-2 left-1 bg-background/45 border border-primary/40 px-1 py-0.5 rounded text-[8px] font-bold text-primary uppercase">{t('loop')}</div>
+                            <div className="absolute -bottom-2 left-1 bg-background/45 border border-primary/40 px-1 py-0.5 rounded text-[8px] font-bold text-primary uppercase">{t('loop')}</div>
                         </div>
 
                         {/* ALT Box for Error Handling */}

@@ -13,7 +13,6 @@ import {
     type MotionValue,
 } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { ArrowRight } from 'lucide-react';
 import { Link } from '../../i18n/routing';
 import { projects, type ProjectMeta } from '../../data/projects';
 import { smoothScrollTo } from '../SmoothScroll';
@@ -138,7 +137,6 @@ function Tunnel({ onOpen }: { onOpen: (p: ProjectMeta) => void }) {
                     >
                         {t('viewAll')}
                         <span className="font-[family-name:var(--font-mono)] text-xs font-normal opacity-60">({projects.length})</span>
-                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                 </div>
 

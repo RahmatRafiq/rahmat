@@ -5,6 +5,7 @@ import { m, useReducedMotion } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import DriftLines, { SectionHead } from '../ui/DriftLines';
+import BuildLines from '../ui/BuildLines';
 
 import DevFlowVisual from './architecture/visuals/DevFlowVisual';
 import ModularVisual from './architecture/visuals/ModularVisual';
@@ -37,15 +38,16 @@ export default function Architecture() {
                 <SectionHead index="04" title={t('title')} note={t('note')} />
             </div>
 
-            <DriftLines
-                as="h2"
-                label={t('title')}
-                className="mt-8 md:mt-12"
-                lines={[
-                    { text: t('big1'), indent: 0.04, drift: -0.7 },
-                    { text: t('big2'), indent: 0.2, drift: 0.7, tone: 'outline' },
-                ]}
-            />
+            <div className="mx-auto max-w-[1600px]">
+                <BuildLines
+                    label={t('title')}
+                    className="mt-8 md:mt-12"
+                    lines={[
+                        { text: t('big1'), indent: 0.04 },
+                        { text: t('big2'), indent: 0.2, outline: true },
+                    ]}
+                />
+            </div>
 
             <div className="mx-auto max-w-[1600px] px-6 md:px-16 lg:px-24">
                 <p className="mt-14 max-w-[40ch] text-lg leading-relaxed text-muted-foreground md:ml-[33%] md:mt-20 md:text-2xl md:leading-snug">

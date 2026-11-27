@@ -87,7 +87,7 @@ export default function Stats() {
                 <div className="flex w-[min(34rem,88vw)] shrink-0 flex-col justify-center py-24 pr-10 md:pr-24">
                     <h2 className="max-w-[8ch] font-[family-name:var(--font-display)] font-bold leading-[0.95] tracking-[-0.035em] text-[clamp(2.75rem,5.5vw,5.5rem)]">{t('built')}</h2>
                     {liveFigures.length ? (
-                        <p className="mt-8 flex items-center gap-2 text-sm text-band-foreground/80">
+                        <p className="mt-8 flex items-center gap-2 text-sm text-band-foreground/90">
                             <span className="h-1.5 w-1.5 rounded-full bg-band-foreground" aria-hidden="true" />
                             {t('live')}
                         </p>
@@ -104,8 +104,8 @@ export default function Stats() {
                         <p className="font-[family-name:var(--font-display)] font-bold tabular-nums leading-[0.8] tracking-[-0.05em] text-[clamp(6rem,15vw,13rem)]">
                             {f.value}
                         </p>
-                        {f.unit ? <p className="mt-3 text-xl font-semibold text-band-foreground/70">{f.unit}</p> : null}
-                        <p className="mt-5 max-w-[20ch] text-lg leading-snug text-band-foreground/80">{f.label}</p>
+                        {f.unit ? <p className="mt-3 text-xl font-semibold text-band-foreground/90">{f.unit}</p> : null}
+                        <p className="mt-5 max-w-[20ch] text-lg leading-snug text-band-foreground/90">{f.label}</p>
                     </div>
                 ))}
                 {liveFigures.length ? (
@@ -115,9 +115,9 @@ export default function Stats() {
                                 <li key={f.label}>
                                     <p className="font-[family-name:var(--font-display)] text-[clamp(3rem,6vw,5rem)] font-bold leading-[0.85] tracking-[-0.04em] tabular-nums">
                                         {f.value}
-                                        {f.unit ? <span className="ml-2 text-xl font-semibold tracking-normal text-band-foreground/70">{f.unit}</span> : null}
+                                        {f.unit ? <span className="ml-2 text-xl font-semibold tracking-normal text-band-foreground/90">{f.unit}</span> : null}
                                     </p>
-                                    <p className="mt-2 text-base text-band-foreground/80">{f.label}</p>
+                                    <p className="mt-2 text-base text-band-foreground/90">{f.label}</p>
                                 </li>
                             ))}
                         </ul>
@@ -159,7 +159,7 @@ function LanguagesPanel({ languages, title }: { languages: { name: string; perce
                     <li key={l.name}>
                         <div className="mb-1.5 flex items-baseline justify-between gap-4 text-base">
                             <span>{l.name}</span>
-                            <span className="tabular-nums text-band-foreground/80">{l.percent.toFixed(0)}%</span>
+                            <span className="tabular-nums text-band-foreground/90">{l.percent.toFixed(0)}%</span>
                         </div>
                         <div className="h-2 rounded-full bg-band-foreground/15" aria-hidden="true">
                             <div className="h-full rounded-full bg-band-foreground" style={{ width: `${(l.percent / max) * 100}%` }} />
@@ -191,7 +191,7 @@ function ActivityPanel({ hours, title, range, notes }: { hours: number[]; title:
     return (
         <div className={PANEL}>
             <h3 className="text-2xl font-bold md:text-3xl">{title}</h3>
-            <p className="mt-1 mb-8 text-sm text-band-foreground/80">{range}</p>
+            <p className="mt-1 mb-8 text-sm text-band-foreground/90">{range}</p>
             <ol className="flex h-40 items-end gap-2" aria-label={`${title}, ${range}`}>
                 {days.map((h, i) => (
                     <li key={i} className="group relative flex h-full flex-1 flex-col items-center justify-end" tabIndex={0} aria-label={`${dayName(i)}: ${fmt(h)}`}>
@@ -207,13 +207,13 @@ function ActivityPanel({ hours, title, range, notes }: { hours: number[]; title:
                     </li>
                 ))}
             </ol>
-            <div className="mt-2 flex gap-2 text-xs text-band-foreground/70" aria-hidden="true">
+            <div className="mt-2 flex gap-2 text-xs text-band-foreground/90" aria-hidden="true">
                 {days.map((_, i) => (
                     <span key={i} className="flex-1 text-center">{dayName(i)}</span>
                 ))}
             </div>
             {notes.length ? (
-                <ul className="mt-6 space-y-1 text-sm text-band-foreground/80">
+                <ul className="mt-6 space-y-1 text-sm text-band-foreground/90">
                     {notes.map((n) => (
                         <li key={n}>{n}</li>
                     ))}

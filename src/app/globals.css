@@ -185,7 +185,7 @@ html {
    dark page (diagrams, headings) switch to ink without changes. */
 @utility on-light {
   --color-foreground: var(--palette-ink);
-  --color-muted-foreground: color-mix(in oklab, var(--palette-ink) 74%, transparent);
+  --color-muted-foreground: color-mix(in oklab, var(--palette-ink) 82%, transparent);
   --color-border: color-mix(in oklab, var(--palette-ink) 24%, transparent);
   --color-background: #ffffff;
   /* Surfaces drawn for the dark page (glass chips, cards) turn into light

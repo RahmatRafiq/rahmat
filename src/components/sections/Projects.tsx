@@ -1,146 +1,230 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import { m, AnimatePresence } from 'framer-motion';
-import { ChevronRight } from 'lucide-react';
-import { cn } from '../../lib/utils';
+import Image from 'next/image';
+import {
+    AnimatePresence,
+    m,
+    useMotionValueEvent,
+    useReducedMotion,
+    useScroll,
+    useTransform,
+    type MotionValue,
+} from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { projects, PROJECT_ICONS, type ProjectMeta } from '../../data/projects';
+import { projects, type ProjectMeta } from '../../data/projects';
+import { smoothScrollTo } from '../SmoothScroll';
 
 // Lazy-loaded: the panel (and its heavy react-markdown dependency) is only
-// fetched when a card is clicked, keeping the homepage bundle light.
+// fetched when a project is opened, keeping the homepage bundle light.
 const ProjectPanel = dynamic(() => import('../projects/ProjectPanel'), { ssr: false });
 
+/* ── Tunnel layout (static, computed once) ───────────────────────────────
+ * Every project sits somewhere along a corridor that runs away from the
+ * viewer, spiralling around the centre. Projects are grouped by category;
+ * each group is a stretch of corridor with a gap before the next. Scrolling
+ * moves the camera forward: each card's depth relative to the camera is
+ * (camera - depth), so a card grows as you approach and fades out as it
+ * passes. Units are CSS px along the Z axis.
+ */
+const PERSPECTIVE = 900;
+const LEAD = 1300; // depth of the first card at scroll 0
+const GAP = 620; // between cards of one category
+const CAT_GAP = 1500; // extra space before the next category
+const SCROLL_PER_DEPTH = 0.55; // px of page scroll per px of camera travel
+const FADE_IN: [number, number] = [-3400, -2300];
+const FADE_OUT: [number, number] = [260, 560];
+
+type Placed = { project: ProjectMeta; cat: number; depth: number; angle: number };
+
+const CATS = [0, 1, 2, 3].filter((c) => projects.some((p) => p.categoryIndex === c));
+const PLACED: Placed[] = [];
+const CAT_START: number[] = [];
+let cursor = LEAD;
+CATS.forEach((c, ci) => {
+    CAT_START.push(cursor - 1100);
+    projects
+        .filter((p) => p.categoryIndex === c)
+        .forEach((project, i) => {
+            PLACED.push({ project, cat: ci, depth: cursor, angle: ci * 1.9 + i * 2.25 });
+            cursor += GAP;
+        });
+    cursor += CAT_GAP;
+});
+// End just as the last card reaches the viewer, not a gap's length later,
+// so the final category never sits on an empty screen.
+const TOTAL = cursor - CAT_GAP - GAP + 250;
+const TAGS_BY_CAT = CATS.map((c) =>
+    [...new Set(projects.filter((p) => p.categoryIndex === c).flatMap((p) => p.tags))].slice(0, 4),
+);
+
+/**
+ * Selected work as a corridor of screenshots you scroll through, chapter by
+ * chapter (one per category). The current category's name sits large in
+ * the centre; dots on the right jump between categories. Pure CSS 3D:
+ * no extra WebGL context, ten absolutely positioned cards, one scroll
+ * observer. Reduced motion gets a plain grid instead.
+ */
 export default function Projects() {
     const t = useTranslations('Projects');
-
-    const categories = [t('cat1'), t('cat2'), t('cat3'), t('cat4')];
-    const [activeTab, setActiveTab] = useState(categories[0]);
+    const reduce = useReducedMotion();
     const [selected, setSelected] = useState<ProjectMeta | null>(null);
 
-    const filteredProjects = projects.filter(
-        (project) => categories[project.categoryIndex] === activeTab
+    return (
+        <section id="projects" data-world-section="projects" className="relative w-full">
+            <h2 className="sr-only">{t('title')}</h2>
+            {reduce ? <ProjectsGrid onOpen={setSelected} /> : <Tunnel onOpen={setSelected} />}
+            <AnimatePresence>
+                {selected && <ProjectPanel project={selected} onClose={() => setSelected(null)} />}
+            </AnimatePresence>
+        </section>
     );
+}
+
+function Tunnel({ onOpen }: { onOpen: (p: ProjectMeta) => void }) {
+    const t = useTranslations('Projects');
+    const ref = useRef<HTMLDivElement>(null);
+    const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
+    const camera = useTransform(scrollYProgress, [0, 1], [0, TOTAL]);
+    const [active, setActive] = useState(-1);
+
+    useMotionValueEvent(camera, 'change', (z) => {
+        let next = -1;
+        for (let i = 0; i < CAT_START.length; i++) if (z >= CAT_START[i]) next = i;
+        if (next !== active) setActive(next);
+    });
+
+    const jumpTo = (ci: number) => {
+        const el = ref.current;
+        if (!el) return;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        const span = el.offsetHeight - window.innerHeight;
+        smoothScrollTo(top + (CAT_START[ci] / TOTAL) * span + 2);
+    };
+
+    const count = active >= 0 ? projects.filter((p) => p.categoryIndex === CATS[active]).length : projects.length;
 
     return (
-        <section id="projects" data-world-section="projects" className="w-full py-32 relative overflow-hidden">
-            <div className="px-6 md:px-16 lg:px-24 max-w-[1800px] mx-auto">
-                <div className="mb-16 md:mb-24 flex flex-col items-start w-full max-w-[1600px] mx-auto">
-                    <p className="section-index mb-5" aria-hidden="true">(02)</p>
-                    <h2 className="display-title mb-8 max-w-[16ch]">{t('title')}</h2>
+        <div ref={ref} style={{ height: `calc(100svh + ${Math.round(TOTAL * SCROLL_PER_DEPTH)}px)` }}>
+            <div
+                className="sticky top-0 h-[100svh] overflow-clip [--card:clamp(9.5rem,21vw,22rem)] [--rx:31vw] [--ry:27svh] max-md:[--rx:24vw] max-md:[--ry:30svh]"
+                style={{ perspective: `${PERSPECTIVE}px` }}
+            >
+                {PLACED.map((item) => (
+                    <TunnelCard key={item.project.slug} item={item} camera={camera} onOpen={onOpen} />
+                ))}
 
-                    <div
-                        className="flex flex-wrap items-center justify-start gap-3 p-1.5 bg-secondary rounded-lg border border-border"
-                        role="tablist"
-                    >
-                        {categories.map((cat) => {
-                            const count = projects.filter(p => categories[p.categoryIndex] === cat).length;
-                            return (
-                                <button
-                                    key={cat}
-                                    onClick={() => setActiveTab(cat)}
-                                    role="tab"
-                                    aria-selected={activeTab === cat}
-                                    className={cn(
-                                        'px-4 md:px-6 py-2.5 rounded-xl text-xs md:text-sm font-semibold transition-all flex items-center gap-2',
-                                        activeTab === cat
-                                            ? 'bg-primary text-primary-foreground shadow-xl scale-105'
-                                            : 'text-muted-foreground hover:text-foreground hover:bg-secondary'
-                                    )}
-                                >
-                                    <span>{cat}</span>
-                                    <span className={cn(
-                                        'px-2 py-0.5 rounded-full text-xs font-black',
-                                        activeTab === cat ? 'bg-muted text-foreground' : 'bg-secondary text-muted-foreground'
-                                    )}>
-                                        {count}
-                                    </span>
-                                </button>
-                            );
-                        })}
+                {/* Centre title: section name first, then the current category. */}
+                <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-6">
+                    <div key={active} className="max-w-[min(92vw,1100px)] text-center motion-safe:animate-fade-in">
+                        <p className="bg-[radial-gradient(76%_95%_at_0%_100%,#ffffff_0%,#c7d2fe_100%)] bg-clip-text font-[family-name:var(--font-display)] text-[clamp(2.75rem,8.5vw,8.5rem)] font-bold uppercase leading-[0.9] tracking-[-0.04em] text-transparent [text-wrap:balance]">
+                            {active >= 0 ? t(`cat${CATS[active] + 1}`) : t('title')}
+                        </p>
+                        <p className="mt-5 text-sm text-foreground/75 md:text-lg">
+                            {active >= 0
+                                ? `( ${TAGS_BY_CAT[active].join(' · ')} )`
+                                : `( ${CATS.map((c) => t(`cat${c + 1}`)).join(' · ')} )`}
+                        </p>
                     </div>
                 </div>
 
-                <m.div
-                    layout
-                    className="grid grid-cols-1 lg:grid-cols-12 gap-6 auto-rows-[300px]"
-                >
-                    <AnimatePresence mode="popLayout">
-                        {filteredProjects.map((project, index) => {
-                            const Icon = PROJECT_ICONS[project.iconName];
-                            return (
-                                <m.div
-                                    key={project.slug}
-                                    layout
-                                    initial={{ opacity: 0, scale: 0.9 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    exit={{ opacity: 0, scale: 0.95 }}
-                                    transition={{ duration: 0.5, delay: index * 0.05 }}
-                                    className={cn(
-                                        "group glass-premium rounded-lg overflow-hidden flex flex-col relative hover:border-primary/50 transition-colors",
-                                        project.span || "lg:col-span-4"
-                                    )}
-                                >
-                                    <button
-                                        type="button"
-                                        onClick={() => setSelected(project)}
-                                        className="absolute inset-0 z-30 cursor-pointer"
-                                        aria-label={t(project.titleKey)}
-                                    />
-                                    <div className={cn('absolute inset-0 bg-gradient-to-br opacity-40 group-hover:opacity-60 transition-opacity duration-500', project.color)} />
+                <p className="absolute bottom-6 left-6 z-10 font-[family-name:var(--font-mono)] text-xs text-muted-foreground md:bottom-10 md:left-12">
+                    <span className="text-[var(--color-particle-b)]">(02)</span> {t('title')} · {count}
+                </p>
 
-                                    {/* Visual Mockup Layer */}
-                                    {project.image && (
-                                        <div className="absolute top-0 right-0 w-2/3 h-full opacity-30 group-hover:opacity-50 group-hover:scale-105 transition-all duration-700 pointer-events-none overflow-hidden">
-                                            <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-background/80 z-10" />
-                                            <img
-                                                src={project.image}
-                                                alt=""
-                                                className="w-full h-full object-cover object-left-top translate-x-8 translate-y-8 rotate-[-2deg]"
-                                            />
-                                        </div>
-                                    )}
-
-                                    <div className="relative p-10 flex flex-col h-full z-20 pointer-events-none">
-                                        <div className="flex justify-between items-start mb-6">
-                                            <div className="p-4 rounded-lg bg-secondary border border-border group-hover:scale-110 group-hover:bg-primary/20 transition-all duration-500">
-                                                {Icon && <Icon className="w-8 h-8 text-foreground group-hover:text-primary transition-colors" />}
-                                            </div>
-                                            <span className="text-sm font-black bg-muted px-4 py-1.5 rounded-full border border-border">
-                                                {project.year}
-                                            </span>
-                                        </div>
-
-                                        <div className="mt-auto max-w-[60%]">
-                                            <h3 className="text-2xl md:text-3xl font-black mb-3 tracking-tight group-hover:text-primary transition-colors">
-                                                {t(project.titleKey)}
-                                            </h3>
-                                            <div className="flex flex-wrap gap-2 mb-4">
-                                                {project.tags.slice(0, 3).map((tag) => (
-                                                    <span key={tag} className="text-xs font-black text-muted-foreground">
-                                                        {tag}
-                                                    </span>
-                                                ))}
-                                            </div>
-                                            <div className="flex items-center gap-2 text-xs font-black text-primary group-hover:gap-3 transition-all">
-                                                {t('viewDetails')} <ChevronRight size={12} />
-                                            </div>
-                                        </div>
-                                    </div>
-                                </m.div>
-                            );
-                        })}
-                    </AnimatePresence>
-                </m.div>
+                <nav className="absolute right-4 top-1/2 z-20 grid -translate-y-1/2 gap-4 md:right-8" aria-label={t('title')}>
+                    {CATS.map((c, ci) => (
+                        <button
+                            key={c}
+                            type="button"
+                            onClick={() => jumpTo(ci)}
+                            aria-label={t(`cat${c + 1}`)}
+                            aria-current={ci === active ? 'step' : undefined}
+                            className={`group relative h-3 w-3 rounded-full transition-[background-color,box-shadow] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-particle-b)] ${
+                                ci === active ? 'bg-foreground shadow-[0_0_0_5px_rgb(237_233_254/0.15)]' : 'bg-foreground/35 hover:bg-foreground/70'
+                            }`}
+                        >
+                            <span className="pointer-events-none absolute right-6 top-1/2 -translate-y-1/2 translate-x-1 whitespace-nowrap rounded-full border border-foreground/25 bg-[#0d0a24]/90 px-3 py-1.5 text-xs text-foreground opacity-0 transition-[opacity,translate] group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
+                                {t(`cat${c + 1}`)}
+                            </span>
+                        </button>
+                    ))}
+                </nav>
             </div>
+        </div>
+    );
+}
 
-            {/* Half-screen summary drawer (local state, no URL change) */}
-            <AnimatePresence>
-                {selected && (
-                    <ProjectPanel project={selected} onClose={() => setSelected(null)} />
+function TunnelCard({ item, camera, onOpen }: { item: Placed; camera: MotionValue<number>; onOpen: (p: ProjectMeta) => void }) {
+    const t = useTranslations('Projects');
+    const { project, depth, angle } = item;
+    const z = useTransform(camera, (c) => c - depth);
+    const opacity = useTransform(z, [FADE_IN[0], FADE_IN[1], FADE_OUT[0], FADE_OUT[1]], [0, 1, 1, 0]);
+    // Out of range: hidden, so cards behind the camera or far away cost
+    // nothing to paint and cannot be clicked.
+    const visibility = useTransform(z, (r) => (r < FADE_IN[0] || r > FADE_OUT[1] ? 'hidden' : 'visible'));
+    const title = t(project.titleKey);
+
+    return (
+        <div
+            className="absolute"
+            style={{
+                left: `calc(50% + ${Math.cos(angle).toFixed(3)} * var(--rx))`,
+                top: `calc(50% + ${Math.sin(angle).toFixed(3)} * var(--ry))`,
+                transformStyle: 'preserve-3d',
+            }}
+        >
+            <m.button
+                type="button"
+                onClick={() => onOpen(project)}
+                aria-label={title}
+                style={{ x: '-50%', y: '-50%', z, opacity, visibility }}
+                className="group relative block aspect-[16/10] w-[var(--card)] overflow-hidden rounded-xl border border-foreground/20 bg-[#0d0a24] text-left shadow-[0_30px_80px_rgb(0_0_0/0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-particle-b)]"
+            >
+                {project.image ? (
+                    <Image src={project.image} alt="" fill sizes="22rem" className="object-cover object-left-top" />
+                ) : (
+                    <span className="flex h-full flex-col justify-between bg-[radial-gradient(120%_90%_at_100%_0%,rgb(91_95_240/0.4),transparent_60%)] p-4 md:p-6">
+                        <span className="font-[family-name:var(--font-display)] text-base font-bold leading-tight md:text-2xl">{title}</span>
+                        <span className="font-[family-name:var(--font-mono)] text-[0.65rem] text-foreground/70 md:text-xs">{project.tags.join(' / ')}</span>
+                    </span>
                 )}
-            </AnimatePresence>
-        </section>
+                <span className="absolute inset-x-0 bottom-0 translate-y-full bg-[#0d0a24]/90 px-3 py-2 text-xs font-semibold text-foreground transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0">
+                    {title} <span className="text-muted-foreground">· {project.year}</span>
+                </span>
+            </m.button>
+        </div>
+    );
+}
+
+/** Reduced-motion version: the same projects, grouped by category, static. */
+function ProjectsGrid({ onOpen }: { onOpen: (p: ProjectMeta) => void }) {
+    const t = useTranslations('Projects');
+    return (
+        <div className="mx-auto max-w-[1400px] px-6 py-32 md:px-16 lg:px-24">
+            <p className="section-index mb-5" aria-hidden="true">(02)</p>
+            <p className="display-title mb-14">{t('title')}</p>
+            {CATS.map((c) => (
+                <div key={c} className="mb-14">
+                    <h3 className="mb-5 font-[family-name:var(--font-display)] text-2xl font-bold">{t(`cat${c + 1}`)}</h3>
+                    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        {projects
+                            .filter((p) => p.categoryIndex === c)
+                            .map((p) => (
+                                <li key={p.slug}>
+                                    <button type="button" onClick={() => onOpen(p)} aria-label={t(p.titleKey)} className="block w-full text-left">
+                                        <span className="relative block aspect-[16/10] overflow-hidden rounded-xl border border-foreground/15 bg-[#0d0a24]">
+                                            {p.image ? <Image src={p.image} alt="" fill sizes="(min-width:1024px) 30vw, 100vw" className="object-cover object-left-top" /> : null}
+                                        </span>
+                                        <span className="mt-3 block font-semibold">{t(p.titleKey)}</span>
+                                        <span className="text-sm text-muted-foreground">{p.year}</span>
+                                    </button>
+                                </li>
+                            ))}
+                    </ul>
+                </div>
+            ))}
+        </div>
     );
 }

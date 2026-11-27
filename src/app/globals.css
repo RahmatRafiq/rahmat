@@ -49,6 +49,14 @@ html {
   --animate-float: float 6s ease-in-out infinite;
   --animate-scroll: scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite;
 
+  --animate-fade-in: fade-in 0.3s ease-out both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
   @keyframes scroll {
     to {
       transform: translate(calc(-50% - 0.5rem));

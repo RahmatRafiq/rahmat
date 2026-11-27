@@ -80,7 +80,7 @@
         "fullProfile": "Full WakaTime Profile",
         "in_numbers": "In numbers",
         "built": "Built so far",
-        "n_years": "years of hands-on work",
+        "n_years": "of hands-on work",
         "n_orgs": "teams and organizations",
         "n_projects": "projects shipped",
         "n_week": "of coding this week",
@@ -146,7 +146,8 @@
         "keyFeatures": "Key Features",
         "share": "Share",
         "shareCopied": "Link copied",
-        "backToProjects": "Back to Work"
+        "backToProjects": "Back to Work",
+        "more": "Also on GitHub and npm"
     },
     "Contact": {
         "title1": "Let’s talk.",
@@ -158,7 +159,9 @@
         "available": "Available for new projects and collaborations",
         "messageLabel": "Your Message",
         "messagePlaceholder": "Briefly describe your project or challenge...",
-        "sendBtn": "Send message"
+        "sendBtn": "Send message",
+        "emailCta": "Write me an email",
+        "orFind": "Or find me on"
     },
     "Footer": {
         "description": "I build reliable web applications and help keep them secure — from the backend systems to the user interface.",

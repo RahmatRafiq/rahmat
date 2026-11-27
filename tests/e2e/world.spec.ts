@@ -121,7 +121,7 @@ test.describe("world", () => {
     // Opening the real project drawer pauses; closing it resumes.
     // #projects is lazy-mounted on approach and sections above it grow as
     // they mount, so keep re-targeting it until its cards exist.
-    const card = page.locator("#projects button[type=button][aria-label]").first();
+    const card = page.locator("#projects li button").first();
     await expect
       .poll(
         async () => {

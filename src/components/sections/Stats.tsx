@@ -30,6 +30,7 @@ function splitLeadingNumber(text: string | null): { value: string; unit?: string
  */
 export default function Stats() {
     const t = useTranslations('Stats');
+    const tExp = useTranslations('Experience');
     const [live, setLive] = useState<WakaStats | null>(null);
 
     useEffect(() => {
@@ -41,11 +42,18 @@ export default function Stats() {
         return () => ctrl.abort();
     }, []);
 
+    // Same breakdown as the Experience intro ("2 years 11 months"), never a
+    // decimal: 2.9 reads as "2 years 9 months".
     const { years, months } = accumulatedDuration(new Date());
-    const yearsValue = months === 0 ? String(years) : (years + months / 12).toFixed(1);
+    const durationUnit = [
+        years > 0 ? tExp('year') : '',
+        months > 0 ? `${months} ${tExp('month')}` : '',
+    ].filter(Boolean).join(' ');
 
     const figures: Figure[] = [
-        { value: yearsValue, label: t('n_years') },
+        years > 0
+            ? { value: String(years), unit: durationUnit, label: t('n_years') }
+            : { value: String(months), unit: tExp('month'), label: t('n_years') },
         { value: String(COMPANIES.length), label: t('n_orgs') },
         { value: String(projects.length), label: t('n_projects') },
     ];

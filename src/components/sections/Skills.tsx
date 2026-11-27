@@ -1,93 +1,84 @@
 'use client';
 
-import React from 'react';
-import { m } from 'framer-motion';
-import { Code2, Database, Webhook, Workflow, Cpu, Layers, Terminal, Globe } from 'lucide-react';
-import { cn } from '../../lib/utils';
+import { useRef } from 'react';
+import { m, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 
+const GROUPS = [
+    { key: 'cat1_title', skills: ['Golang', 'Laravel', 'TypeScript', 'React', 'Next.js', 'Tailwind', 'Fiber'] },
+    { key: 'cat2_title', skills: ['PostgreSQL', 'MySQL', 'Supabase', 'Redis', 'MongoDB'] },
+    { key: 'cat3_title', skills: ['REST API', 'Swagger', 'JWT', 'Spatie', 'Webhooks'] },
+    { key: 'cat4_title', skills: ['Docker', 'Linux', 'GitHub Actions', 'MCP', 'CI/CD'] },
+] as const;
+
+/**
+ * The stack as moving type: four rows of oversized tool names that slide
+ * sideways with page scroll, alternate rows in opposite directions. Motion
+ * is tied to scroll position only (no clock), so it stops when the reader
+ * stops and costs nothing while idle. Reduced motion: rows wrap and stay put.
+ */
 export default function Skills() {
     const t = useTranslations('Skills');
-
-    const skillCategories = [
-        {
-            title: t('cat1_title'),
-            icon: Code2,
-            skills: ['Golang', 'Laravel', 'TypeScript', 'React.js', 'Next.js', 'Tailwind', 'Fiber'],
-            color: 'from-blue-600/20 to-primary/20',
-            span: 'lg:col-span-8 lg:row-span-1',
-        },
-        {
-            title: t('cat2_title'),
-            icon: Database,
-            skills: ['PostgreSQL', 'MySQL', 'Supabase', 'Redis', 'MongoDB'],
-            color: 'from-emerald-600/20 to-teal-600/20',
-            span: 'lg:col-span-4 lg:row-span-2',
-        },
-        {
-            title: t('cat3_title'),
-            icon: Webhook,
-            skills: ['REST API', 'Swagger', 'JWT', 'Spatie', 'Webhooks'],
-            color: 'from-primary/5 to-transparent',
-            span: 'lg:col-span-4 lg:row-span-1',
-        },
-        {
-            title: t('cat4_title'),
-            icon: Workflow,
-            skills: ['Docker', 'Linux', 'Github Actions', 'MCP', 'CI/CD'],
-            color: 'from-amber-600/20 to-orange-600/20',
-            span: 'lg:col-span-4 lg:row-span-1',
-        },
-    ];
+    const ref = useRef<HTMLElement>(null);
+    const reduce = useReducedMotion();
+    const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
 
     return (
-        <section id="skills" data-world-section="skills" className="w-full py-32 relative overflow-hidden">
-            <div className="px-6 md:px-16 lg:px-24 max-w-[1800px] mx-auto">
-                <div className="mb-16 md:mb-24 max-w-[1600px] mx-auto">
-                    <p className="section-index mb-5" aria-hidden="true">(03)</p>
-                    <h2 className="display-title mb-8 max-w-[16ch]">{t('title')}</h2>
-                </div>
+        <section ref={ref} id="skills" data-world-section="skills" className="relative w-full overflow-clip py-32">
+            <div className="mx-auto mb-14 max-w-[1600px] px-6 md:px-16 lg:px-24">
+                <p className="section-index mb-5" aria-hidden="true">(03)</p>
+                <h2 className="display-title max-w-[16ch]">{t('title')}</h2>
+            </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 auto-rows-auto lg:auto-rows-[280px] max-w-[1600px] mx-auto">
-                    {skillCategories.map((category, idx) => (
-                        <m.div
-                            key={idx}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: idx * 0.1 }}
-                            className={cn(
-                                "group glass-premium rounded-lg p-10 relative overflow-hidden flex flex-col justify-between",
-                                category.span
-                            )}
-                        >
-                            <div className={cn('absolute inset-0 bg-gradient-to-br opacity-30 group-hover:opacity-50 transition-opacity duration-500', category.color)} />
-
-                            <div className="relative z-10">
-                                <div className="flex justify-between items-start mb-6">
-                                    <div className="p-4 rounded-lg bg-secondary border border-border group-hover:bg-primary/20 transition-all duration-500">
-                                        <category.icon className="w-8 h-8 text-foreground" />
-                                    </div>
-                                </div>
-                                <h3 className="text-2xl md:text-3xl font-black mb-4 tracking-tight group-hover:text-primary transition-colors">
-                                    {category.title}
-                                </h3>
-                            </div>
-
-                            <div className="relative z-10 flex flex-wrap gap-2">
-                                {category.skills.map((skill, sIdx) => (
-                                    <span
-                                        key={sIdx}
-                                        className="px-4 py-1.5 rounded-xl bg-secondary border border-border text-xs font-black text-muted-foreground group-hover:text-muted-foreground transition-colors"
-                                    >
-                                        {skill}
-                                    </span>
-                                ))}
-                            </div>
-                        </m.div>
-                    ))}
-                </div>
+            <div className="flex flex-col gap-8 md:gap-10">
+                {GROUPS.map((g, i) => (
+                    <Row key={g.key} label={t(g.key)} skills={g.skills} reverse={i % 2 === 1} progress={scrollYProgress} still={!!reduce} />
+                ))}
             </div>
         </section>
+    );
+}
+
+function Row({
+    label,
+    skills,
+    reverse,
+    progress,
+    still,
+}: {
+    label: string;
+    skills: readonly string[];
+    reverse: boolean;
+    progress: MotionValue<number>;
+    still: boolean;
+}) {
+    const x = useTransform(progress, [0, 1], reverse ? ['-28%', '0%'] : ['0%', '-28%']);
+    // Repeated so the row still fills the viewport at either end of its travel.
+    const words = still ? skills : [...skills, ...skills, ...skills];
+
+    return (
+        <div>
+            <p className="mx-auto mb-2 max-w-[1600px] px-6 text-sm text-muted-foreground md:px-16 lg:px-24">{label}</p>
+            <m.ul
+                style={still ? undefined : { x }}
+                className={`flex gap-x-[0.4em] font-[family-name:var(--font-display)] text-[clamp(2.75rem,8vw,7.5rem)] font-bold leading-[1.02] tracking-[-0.04em] ${
+                    still ? 'flex-wrap px-6 md:px-16 lg:px-24' : 'w-max whitespace-nowrap'
+                }`}
+            >
+                {words.map((s, i) => (
+                    <li
+                        key={`${s}-${i}`}
+                        aria-hidden={i >= skills.length ? true : undefined}
+                        className={
+                            i % 2 === 1
+                                ? 'text-transparent [-webkit-text-stroke:1.5px_rgb(237_233_254/0.55)]'
+                                : 'text-foreground'
+                        }
+                    >
+                        {s}
+                    </li>
+                ))}
+            </m.ul>
+        </div>
     );
 }

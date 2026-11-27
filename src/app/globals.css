@@ -90,10 +90,10 @@ html {
   --palette-seaglass: #72e6cf;   /* particles, small highlights */
   --palette-ok: #28c840;         /* "available" status */
   --palette-alert: #ff7a85;      /* error paths in diagrams */
-  --palette-step-1: #13113a;     /* How I build 01, UML: indigo night */
-  --palette-step-2: #0d1a3d;     /* 02, modular: deep navy */
-  --palette-step-3: #082a2c;     /* 03, database: deep sea-glass */
-  --palette-step-4: #1d1140;     /* 04, API: deep violet */
+  --palette-step-1: #7fdcc6;     /* How I build 01, UML: mint */
+  --palette-step-2: #b8a6ff;     /* 02, modular: lilac */
+  --palette-step-3: #9cc8ff;     /* 03, database: sky */
+  --palette-step-4: #f2a8c6;     /* 04, API: rose */
   --background: var(--color-background);
   --foreground: var(--color-foreground);
 }
@@ -178,4 +178,27 @@ html {
   font-size: clamp(2.5rem, 6.5vw, 5.75rem);
   line-height: 0.95;
   letter-spacing: -0.035em;
+}
+
+/* Light solid panel with dark ink, the same feel as the "So far" band.
+   Re-maps the colour roles inside the element, so components drawn for the
+   dark page (diagrams, headings) switch to ink without changes. */
+@utility on-light {
+  --color-foreground: var(--palette-ink);
+  --color-muted-foreground: color-mix(in oklab, var(--palette-ink) 82%, transparent);
+  --color-border: color-mix(in oklab, var(--palette-ink) 24%, transparent);
+  --color-background: #ffffff;
+  /* Surfaces drawn for the dark page (glass chips, cards) turn into light
+     translucent fills, so their ink text stays readable. */
+  --color-secondary: color-mix(in oklab, #ffffff 60%, transparent);
+  --color-secondary-foreground: var(--palette-ink);
+  --color-card: color-mix(in oklab, #ffffff 60%, transparent);
+  --color-muted: color-mix(in oklab, #ffffff 45%, transparent);
+  --color-primary: var(--palette-ink);
+  --color-primary-foreground: #ffffff;
+  --color-highlight: color-mix(in oklab, var(--palette-ink) 62%, transparent);
+  --color-accent: var(--palette-ink);
+  --color-danger: #b0102a;
+  --color-glow: transparent;
+  color: var(--color-foreground);
 }

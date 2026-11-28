@@ -102,6 +102,8 @@ async function wakaStats(env: (k: string) => string | undefined) {
         ]);
         if (langRes) {
             status.waka_languages = langRes.status;
+            // Public share link (not a secret): shown when it fails, to spot a mistyped value.
+            if (!langRes.ok) status.waka_languages_url = JSON.stringify(langUrl);
             if (langRes.ok) {
                 languages = /\.svg(\?|$)/.test(langUrl!)
                     ? parseLanguagesSvg(await langRes.text())
@@ -110,6 +112,7 @@ async function wakaStats(env: (k: string) => string | undefined) {
         }
         if (actRes) {
             status.waka_activity = actRes.status;
+            if (!actRes.ok) status.waka_activity_url = JSON.stringify(actUrl);
             if (actRes.ok) {
                 if (/\.svg(\?|$)/.test(actUrl!)) {
                     // SVG share link: each bar carries its time as <desc class="value">.

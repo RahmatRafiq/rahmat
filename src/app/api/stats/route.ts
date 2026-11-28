@@ -41,7 +41,7 @@ function codeLanguages(langs: Lang[], top = 5): Lang[] {
  * WakaTime: API keys now only work for editor plugins, so the site reads the
  * public JSON from WakaTime's Share/Embed links instead (no key needed):
  *   WAKATIME_LANGUAGES_URL  share link, chart "Languages", JSON format
- *   WAKATIME_ACTIVITY_URL   share link, chart "Coding Activity" (last 7 days), JSON
+ *   WAKATIME_ACTIVITY_URL   share link, chart "Coding Activity" (last 7 days), JSON or SVG
  * WAKATIME_API_KEY is still tried when no share links are set.
  *
  * GitHub: PR count via search (works without a token), contributions this
@@ -97,8 +97,13 @@ async function wakaStats(env: (k: string) => string | undefined) {
         if (actRes) {
             status.waka_activity = actRes.status;
             if (actRes.ok) {
-                const days = ((await actRes.json())?.data ?? []) as { grand_total?: { total_seconds?: number } }[];
-                dailySec = days.map((d) => d.grand_total?.total_seconds ?? 0);
+                if (/\.svg(\?|$)/.test(actUrl!)) {
+                    // SVG share link: each bar carries its time as <desc class="value">.
+                    dailySec = parseActivitySvg(await actRes.text());
+                } else {
+                    const days = ((await actRes.json())?.data ?? []) as { grand_total?: { total_seconds?: number } }[];
+                    dailySec = days.map((d) => d.grand_total?.total_seconds ?? 0);
+                }
             }
         }
         return { languages, dailySec, status };
@@ -157,6 +162,20 @@ async function githubStats(token: string | undefined) {
     }
 
     return { prs: prData?.total_count != null ? String(prData.total_count) : null, contributions, status };
+}
+
+/** Seconds per bar, oldest first, from a WakaTime "Coding Activity" SVG. */
+function parseActivitySvg(svg: string): number[] {
+    return [...svg.matchAll(/<desc class="value">([^<]*)<\/desc>/g)].map((m) => parseDuration(m[1]));
+}
+
+/** "7 hrs 20 mins", "1 hr", "45 mins", "30 secs" -> seconds. */
+function parseDuration(text: string): number {
+    let sec = 0;
+    for (const [, n, unit] of text.matchAll(/([\d.]+)\s*(hr|min|sec)/g)) {
+        sec += Number(n) * (unit === 'hr' ? 3600 : unit === 'min' ? 60 : 1);
+    }
+    return sec;
 }
 
 /** 13020 -> "3 hrs 37 mins", the format WakaTime itself uses. */

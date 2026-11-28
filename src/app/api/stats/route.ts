@@ -3,8 +3,9 @@ import { NextResponse } from 'next/server';
 const GITHUB_USERNAME = 'RahmatRafiq';
 
 export async function GET() {
-    const WAKA_KEY = process.env.WAKATIME_API_KEY;
-    const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
+    // Trim: a pasted key often carries a trailing newline, which breaks auth.
+    const WAKA_KEY = process.env.WAKATIME_API_KEY?.trim();
+    const GITHUB_TOKEN = process.env.GITHUB_TOKEN?.trim() || undefined;
 
     if (!WAKA_KEY) {
         return NextResponse.json({ error: 'WakaTime API Key not configured' }, { status: 500 });
@@ -34,11 +35,20 @@ export async function GET() {
             } as RequestInit),
         ]);
 
+        // An expired token makes GitHub refuse even public search; retry without it.
+        let prResFinal = prRes;
+        if (prRes.status === 401 && ghAuth) {
+            prResFinal = await fetch(`https://api.github.com/search/issues?q=type:pr+author:${GITHUB_USERNAME}&per_page=1`, {
+                headers: { Accept: 'application/vnd.github+json' },
+                next: { revalidate: 3600 },
+            } as RequestInit);
+        }
+
         const [statsData, langData, summariesData, prData] = await Promise.all([
             statsRes.ok ? statsRes.json() : null,
             langRes.ok ? langRes.json() : null,
             summariesRes.ok ? summariesRes.json() : null,
-            prRes.ok ? prRes.json() : null,
+            prResFinal.ok ? prResFinal.json() : null,
         ]);
 
         const week = statsData?.data ?? {};
@@ -50,6 +60,7 @@ export async function GET() {
 
         // GitHub contributions via GraphQL (requires token)
         let totalContributions: string | null = null;
+        let gqlStatus = 0;
         if (GITHUB_TOKEN) {
             try {
                 const gqlRes = await fetch('https://api.github.com/graphql', {
@@ -64,6 +75,7 @@ export async function GET() {
                     }),
                     next: { revalidate: 3600 },
                 } as RequestInit);
+                gqlStatus = gqlRes.status;
                 if (gqlRes.ok) {
                     const gql = await gqlRes.json();
                     const total = gql?.data?.user?.contributionsCollection?.contributionCalendar?.totalContributions;
@@ -95,7 +107,15 @@ export async function GET() {
             // GitHub
             total_prs: prData?.total_count != null ? String(prData.total_count) : null,
             contributions: totalContributions,
-        });
+            // HTTP status per source (no secrets), so a failing key shows up.
+            sources: {
+                waka_7d: statsRes.status,
+                waka_30d: langRes.status,
+                waka_daily: summariesRes.status,
+                github_prs: prResFinal.status,
+                github_graphql: gqlStatus,
+            },
+        }, { headers: { 'Cache-Control': 's-maxage=600, stale-while-revalidate=3600' } });
 
     } catch (err) {
         console.error('Stats API error:', err);

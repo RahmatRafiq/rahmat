@@ -76,6 +76,7 @@ export default function Architecture() {
                     return (
                         <li
                             key={s.id}
+                            data-tone="light"
                             className={`sticky top-0 h-[100svh] on-light border-t border-foreground/15 ${STEP_BG[i]} shadow-[0_-30px_60px_rgb(0_0_0/0.35)]`}
                             style={{ zIndex: i + 1 }}
                             aria-current={i === active ? 'step' : undefined}

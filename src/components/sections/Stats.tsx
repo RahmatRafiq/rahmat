@@ -82,7 +82,7 @@ export default function Stats() {
     if (live?.total_prs) liveFigures.push({ value: live.total_prs, label: t('n_prs'), live: true });
 
     return (
-        <div className="bg-band text-band-foreground">
+        <div data-tone="light" className="bg-band text-band-foreground">
             <HorizontalPin id="stats" worldSection="stats" trackClassName="items-stretch px-6 md:px-16 lg:px-24">
                 <div className="flex w-[min(34rem,88vw)] shrink-0 flex-col justify-center py-24 pr-10 md:pr-24">
                     <h2 className="max-w-[8ch] font-[family-name:var(--font-display)] font-bold leading-[0.95] tracking-[-0.035em] text-[clamp(2.75rem,5.5vw,5.5rem)]">{t('built')}</h2>

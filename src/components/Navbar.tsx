@@ -131,6 +131,7 @@ export default function Navbar() {
     const iconCls = 'p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary transition-all duration-200';
 
     const { scrollYProgress } = useScroll();
+    const onLight = useLightBehind(isDesktop, 58);
 
     return (
         <>
@@ -142,7 +143,7 @@ export default function Navbar() {
 
             {/* Desktop Navbar — mounted only at md+ */}
             {isDesktop && (
-            <nav className="hidden md:flex fixed top-8 left-1/2 -translate-x-1/2 z-50">
+            <nav data-nav className={cn('hidden md:flex fixed top-8 left-1/2 -translate-x-1/2 z-50', onLight && 'on-light')}>
                 <m.div
                     initial={{ y: -20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
@@ -303,4 +304,36 @@ export default function Navbar() {
             </AnimatePresence>
         </>
     );
+}
+
+/**
+ * True while the bar sits over a light surface (an element marked
+ * data-tone="light"), so its text can switch to dark ink there. Checks the
+ * point under the bar once per frame at most, only while scrolling.
+ */
+function useLightBehind(enabled: boolean, y: number) {
+    const [light, setLight] = useState(false);
+    useEffect(() => {
+        if (!enabled) return;
+        let raf = 0;
+        const check = () => {
+            raf = 0;
+            const hit = document
+                .elementsFromPoint(window.innerWidth / 2, y)
+                .find((el) => !el.closest('[data-nav]'));
+            setLight(!!hit?.closest('[data-tone="light"]'));
+        };
+        const onScroll = () => {
+            if (!raf) raf = requestAnimationFrame(check);
+        };
+        check();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        return () => {
+            cancelAnimationFrame(raf);
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onScroll);
+        };
+    }, [enabled, y]);
+    return light;
 }

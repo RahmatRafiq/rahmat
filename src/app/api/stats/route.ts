@@ -58,8 +58,8 @@ function codeLanguages(langs: Lang[], top = 5): Lang[] {
  * year via GraphQL (needs GITHUB_TOKEN with read:user).
  */
 export async function GET() {
-    // Trim: a pasted value often carries a trailing newline.
-    const env = (k: string) => process.env[k]?.trim() || undefined;
+    // Pasted values often carry stray whitespace, quotes or a trailing comma.
+    const env = (k: string) => process.env[k]?.trim().replace(/^["']+|["',;\s]+$/g, '') || undefined;
     const GITHUB_TOKEN = env('GITHUB_TOKEN');
 
     try {

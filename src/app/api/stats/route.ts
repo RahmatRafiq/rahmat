@@ -5,6 +5,36 @@ const HOUR = { next: { revalidate: 3600 } } as RequestInit;
 
 type Lang = { name: string; percent: number };
 
+/** Not programming languages: left out of the language share. */
+const HIDDEN_LANGUAGES = new Set(['Markdown', 'Text', 'JSON', 'Other']);
+
+/**
+ * The languages shown: hidden entries dropped, the top few kept, their
+ * shares rescaled and rounded so the whole numbers on screen add up to
+ * exactly 100 (largest remainder rounding).
+ */
+function codeLanguages(langs: Lang[], top = 5): Lang[] {
+    const kept = langs
+        .filter((l) => !HIDDEN_LANGUAGES.has(l.name) && l.percent > 0)
+        .sort((a, b) => b.percent - a.percent)
+        .slice(0, top);
+    const total = kept.reduce((a, l) => a + l.percent, 0);
+    if (!total) return [];
+    const exact = kept.map((l) => (l.percent / total) * 100);
+    const whole = exact.map(Math.floor);
+    let left = 100 - whole.reduce((a, n) => a + n, 0);
+    exact
+        .map((x, i) => ({ i, r: x - whole[i] }))
+        .sort((a, b) => b.r - a.r)
+        .forEach(({ i }) => {
+            if (left > 0) {
+                whole[i] += 1;
+                left -= 1;
+            }
+        });
+    return kept.map((l, i) => ({ ...l, percent: whole[i] })).filter((l) => l.percent > 0);
+}
+
 /**
  * Coding stats for the "So far" section.
  *
@@ -30,7 +60,7 @@ export async function GET() {
 
         return NextResponse.json(
             {
-                languages: waka.languages.slice(0, 5).map((l) => ({ name: l.name, percent: l.percent, color: getColor(l.name) })),
+                languages: codeLanguages(waka.languages).map((l) => ({ name: l.name, percent: l.percent, color: getColor(l.name) })),
                 total_time: dailySec.length ? humanize(totalSec) : null,
                 chart: dailySec.map((s) => Math.round((s / maxSec) * 100)),
                 chart_hours: dailySec.map((s) => (s / 3600).toFixed(1)),

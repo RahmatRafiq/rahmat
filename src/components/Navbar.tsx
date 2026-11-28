@@ -349,36 +349,70 @@ function useInkPerItem(
         const ink = inkRef.current;
         if (!enabled || !glass || !ink) return;
         let raf = 0;
-        const inNav = (e: Element) => !!e.closest('[data-nav]');
-        const check = () => {
-            raf = 0;
-            const items = [
+        // The bar is fixed, so its items only move on resize: measure their
+        // centres once, not on every scroll frame.
+        let points: { el: HTMLElement; x: number; y: number; light: boolean }[] = [];
+        const measure = () => {
+            points = [
                 ...ink.querySelectorAll<HTMLElement>('a, .w-px'),
                 ...glass.querySelectorAll<HTMLElement>('[data-ink]'),
-            ];
-            let any = false;
-            items.forEach((el) => {
+            ]
+                .map((el) => {
                 const r = el.getBoundingClientRect();
-                const hit = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find((e) => !inNav(e));
-                const light = !!hit?.closest('[data-tone="light"]');
-                any ||= light;
-                el.classList.toggle('on-light', light);
-            });
-            ink.toggleAttribute('data-on-color', any);
+                    return { el, x: r.left + r.width / 2, y: r.top + r.height / 2, light: el.classList.contains('on-light') };
+                })
+                .sort((p, q) => p.x - q.x);
+        };
+        const inNav = (e: Element) => !!e.closest('[data-nav]');
+        const surfaceAt = (x: number, y: number) =>
+            document.elementsFromPoint(x, y).find((e) => !inNav(e))?.closest('[data-tone="light"]') ?? null;
+        const set = (p: (typeof points)[number], light: boolean) => {
+            if (light === p.light) return;
+            p.light = light;
+            p.el.classList.toggle('on-light', light);
+        };
+        const check = () => {
+            raf = 0;
+            if (!points.length) return;
+            // Two hit tests usually settle it: when both ends of the bar sit on
+            // the same surface, every item does. Only while an edge crosses the
+            // bar is each item tested on its own.
+            const first = points[0];
+            const last = points[points.length - 1];
+            const a = surfaceAt(first.x, first.y);
+            const b = surfaceAt(last.x, last.y);
+            let any: boolean;
+            if (a === b) {
+                any = !!a;
+                for (const p of points) set(p, any);
+            } else {
+                any = false;
+                for (const p of points) {
+                    const light = !!surfaceAt(p.x, p.y);
+                    any ||= light;
+                    set(p, light);
+                }
+            }
+            if (ink.hasAttribute('data-on-color') !== any) ink.toggleAttribute('data-on-color', any);
         };
         const onScroll = () => {
             if (!raf) raf = requestAnimationFrame(check);
         };
-        // The bar slides in on mount; check again once it has settled.
-        const settle = window.setTimeout(check, 600);
+        const onResize = () => {
+            measure();
+            onScroll();
+        };
+        // The bar slides in on mount; measure again once it has settled.
+        const settle = window.setTimeout(onResize, 600);
+        measure();
         check();
         window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('resize', onScroll);
+        window.addEventListener('resize', onResize);
         return () => {
             cancelAnimationFrame(raf);
             window.clearTimeout(settle);
             window.removeEventListener('scroll', onScroll);
-            window.removeEventListener('resize', onScroll);
+            window.removeEventListener('resize', onResize);
         };
     }, [glassRef, inkRef, enabled]);
 }

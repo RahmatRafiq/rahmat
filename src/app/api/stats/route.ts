@@ -3,6 +3,16 @@ import { NextResponse } from 'next/server';
 const GITHUB_USERNAME = 'RahmatRafiq';
 const HOUR = { next: { revalidate: 3600 } } as RequestInit;
 
+/**
+ * Cached for an hour, but a failed answer is never reused: the data cache
+ * outlives deploys, so a cached 404 would otherwise stick around after the
+ * link or key is fixed.
+ */
+async function fetchHourly(url: string, init: RequestInit = {}): Promise<Response> {
+    const res = await fetch(url, { ...init, ...HOUR });
+    return res.ok ? res : fetch(url, { ...init, cache: 'no-store' });
+}
+
 type Lang = { name: string; percent: number };
 
 /** Not programming languages: left out of the language share. */
@@ -87,8 +97,8 @@ async function wakaStats(env: (k: string) => string | undefined) {
 
     if (langUrl || actUrl) {
         const [langRes, actRes] = await Promise.all([
-            langUrl ? fetch(langUrl, HOUR) : null,
-            actUrl ? fetch(actUrl, HOUR) : null,
+            langUrl ? fetchHourly(langUrl) : null,
+            actUrl ? fetchHourly(actUrl) : null,
         ]);
         if (langRes) {
             status.waka_languages = langRes.status;

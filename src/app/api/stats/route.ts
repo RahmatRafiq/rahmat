@@ -6,7 +6,7 @@ const HOUR = { next: { revalidate: 3600 } } as RequestInit;
 type Lang = { name: string; percent: number };
 
 /** Not programming languages: left out of the language share. */
-const HIDDEN_LANGUAGES = new Set(['Markdown', 'Text', 'JSON', 'Other']);
+const HIDDEN_LANGUAGES = new Set(['Markdown', 'Text', 'JSON', 'CSV', 'Diff', 'Other']);
 
 /**
  * The languages shown: hidden entries dropped, the top few kept, their
@@ -40,7 +40,7 @@ function codeLanguages(langs: Lang[], top = 5): Lang[] {
  *
  * WakaTime: API keys now only work for editor plugins, so the site reads the
  * public JSON from WakaTime's Share/Embed links instead (no key needed):
- *   WAKATIME_LANGUAGES_URL  share link, chart "Languages", JSON format
+ *   WAKATIME_LANGUAGES_URL  share link, chart "Languages", JSON or SVG
  *   WAKATIME_ACTIVITY_URL   share link, chart "Coding Activity" (last 7 days), JSON or SVG
  * WAKATIME_API_KEY is still tried when no share links are set.
  *
@@ -92,7 +92,11 @@ async function wakaStats(env: (k: string) => string | undefined) {
         ]);
         if (langRes) {
             status.waka_languages = langRes.status;
-            if (langRes.ok) languages = ((await langRes.json())?.data ?? []) as Lang[];
+            if (langRes.ok) {
+                languages = /\.svg(\?|$)/.test(langUrl!)
+                    ? parseLanguagesSvg(await langRes.text())
+                    : (((await langRes.json())?.data ?? []) as Lang[]);
+            }
         }
         if (actRes) {
             status.waka_activity = actRes.status;
@@ -162,6 +166,13 @@ async function githubStats(token: string | undefined) {
     }
 
     return { prs: prData?.total_count != null ? String(prData.total_count) : null, contributions, status };
+}
+
+/** Languages from a WakaTime "Languages" SVG: its legend reads "Go (18.95%)". */
+function parseLanguagesSvg(svg: string): Lang[] {
+    return [...svg.matchAll(/class="legend reactive activate-serie">[\s\S]*?<text[^>]*>([^<]*?)\s*\(([\d.]+)%\)<\/text>/g)].map(
+        (m) => ({ name: m[1].trim(), percent: Number(m[2]) }),
+    );
 }
 
 /** Seconds per bar, oldest first, from a WakaTime "Coding Activity" SVG. */

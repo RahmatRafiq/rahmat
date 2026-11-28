@@ -131,7 +131,8 @@ export default function Navbar() {
     const iconCls = 'p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary transition-all duration-200';
 
     const { scrollYProgress } = useScroll();
-    const onLight = useLightBehind(isDesktop, 58);
+    const navRef = useRef<HTMLElement>(null);
+    useInkPerItem(navRef, isDesktop);
 
     return (
         <>
@@ -143,7 +144,7 @@ export default function Navbar() {
 
             {/* Desktop Navbar — mounted only at md+ */}
             {isDesktop && (
-            <nav data-nav className={cn('hidden md:flex fixed top-8 left-1/2 -translate-x-1/2 z-50', onLight && 'on-light')}>
+            <nav ref={navRef} data-nav className="hidden md:flex fixed top-8 left-1/2 -translate-x-1/2 z-50">
                 <m.div
                     initial={{ y: -20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
@@ -162,7 +163,7 @@ export default function Navbar() {
                         {siteConfig.name.toUpperCase()}<span className="text-primary">.</span>
                     </Link>
 
-                    <div className="w-px h-4 mx-2 bg-muted" />
+                    <div className="w-px h-4 mx-2 bg-foreground/20" />
 
                     <div className="flex items-center gap-0.5">
                         {navLinks.map((link) => (
@@ -172,7 +173,7 @@ export default function Navbar() {
                         ))}
                     </div>
 
-                    <div className="w-px h-4 mx-2 bg-muted" />
+                    <div className="w-px h-4 mx-2 bg-foreground/20" />
 
                     <div className="flex items-center gap-1">
                         <Link href={siteConfig.links.github} target="_blank" className={iconCls} aria-label="GitHub Profile">
@@ -183,10 +184,10 @@ export default function Navbar() {
                         </Link>
                     </div>
 
-                    <div className="w-px h-4 mx-2 bg-muted" />
+                    <div className="w-px h-4 mx-2 bg-foreground/20" />
 
                     {/* Language Switcher */}
-                    <div className="flex items-center bg-secondary rounded-full p-1 border border-border">
+                    <div data-ink className="flex items-center bg-secondary rounded-full p-1 border border-border">
                         <button
                             onClick={() => router.replace(pathname, { locale: 'id', scroll: false })}
                             className={cn(
@@ -307,33 +308,42 @@ export default function Navbar() {
 }
 
 /**
- * True while the bar sits over a light surface (an element marked
- * data-tone="light"), so its text can switch to dark ink there. Checks the
- * point under the bar once per frame at most, only while scrolling.
+ * Each item in the bar (logo, links, icons, dividers, language switch)
+ * checks what sits under its own centre and turns to dark ink over a light
+ * surface (data-tone="light"). Item by item, so while a light panel slides
+ * under the bar, only the items it has reached change. Toggles a class on
+ * the elements directly: no React re-render, at most one check per frame,
+ * only while scrolling.
  */
-function useLightBehind(enabled: boolean, y: number) {
-    const [light, setLight] = useState(false);
+function useInkPerItem(navRef: React.RefObject<HTMLElement | null>, enabled: boolean) {
     useEffect(() => {
-        if (!enabled) return;
+        const nav = navRef.current;
+        if (!enabled || !nav) return;
         let raf = 0;
         const check = () => {
             raf = 0;
-            const hit = document
-                .elementsFromPoint(window.innerWidth / 2, y)
-                .find((el) => !el.closest('[data-nav]'));
-            setLight(!!hit?.closest('[data-tone="light"]'));
+            const items = nav.querySelectorAll<HTMLElement>('a, .w-px, [data-ink]');
+            items.forEach((el) => {
+                const r = el.getBoundingClientRect();
+                const hit = document
+                    .elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+                    .find((e) => !nav.contains(e));
+                el.classList.toggle('on-light', !!hit?.closest('[data-tone="light"]'));
+            });
         };
         const onScroll = () => {
             if (!raf) raf = requestAnimationFrame(check);
         };
+        // The bar slides in on mount; check again once it has settled.
+        const settle = window.setTimeout(check, 600);
         check();
         window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('resize', onScroll);
         return () => {
             cancelAnimationFrame(raf);
+            window.clearTimeout(settle);
             window.removeEventListener('scroll', onScroll);
             window.removeEventListener('resize', onScroll);
         };
-    }, [enabled, y]);
-    return light;
+    }, [navRef, enabled]);
 }

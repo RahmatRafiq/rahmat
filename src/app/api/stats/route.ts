@@ -59,6 +59,9 @@ export async function GET() {
                 : (week.languages ?? []);
 
         // GitHub contributions via GraphQL (requires token)
+        // WakaTime's own reason when it refuses (no secrets in it).
+        const wakaError = statsRes.ok ? null : await statsRes.clone().text().then((t) => t.slice(0, 200)).catch(() => null);
+
         let totalContributions: string | null = null;
         let gqlStatus = 0;
         if (GITHUB_TOKEN) {
@@ -114,6 +117,7 @@ export async function GET() {
                 waka_daily: summariesRes.status,
                 github_prs: prResFinal.status,
                 github_graphql: gqlStatus,
+                ...(wakaError ? { waka_error: wakaError } : {}),
             },
         }, { headers: { 'Cache-Control': 's-maxage=600, stale-while-revalidate=3600' } });
 

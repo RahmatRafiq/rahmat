@@ -131,8 +131,69 @@ export default function Navbar() {
     const iconCls = 'p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary transition-all duration-200';
 
     const { scrollYProgress } = useScroll();
-    const navRef = useRef<HTMLElement>(null);
-    useInkPerItem(navRef, isDesktop);
+    const glassRef = useRef<HTMLElement>(null);
+    const inkRef = useRef<HTMLElement>(null);
+    useInkPerItem(glassRef, inkRef, isDesktop);
+
+    /**
+     * The bar's content, drawn twice at the same size: in the glass layer
+     * only the language switch is live (it has its own solid pill), in the
+     * ink layer everything else is. The other copy stays invisible, so it
+     * only holds the space and is skipped by focus and screen readers.
+     */
+    const desktopBar = (layer: 'glass' | 'ink') => {
+        const text = layer === 'ink' ? 'pointer-events-auto' : 'invisible';
+        const lang = layer === 'glass' ? '' : 'invisible';
+        return (
+            <>
+                <Link
+                    href="/"
+                    className={cn('px-5 py-2 text-sm font-black tracking-tighter text-foreground hover:text-primary transition-colors select-none', text)}
+                >
+                    {siteConfig.name.toUpperCase()}<span className="text-primary">.</span>
+                </Link>
+
+                <div className={cn('w-px h-4 mx-2 bg-foreground/20', layer === 'glass' && 'invisible')} />
+
+                <div className="flex items-center gap-0.5">
+                    {navLinks.map((link) => (
+                        <Link key={link.name} href={sectionHref(link.href)} className={cn(linkCls, text)} onClick={(e) => handleNavClick(e, link.href)}>
+                            {link.name}
+                        </Link>
+                    ))}
+                </div>
+
+                <div className={cn('w-px h-4 mx-2 bg-foreground/20', layer === 'glass' && 'invisible')} />
+
+                <div className="flex items-center gap-1">
+                    <Link href={siteConfig.links.github} target="_blank" className={cn(iconCls, text)} aria-label="GitHub Profile">
+                        <Github size={16} />
+                    </Link>
+                    <Link href={siteConfig.links.linkedin} target="_blank" className={cn(iconCls, text)} aria-label="LinkedIn Profile">
+                        <Linkedin size={16} />
+                    </Link>
+                </div>
+
+                <div className={cn('w-px h-4 mx-2 bg-foreground/20', layer === 'glass' && 'invisible')} />
+
+                {/* Language switcher */}
+                <div data-ink className={cn('flex items-center bg-secondary rounded-full p-1 border border-border', lang)}>
+                    {(['id', 'en'] as const).map((l) => (
+                        <button
+                            key={l}
+                            onClick={() => router.replace(pathname, { locale: l, scroll: false })}
+                            className={cn(
+                                'px-3 py-1 text-[10px] font-black rounded-full transition-all',
+                                locale === l ? 'bg-primary text-primary-foreground shadow-lg' : 'text-muted-foreground hover:text-foreground'
+                            )}
+                        >
+                            {l.toUpperCase()}
+                        </button>
+                    ))}
+                </div>
+            </>
+        );
+    };
 
     return (
         <>
@@ -142,13 +203,15 @@ export default function Navbar() {
                 style={{ scaleX: scrollYProgress }}
             />
 
-            {/* Desktop Navbar — mounted only at md+ */}
+            {/* Desktop Navbar — mounted only at md+. Two layers in the same
+                place: the glass pill below, the text above it. The text layer
+                is its own fixed layer so it can blend (difference) with the
+                page itself, letter by letter, like ink that flips over white
+                type. The glass would isolate it otherwise. */}
             {isDesktop && (
-            <nav ref={navRef} data-nav className="hidden md:flex fixed top-8 left-1/2 -translate-x-1/2 z-50">
-                <m.div
-                    initial={{ y: -20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                >
+            <>
+            <nav ref={glassRef} data-nav className="hidden md:flex fixed top-8 left-1/2 -translate-x-1/2 z-50">
+                <m.div initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
                     <LiquidGlass
                         tint={0.1}
                         scale={28}
@@ -156,60 +219,20 @@ export default function Navbar() {
                         className={GLASS_SHADOW}
                         contentClassName="px-2 py-2 flex items-center gap-1"
                     >
-                    <Link
-                        href="/"
-                        className="px-5 py-2 text-sm font-black tracking-tighter text-foreground hover:text-primary transition-colors select-none"
-                    >
-                        {siteConfig.name.toUpperCase()}<span className="text-primary">.</span>
-                    </Link>
-
-                    <div className="w-px h-4 mx-2 bg-foreground/20" />
-
-                    <div className="flex items-center gap-0.5">
-                        {navLinks.map((link) => (
-                            <Link key={link.name} href={sectionHref(link.href)} className={linkCls} onClick={(e) => handleNavClick(e, link.href)}>
-                                {link.name}
-                            </Link>
-                        ))}
-                    </div>
-
-                    <div className="w-px h-4 mx-2 bg-foreground/20" />
-
-                    <div className="flex items-center gap-1">
-                        <Link href={siteConfig.links.github} target="_blank" className={iconCls} aria-label="GitHub Profile">
-                            <Github size={16} />
-                        </Link>
-                        <Link href={siteConfig.links.linkedin} target="_blank" className={iconCls} aria-label="LinkedIn Profile">
-                            <Linkedin size={16} />
-                        </Link>
-                    </div>
-
-                    <div className="w-px h-4 mx-2 bg-foreground/20" />
-
-                    {/* Language Switcher */}
-                    <div data-ink className="flex items-center bg-secondary rounded-full p-1 border border-border">
-                        <button
-                            onClick={() => router.replace(pathname, { locale: 'id', scroll: false })}
-                            className={cn(
-                                "px-3 py-1 text-[10px] font-black rounded-full transition-all",
-                                locale === 'id' ? "bg-primary text-primary-foreground shadow-lg" : "text-muted-foreground hover:text-foreground"
-                            )}
-                        >
-                            ID
-                        </button>
-                        <button
-                            onClick={() => router.replace(pathname, { locale: 'en', scroll: false })}
-                            className={cn(
-                                "px-3 py-1 text-[10px] font-black rounded-full transition-all",
-                                locale === 'en' ? "bg-primary text-primary-foreground shadow-lg" : "text-muted-foreground hover:text-foreground"
-                            )}
-                        >
-                            EN
-                        </button>
-                    </div>
+                        {desktopBar('glass')}
                     </LiquidGlass>
                 </m.div>
             </nav>
+            <nav
+                ref={inkRef}
+                data-nav
+                className="hidden md:flex fixed top-8 left-1/2 -translate-x-1/2 z-[51] pointer-events-none mix-blend-difference data-[on-color]:mix-blend-normal [--color-muted-foreground:#b8b8b8]"
+            >
+                <m.div initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
+                    <div className="px-2 py-2 flex items-center gap-1 border border-transparent">{desktopBar('ink')}</div>
+                </m.div>
+            </nav>
+            </>
             )}
 
             {/* Mobile Navbar Overlay */}
@@ -309,27 +332,39 @@ export default function Navbar() {
 
 /**
  * Each item in the bar (logo, links, icons, dividers, language switch)
- * checks what sits under its own centre and turns to dark ink over a light
- * surface (data-tone="light"). Item by item, so while a light panel slides
- * under the bar, only the items it has reached change. Toggles a class on
- * the elements directly: no React re-render, at most one check per frame,
- * only while scrolling.
+ * checks what sits under its own centre. Over a light solid surface
+ * (data-tone="light") the text layer stops blending and those items take
+ * dark ink, the rest stay light; elsewhere the text layer blends
+ * (difference), so letters flip against the page letter by letter.
+ * Toggles classes and attributes directly: no React re-render, at most one
+ * check per frame, only while scrolling.
  */
-function useInkPerItem(navRef: React.RefObject<HTMLElement | null>, enabled: boolean) {
+function useInkPerItem(
+    glassRef: React.RefObject<HTMLElement | null>,
+    inkRef: React.RefObject<HTMLElement | null>,
+    enabled: boolean,
+) {
     useEffect(() => {
-        const nav = navRef.current;
-        if (!enabled || !nav) return;
+        const glass = glassRef.current;
+        const ink = inkRef.current;
+        if (!enabled || !glass || !ink) return;
         let raf = 0;
+        const inNav = (e: Element) => !!e.closest('[data-nav]');
         const check = () => {
             raf = 0;
-            const items = nav.querySelectorAll<HTMLElement>('a, .w-px, [data-ink]');
+            const items = [
+                ...ink.querySelectorAll<HTMLElement>('a, .w-px'),
+                ...glass.querySelectorAll<HTMLElement>('[data-ink]'),
+            ];
+            let any = false;
             items.forEach((el) => {
                 const r = el.getBoundingClientRect();
-                const hit = document
-                    .elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2)
-                    .find((e) => !nav.contains(e));
-                el.classList.toggle('on-light', !!hit?.closest('[data-tone="light"]'));
+                const hit = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find((e) => !inNav(e));
+                const light = !!hit?.closest('[data-tone="light"]');
+                any ||= light;
+                el.classList.toggle('on-light', light);
             });
+            ink.toggleAttribute('data-on-color', any);
         };
         const onScroll = () => {
             if (!raf) raf = requestAnimationFrame(check);
@@ -345,5 +380,5 @@ function useInkPerItem(navRef: React.RefObject<HTMLElement | null>, enabled: boo
             window.removeEventListener('scroll', onScroll);
             window.removeEventListener('resize', onScroll);
         };
-    }, [navRef, enabled]);
+    }, [glassRef, inkRef, enabled]);
 }

@@ -7,7 +7,7 @@ import { MorphBuffers } from './morphBuffers'
 import { particlesFragment, particlesVertex } from './particles.glsl'
 import { mulberry32 } from './shapes'
 import { worldState } from './worldState'
-import { nextBurst } from './burst'
+import { burstFromScroll } from './burst'
 import { palette } from '../../config/theme'
 
 const SEED_SALT = 0x5eed
@@ -128,10 +128,8 @@ export default function ParticleField({
   )
 
   const pointsRef = useRef<THREE.Points>(null)
-  // Scroll speed tracking for the burst (no React state, no allocation).
-  const scroll = useRef({ y: -1, burst: 0 })
 
-  useFrame((state, delta) => {
+  useFrame((state) => {
     if (worldState.paused) return
     if (sync.buffers.sync(worldState.from, worldState.to, shapes)) {
       sync.from.needsUpdate = true
@@ -148,14 +146,8 @@ export default function ParticleField({
     )
     u.uPixelRatio.value = state.gl.getPixelRatio()
 
-    // Burst follows scroll speed (see burst.ts).
-    const sc = scroll.current
-    const y = window.scrollY
-    const dt = Math.max(delta, 1 / 240)
-    const speed = sc.y < 0 ? 0 : Math.abs(y - sc.y) / dt
-    sc.y = y
-    sc.burst = nextBurst(sc.burst, speed, animate)
-    u.uBurst.value = sc.burst
+    // Explodes with scroll position through each section change (burst.ts).
+    u.uBurst.value = burstFromScroll(window.scrollY, worldState.tops, window.innerHeight, animate)
     worldState.burst = u.uBurst.value
 
     // Section layout: interpolate placement between the two active sections.

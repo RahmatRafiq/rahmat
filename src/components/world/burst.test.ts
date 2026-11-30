@@ -1,40 +1,65 @@
 import { describe, expect, it } from 'vitest'
-import { FULL_BURST_SPEED, nextBurst } from './burst'
+import { BURST_PEAK, burstAt, burstFromScroll } from './burst'
 
-describe('nextBurst', () => {
-  it('stays at 0 at rest', () => {
-    expect(nextBurst(0, 0, true)).toBe(0)
+describe('burstAt', () => {
+  it('is whole (0) when a section shape is settled', () => {
+    expect(burstAt(0, true)).toBe(0)
+    expect(burstAt(1, true)).toBe(0)
   })
 
-  it('builds up while scrolling fast and caps at 1', () => {
-    let b = 0
-    for (let i = 0; i < 30; i++) b = nextBurst(b, FULL_BURST_SPEED * 3, true)
-    expect(b).toBeGreaterThan(0.99)
-    expect(b).toBeLessThanOrEqual(1)
-  })
-
-  it('is stronger for faster scrolling', () => {
-    let slow = 0
-    let fast = 0
-    for (let i = 0; i < 30; i++) {
-      slow = nextBurst(slow, FULL_BURST_SPEED * 0.25, true)
-      fast = nextBurst(fast, FULL_BURST_SPEED, true)
+  it('grows steadily the further you scroll, up to a full burst', () => {
+    let prev = -1
+    for (let t = 0.05; t <= BURST_PEAK; t += 0.05) {
+      const b = burstAt(t, true)
+      expect(b).toBeGreaterThan(prev)
+      prev = b
     }
-    expect(fast).toBeGreaterThan(slow * 2)
+    expect(burstAt(BURST_PEAK, true)).toBeCloseTo(1, 5)
   })
 
-  it('settles back to 0 after the scroll stops, slower than it rose', () => {
-    let b = 1
-    let frames = 0
-    while (b > 0 && frames < 1000) {
-      b = nextBurst(b, 0, true)
-      frames++
+  it('then pulls back together into the next shape', () => {
+    let prev = 2
+    for (let t = BURST_PEAK + 0.05; t < 1; t += 0.05) {
+      const b = burstAt(t, true)
+      expect(b).toBeLessThan(prev)
+      prev = b
     }
-    expect(b).toBe(0)
-    expect(frames).toBeGreaterThan(30) // about a second or more at 60 fps
+  })
+
+  it('is the same at the same scroll position, so scrolling back reverses it', () => {
+    expect(burstAt(0.3, true)).toBe(burstAt(0.3, true))
   })
 
   it('is always 0 when the field does not animate', () => {
-    expect(nextBurst(0.8, FULL_BURST_SPEED, false)).toBe(0)
+    expect(burstAt(0.5, false)).toBe(0)
+  })
+})
+
+describe('burstFromScroll', () => {
+  const tops = [0, 2000, 4000]
+  const vh = 800
+
+  it('starts right at the first scroll, not halfway', () => {
+    expect(burstFromScroll(0, tops, vh, true)).toBe(0)
+    expect(burstFromScroll(40, tops, vh, true)).toBeGreaterThan(0)
+  })
+
+  it('is fully blown apart midway and whole again when the next shape lands', () => {
+    expect(burstFromScroll(BURST_PEAK * 1600, tops, vh, true)).toBeCloseTo(1, 5)
+    expect(burstFromScroll(1600, tops, vh, true)).toBe(0)
+    expect(burstFromScroll(1900, tops, vh, true)).toBe(0)
+  })
+
+  it('stays put while you stop scrolling (pure function of position)', () => {
+    expect(burstFromScroll(700, tops, vh, true)).toBe(burstFromScroll(700, tops, vh, true))
+  })
+
+  it('restarts in the next section and is 0 in the last one', () => {
+    expect(burstFromScroll(2100, tops, vh, true)).toBeGreaterThan(0)
+    expect(burstFromScroll(4500, tops, vh, true)).toBe(0)
+  })
+
+  it('is 0 without animation', () => {
+    expect(burstFromScroll(700, tops, vh, false)).toBe(0)
   })
 })

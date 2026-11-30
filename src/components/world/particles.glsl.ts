@@ -6,7 +6,7 @@ uniform float uTime;
 uniform vec2 uPointer;
 uniform float uRepel;
 uniform float uPixelRatio;
-// 0..1, how fast the page is scrolling (smoothed): blows the shape apart.
+// 0..1, how far the shape is blown apart; follows scroll position.
 uniform float uBurst;
 
 attribute vec3 aFrom;
@@ -20,7 +20,7 @@ const float REPEL_RADIUS = 0.25;
 const float REPEL_STRENGTH = 0.12;
 const float DELAY_SPREAD = 0.35;
 const float BASE_SIZE = 2.2;
-const float BURST_DISTANCE = 0.9;
+const float BURST_DISTANCE = 1.8;
 
 void main() {
   // Per-particle delay: each particle morphs inside its own window of
@@ -34,12 +34,12 @@ void main() {
   pos += vec3(sin(uTime * 0.6 + ph), cos(uTime * 0.5 + ph * 1.3), sin(uTime * 0.4 + ph * 0.7)) * 0.012;
 
   // Scroll burst: every particle flies outward from the centre, each at its
-  // own speed and with a little sideways scatter, then settles back as the
-  // scroll slows. uBurst is 0 at rest and under reduced motion.
+  // own distance and with some sideways scatter, as far as the scroll has
+  // gone. uBurst is 0 while a shape is settled and under reduced motion.
   if (uBurst > 0.001) {
     vec3 scatter = vec3(sin(ph * 3.1), cos(ph * 2.3), sin(ph * 1.7));
-    vec3 dir = normalize(pos + scatter * 0.35 + vec3(0.0001));
-    float reach = uBurst * uBurst * BURST_DISTANCE * (0.35 + aSeed * 1.3);
+    vec3 dir = normalize(pos + scatter * 0.6 + vec3(0.0001));
+    float reach = uBurst * BURST_DISTANCE * (0.3 + aSeed * 1.4);
     pos += dir * reach;
   }
 

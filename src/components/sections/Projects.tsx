@@ -178,8 +178,11 @@ function TunnelCard({ item, camera, onOpen }: { item: Placed; camera: MotionValu
     const title = t(project.titleKey);
 
     return (
+        // The wrapper lets clicks through: in a 3D context Chrome hands the
+        // click to this wrapper instead of the card it sits on, so cards would
+        // only be clickable by luck.
         <div
-            className="absolute"
+            className="pointer-events-none absolute"
             style={{
                 left: `calc(50% + ${Math.cos(angle).toFixed(3)} * var(--rx))`,
                 top: `calc(50% + ${Math.sin(angle).toFixed(3)} * var(--ry))`,
@@ -191,7 +194,7 @@ function TunnelCard({ item, camera, onOpen }: { item: Placed; camera: MotionValu
                 onClick={() => onOpen(project)}
                 aria-label={title}
                 style={{ x: '-50%', y: '-50%', z, opacity, visibility }}
-                className="group relative block aspect-[16/10] w-[var(--card)] overflow-hidden rounded-xl border border-foreground/20 bg-card text-left shadow-[0_30px_80px_rgb(0_0_0/0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-highlight"
+                className="group pointer-events-auto relative block aspect-[16/10] w-[var(--card)] cursor-pointer overflow-hidden rounded-xl border border-foreground/20 bg-card text-left shadow-[0_30px_80px_rgb(0_0_0/0.5)] transition-[border-color,box-shadow] duration-200 hover:border-foreground hover:shadow-[0_0_0_3px_var(--color-foreground),0_30px_80px_rgb(0_0_0/0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-highlight"
             >
                 {project.image ? (
                     <Image src={project.image} alt="" fill sizes="22rem" className="object-cover object-left-top" />
@@ -201,8 +204,9 @@ function TunnelCard({ item, camera, onOpen }: { item: Placed; camera: MotionValu
                         <span className="font-[family-name:var(--font-mono)] text-[0.65rem] text-foreground/70 md:text-xs">{project.tags.join(' / ')}</span>
                     </span>
                 )}
-                <span className="absolute inset-x-0 bottom-0 translate-y-full bg-card/90 px-3 py-2 text-xs font-semibold text-foreground transition-transform duration-300 group-hover:translate-y-0 group-focus-visible:translate-y-0">
-                    {title} <span className="text-muted-foreground">· {project.year}</span>
+                {/* Always shown, so every card says what it is and that it opens. */}
+                <span className="absolute inset-x-0 bottom-0 truncate bg-card/90 px-3 py-2 text-xs font-semibold text-foreground">
+                    {title} <span className="font-normal text-muted-foreground">{project.year}</span>
                 </span>
             </m.button>
         </div>

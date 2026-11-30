@@ -25,6 +25,8 @@ const mono = IBM_Plex_Mono({
   display: 'swap',
   variable: '--font-mono-face',
   weight: ['400', '500'],
+  // Small labels only: not worth a preload that competes with the first image.
+  preload: false,
 });
 
 const appUrl = siteConfig.url;

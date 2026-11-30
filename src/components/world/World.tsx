@@ -71,17 +71,37 @@ export default function World() {
       tierRef.current = t
       setTier(t)
     }
-    let cancel: () => void
-    if (typeof window.requestIdleCallback === 'function') {
-      const id = window.requestIdleCallback(start, { timeout: 4000 })
-      cancel = () => window.cancelIdleCallback(id)
-    } else {
-      const id = window.setTimeout(start, 1200)
-      cancel = () => window.clearTimeout(id)
+    // three.js is about 1 MB of script and most of the start-up CPU on a
+    // phone, so it waits until the page is ready to be used: the first
+    // interaction (pointer, touch, wheel, key, scroll), or a few seconds
+    // after load when nobody touches anything. The hero shows its plain text
+    // name until then.
+    const EVENTS = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'keydown', 'scroll'] as const
+    let started = false
+    let timer = 0
+    let idle = 0
+    const go = () => {
+      if (started) return
+      started = true
+      stop()
+      if (typeof window.requestIdleCallback === 'function') idle = window.requestIdleCallback(start, { timeout: 500 })
+      else start()
     }
+    const stop = () => {
+      EVENTS.forEach((e) => window.removeEventListener(e, go))
+      window.clearTimeout(timer)
+      window.removeEventListener('load', arm)
+    }
+    const arm = () => {
+      timer = window.setTimeout(go, 3500)
+    }
+    EVENTS.forEach((e) => window.addEventListener(e, go, { passive: true, once: true }))
+    if (document.readyState === 'complete') arm()
+    else window.addEventListener('load', arm, { once: true })
 
     return () => {
-      cancel()
+      stop()
+      if (idle && typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idle)
       if (debug) delete window.__world
     }
   }, [])

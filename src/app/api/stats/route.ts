@@ -63,7 +63,11 @@ export async function GET() {
     const GITHUB_TOKEN = env('GITHUB_TOKEN');
 
     try {
-        const [waka, github] = await Promise.all([wakaStats(env), githubStats(GITHUB_TOKEN)]);
+        // One failing source (network, rate limit) must not take down the rest.
+        const [waka, github] = await Promise.all([
+            wakaStats(env).catch(() => ({ languages: [] as Lang[], dailySec: [] as number[], status: { waka: 'error' } as Record<string, number | string> })),
+            githubStats(GITHUB_TOKEN).catch(() => ({ prs: null, contributions: null, status: { github: 'error' } as Record<string, number | string> })),
+        ]);
         const dailySec = waka.dailySec.slice(-7);
         const maxSec = Math.max(...dailySec, 1);
         const totalSec = dailySec.reduce((a, s) => a + s, 0);

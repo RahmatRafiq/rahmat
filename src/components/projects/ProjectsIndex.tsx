@@ -58,11 +58,11 @@ export default function ProjectsIndex() {
             </div>
 
             <ul className="mt-10 grid gap-x-5 gap-y-12 md:mt-14 md:grid-cols-2">
-                {list.map((project) => {
+                {list.map((project, i) => {
                     const Icon = PROJECT_ICONS[project.iconName];
                     const title = t(project.titleKey);
                     return (
-                        <li key={project.slug} className="motion-safe:animate-fade-in">
+                        <li key={project.slug}>
                             <Link href={`/projects/${project.slug}`} className="group block rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight">
                                 <span className="relative block aspect-[1400/1095] overflow-hidden bg-card">
                                     {project.image ? (
@@ -71,6 +71,10 @@ export default function ProjectsIndex() {
                                             alt={title}
                                             fill
                                             sizes="(min-width: 768px) 50vw, 100vw"
+                                            // The first row is above the fold: load it right away,
+                                            // the first image first (it is the largest paint).
+                                            loading={i < 2 ? 'eager' : 'lazy'}
+                                            fetchPriority={i === 0 ? 'high' : 'auto'}
                                             className="object-cover object-left-top transition-transform duration-[900ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                                         />
                                     ) : (

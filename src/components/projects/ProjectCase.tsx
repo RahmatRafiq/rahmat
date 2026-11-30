@@ -103,7 +103,9 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
                                     width={1600}
                                     height={1000}
                                     sizes="(min-width: 1024px) 60vw, 100vw"
-                                    priority={i === 0}
+                                    loading={i === 0 ? 'eager' : 'lazy'}
+                                    fetchPriority={i === 0 ? 'high' : 'auto'}
+                                    preload={i === 0}
                                     className="h-auto w-full"
                                 />
                             </figure>

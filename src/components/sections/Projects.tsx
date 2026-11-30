@@ -192,7 +192,6 @@ function TunnelCard({ item, camera, onOpen }: { item: Placed; camera: MotionValu
             <m.button
                 type="button"
                 onClick={() => onOpen(project)}
-                aria-label={title}
                 style={{ x: '-50%', y: '-50%', z, opacity, visibility }}
                 className="group pointer-events-auto relative block aspect-[16/10] w-[var(--card)] cursor-pointer overflow-hidden rounded-xl border border-foreground/20 bg-card text-left shadow-[0_30px_80px_rgb(0_0_0/0.5)] transition-[border-color,box-shadow] duration-200 hover:border-foreground hover:shadow-[0_0_0_3px_var(--color-foreground),0_30px_80px_rgb(0_0_0/0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-highlight"
             >
@@ -227,7 +226,7 @@ function ProjectsGrid({ onOpen }: { onOpen: (p: ProjectMeta) => void }) {
                             .filter((p) => p.categoryIndex === c)
                             .map((p) => (
                                 <li key={p.slug}>
-                                    <button type="button" onClick={() => onOpen(p)} aria-label={t(p.titleKey)} className="block w-full text-left">
+                                    <button type="button" onClick={() => onOpen(p)} className="block w-full text-left">
                                         <span className="relative block aspect-[16/10] overflow-hidden rounded-xl border border-foreground/15 bg-card">
                                             {p.image ? <Image src={p.image} alt="" fill sizes="(min-width:1024px) 30vw, 100vw" className="object-cover object-left-top" /> : null}
                                         </span>

@@ -93,32 +93,7 @@ function ActionLinks({ project, t, compact }: { project: ProjectMeta; t: ReturnT
 }
 
 /** Secondary actions as small round icon buttons (used in the compact panel). */
-const iconBtn = 'h-12 w-12 rounded-full flex items-center justify-center border transition-all active:scale-95';
-
-function IconActionLinks({ project }: { project: ProjectMeta }) {
-    return (
-        <>
-            {project.links.demo && (
-                <a href={project.links.demo} target="_blank" rel="noopener noreferrer" aria-label="Live preview"
-                    className={cn(iconBtn, 'bg-primary border-primary/40 text-foreground hover:bg-accent')}>
-                    <ArrowUpRight size={18} />
-                </a>
-            )}
-            {project.links.github && (
-                <a href={project.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"
-                    className={cn(iconBtn, 'bg-secondary border-border text-foreground hover:bg-muted')}>
-                    <Github size={18} />
-                </a>
-            )}
-            {project.links.npm && (
-                <a href={project.links.npm} target="_blank" rel="noopener noreferrer" aria-label="NPM package"
-                    className={cn(iconBtn, 'bg-[#CB3837]/20 border-[#CB3837]/30 text-[#CB3837] hover:bg-[#CB3837]/30')}>
-                    <Package size={18} />
-                </a>
-            )}
-        </>
-    );
-}
+const iconBtn = 'h-[52px] w-[52px] rounded-lg flex items-center justify-center border transition-all active:scale-95';
 
 /** Markdown renderer styled for the dark theme (paragraphs, bullet lists, bold). */
 export function MarkdownDescription({ markdown, size }: { markdown: string; size: 'panel' | 'page' }) {
@@ -163,59 +138,63 @@ export default function ProjectDetail({ project, variant }: ProjectDetailProps) 
     const category = categories[project.categoryIndex];
 
     if (variant === 'panel') {
-        // Panel = SUMMARY only, with a CTA to the full detail page.
+        // Summary only, in the same style as the full project page: display
+        // title, plain facts, the same buttons. The full page is one click away.
+        const facts: [string, string][] = [
+            [t('metaCategory'), category],
+            [t('metaYear'), project.year],
+            [t('metaStack'), project.tags.join(', ')],
+        ];
+        const outline =
+            'inline-flex items-center gap-2.5 rounded-lg border border-foreground/25 px-5 py-4 text-sm font-medium uppercase tracking-[0.06em] transition-colors hover:border-foreground';
         return (
-            <div className="flex flex-col h-full min-h-full">
-                {/* Hero image grows to fill the drawer height so content fills the
-                    whole panel (no empty gap) and nothing needs scrolling. */}
-                <div className="relative w-full flex-1 min-h-[10rem] overflow-hidden bg-secondary">
+            <div className="flex flex-col">
+                <figure className="m-0 aspect-[16/10] w-full shrink-0 overflow-hidden bg-card">
                     {project.image ? (
-                        <img src={project.image} alt={title} className="w-full h-full object-cover object-center" />
+                        <img src={project.image} alt={title} className="h-full w-full object-cover object-top" />
                     ) : (
-                        <div className="w-full h-full flex items-center justify-center">
+                        <div className="flex h-full w-full items-center justify-center">
                             {Icon && <Icon size={64} className="text-muted-foreground" />}
                         </div>
                     )}
-                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-background to-transparent" />
-                </div>
+                </figure>
 
-                <div className="px-6 py-6 flex flex-col gap-4 shrink-0">
-                    <div className="flex items-center gap-3">
-                        <span className="text-[9px] font-bold px-3 py-1 rounded bg-primary/15 text-primary border border-primary/20">
-                            {category}
-                        </span>
-                        <span className="text-[9px] font-bold text-muted-foreground border-l border-border pl-3">
-                            {project.year}
-                        </span>
-                    </div>
+                <div className="grid gap-6 px-6 py-8 md:px-10">
+                    <h2 className="break-words font-[family-name:var(--font-display)] text-[clamp(2.5rem,4vw,4.5rem)] font-extrabold uppercase leading-[0.88] [font-stretch:75%]">
+                        {title}
+                    </h2>
+                    <p className="text-base leading-relaxed text-foreground/85">{summary}</p>
 
-                    <h2 className="text-2xl font-bold tracking-tight leading-tight break-words">{title}</h2>
-
-                    <div className="flex flex-wrap gap-2">
-                        {project.tags.map((tag) => (
-                            <span key={tag} className="px-2.5 py-1 rounded bg-secondary border border-border text-[9px] font-bold text-muted-foreground">
-                                {tag}
-                            </span>
+                    <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2.5 border-t border-foreground/15 pt-5 text-[0.95rem]">
+                        {facts.map(([k, v]) => (
+                            <div key={k} className="contents">
+                                <dt className="text-muted-foreground">{k}</dt>
+                                <dd>{v}</dd>
+                            </div>
                         ))}
-                    </div>
+                    </dl>
 
-                    {/* Short summary (plain text) */}
-                    <p className="text-sm text-muted-foreground leading-relaxed font-medium">{summary}</p>
-
-                    <div className="flex flex-col gap-3 pt-2">
-                        {/* Primary CTA: go to the full detail page (real route w/ URL) */}
+                    <div className="flex flex-wrap items-center gap-3">
                         <Link
                             href={`/projects/${project.slug}`}
-                            className={cn(btnBase, btnSize(true), 'bg-primary text-primary-foreground hover:bg-accent shadow-2xl shadow-black/20 group/cta')}
+                            className="inline-flex items-center gap-3 rounded-lg bg-foreground px-6 py-4 text-sm font-medium uppercase tracking-[0.06em] text-background transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-highlight"
                         >
                             {t('viewDetails')}
-                            <ChevronRight size={16} className="group-hover/cta:translate-x-1 transition-transform" />
+                            <ChevronRight className="h-4 w-4" aria-hidden="true" />
                         </Link>
-                        {/* Secondary actions as small icon buttons */}
-                        <div className="flex items-center gap-3">
-                            <ShareIconButton slug={project.slug} copiedLabel={t('shareCopied')} />
-                            <IconActionLinks project={project} />
-                        </div>
+                        {project.links.demo ? (
+                            <a href={project.links.demo} target="_blank" rel="noopener noreferrer" className={outline}>
+                                {t('livePreview')}
+                                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                            </a>
+                        ) : null}
+                        {project.links.github ? (
+                            <a href={project.links.github} target="_blank" rel="noopener noreferrer" className={outline}>
+                                <Github className="h-4 w-4" aria-hidden="true" />
+                                GitHub
+                            </a>
+                        ) : null}
+                        <ShareIconButton slug={project.slug} copiedLabel={t('shareCopied')} />
                     </div>
                 </div>
             </div>

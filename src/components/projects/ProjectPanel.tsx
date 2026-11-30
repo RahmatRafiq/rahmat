@@ -1,82 +1,81 @@
 'use client';
 
 import React from 'react';
-import { m, useReducedMotion } from 'framer-motion';
+import { Drawer } from 'vaul';
 import { X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { type ProjectMeta } from '../../data/projects';
 import ProjectDetail from './ProjectDetail';
 
+const DESKTOP = '(min-width: 768px)';
+
 /**
- * Half-screen summary panel driven by local UI state (NOT a route).
- * The URL stays on the homepage; the panel is a quick peek with a CTA to the
- * real full page (/projects/<slug>) and a share button.
+ * Project summary in a drawer (vaul), driven by local UI state, not a route:
+ * the URL stays on the homepage, the drawer is a quick look with a link to
+ * the full page (/projects/<slug>) and a share button.
  *
- * Desktop (>=md): a slim panel (~440px) that sizes to its content and sits
- *   vertically centred near the right edge — no empty half-screen.
- * Mobile (<md): bottom sheet.
+ * Desktop: slides in from the right, half the screen wide, drag it right to
+ * close. Phone: a bottom sheet, drag it down to close. Escape, the close
+ * button and a tap on the dimmed page close it too; focus stays inside
+ * while it is open.
  */
 export default function ProjectPanel({
     project,
+    open,
     onClose,
 }: {
-    project: ProjectMeta;
+    /** Kept after closing, so the content stays during the slide out. */
+    project: ProjectMeta | null;
+    open: boolean;
     onClose: () => void;
 }) {
-    const reduce = useReducedMotion();
-    // Slides in from the right on desktop, up from the bottom on phones.
-    const [desktop] = React.useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches);
-    const away = reduce ? { opacity: 0 } : desktop ? { x: '100%' } : { y: '100%' };
-    const here = reduce ? { opacity: 1 } : desktop ? { x: 0 } : { y: 0 };
+    const t = useTranslations('Projects');
+    const [desktop, setDesktop] = React.useState(() => typeof window !== 'undefined' && window.matchMedia(DESKTOP).matches);
 
     React.useEffect(() => {
-        document.body.style.overflow = 'hidden';
-        // Signals the world canvas to pause its render loop while open.
+        const mq = window.matchMedia(DESKTOP);
+        const on = () => setDesktop(mq.matches);
+        mq.addEventListener('change', on);
+        return () => mq.removeEventListener('change', on);
+    }, []);
+
+    // Signals the world canvas to pause its render loop while open.
+    React.useEffect(() => {
+        if (!open) return;
         document.body.dataset.drawer = 'open';
-        const onKey = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') onClose();
-        };
-        window.addEventListener('keydown', onKey);
         return () => {
-            document.body.style.overflow = 'unset';
             delete document.body.dataset.drawer;
-            window.removeEventListener('keydown', onKey);
         };
-    }, [onClose]);
+    }, [open]);
 
     return (
-        <>
-            {/* Backdrop */}
-            <m.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onClick={onClose}
-                className="fixed inset-0 z-[100] bg-background/80 backdrop-blur-xl"
-            />
-
-            {/* Full-height side drawer (desktop) / bottom sheet (mobile). Its
-                content is compact enough to show everything without scrolling. */}
-            <m.div
-                initial={away}
-                animate={here}
-                exit={away}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                data-lenis-prevent
-                className="fixed z-[101] bg-background overflow-y-auto
-                           inset-x-0 bottom-0 top-[12vh] rounded-t-lg border-t border-border
-                           md:inset-y-0 md:right-0 md:left-auto md:top-0 md:w-1/2 md:rounded-none md:rounded-l-lg md:border-t-0 md:border-l md:shadow-2xl
-                           flex flex-col"
-            >
-                {/* Close button pinned to the panel corner */}
-                <button
-                    onClick={onClose}
-                    className="absolute top-3 right-3 z-[110] p-2 rounded-full bg-background/70 backdrop-blur-md border border-border text-foreground hover:bg-background/90 active:scale-95 transition-all shadow-lg"
-                    aria-label="Close"
+        <Drawer.Root
+            open={open}
+            onOpenChange={(o) => !o && onClose()}
+            direction={desktop ? 'right' : 'bottom'}
+        >
+            <Drawer.Portal>
+                <Drawer.Overlay className="fixed inset-0 z-[100] bg-background/80 backdrop-blur-md" />
+                <Drawer.Content
+                    data-lenis-prevent
+                    aria-describedby={undefined}
+                    className={
+                        desktop
+                            ? 'fixed inset-y-0 right-0 z-[101] flex w-1/2 flex-col overflow-y-auto rounded-l-lg border-l border-border bg-background shadow-2xl outline-none'
+                            : 'fixed inset-x-0 bottom-0 z-[101] flex max-h-[88svh] flex-col overflow-y-auto rounded-t-lg border-t border-border bg-background outline-none'
+                    }
                 >
-                    <X size={18} />
-                </button>
-                <ProjectDetail project={project} variant="panel" />
-            </m.div>
-        </>
+                    {!desktop ? <div className="mx-auto mt-3 mb-1 h-1.5 w-12 shrink-0 rounded-full bg-foreground/25" aria-hidden="true" /> : null}
+                    <Drawer.Title className="sr-only">{project ? t(project.titleKey) : ''}</Drawer.Title>
+                    <Drawer.Close
+                        className="absolute top-3 right-3 z-[110] rounded-full border border-border bg-background/70 p-2 text-foreground shadow-lg backdrop-blur-md transition-all hover:bg-background/90 active:scale-95"
+                        aria-label="Close"
+                    >
+                        <X size={18} />
+                    </Drawer.Close>
+                    {project ? <ProjectDetail project={project} variant="panel" /> : null}
+                </Drawer.Content>
+            </Drawer.Portal>
+        </Drawer.Root>
     );
 }

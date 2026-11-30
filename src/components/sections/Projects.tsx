@@ -1,10 +1,9 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import {
-    AnimatePresence,
     m,
     useMotionValueEvent,
     useReducedMotion,
@@ -70,15 +69,20 @@ const TAGS_BY_CAT = CATS.map((c) =>
 export default function Projects() {
     const t = useTranslations('Projects');
     const reduce = useReducedMotion();
+    // The project stays set after closing, so the drawer keeps its content
+    // while it slides out; `open` drives the drawer.
     const [selected, setSelected] = useState<ProjectMeta | null>(null);
+    const [open, setOpen] = useState(false);
+    const show = useCallback((p: ProjectMeta) => {
+        setSelected(p);
+        setOpen(true);
+    }, []);
 
     return (
         <section id="projects" data-world-section="projects" className="relative w-full">
             <h2 className="sr-only">{t('title')}</h2>
-            {reduce ? <ProjectsGrid onOpen={setSelected} /> : <Tunnel onOpen={setSelected} />}
-            <AnimatePresence>
-                {selected && <ProjectPanel project={selected} onClose={() => setSelected(null)} />}
-            </AnimatePresence>
+            {reduce ? <ProjectsGrid onOpen={show} /> : <Tunnel onOpen={show} />}
+            {selected ? <ProjectPanel project={selected} open={open} onClose={() => setOpen(false)} /> : null}
         </section>
     );
 }

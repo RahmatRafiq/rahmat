@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { m } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { type ProjectMeta } from '../../data/projects';
 import ProjectDetail from './ProjectDetail';
@@ -22,6 +22,12 @@ export default function ProjectPanel({
     project: ProjectMeta;
     onClose: () => void;
 }) {
+    const reduce = useReducedMotion();
+    // Slides in from the right on desktop, up from the bottom on phones.
+    const [desktop] = React.useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches);
+    const away = reduce ? { opacity: 0 } : desktop ? { x: '100%' } : { y: '100%' };
+    const here = reduce ? { opacity: 1 } : desktop ? { x: 0 } : { y: 0 };
+
     React.useEffect(() => {
         document.body.style.overflow = 'hidden';
         // Signals the world canvas to pause its render loop while open.
@@ -51,10 +57,10 @@ export default function ProjectPanel({
             {/* Full-height side drawer (desktop) / bottom sheet (mobile). Its
                 content is compact enough to show everything without scrolling. */}
             <m.div
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+                initial={away}
+                animate={here}
+                exit={away}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 data-lenis-prevent
                 className="fixed z-[101] bg-background overflow-y-auto
                            inset-x-0 bottom-0 top-[12vh] rounded-t-lg border-t border-border

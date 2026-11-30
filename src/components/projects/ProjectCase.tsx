@@ -18,7 +18,9 @@ export default function ProjectCase({ project }: { project: ProjectMeta }) {
     const title = t(project.titleKey);
     const Icon = PROJECT_ICONS[project.iconName];
     const images = [project.image, ...(project.detailImages ?? [])].filter((s): s is string => !!s);
-    const next = projects[(projects.indexOf(project) + 1) % projects.length];
+    // Match by slug: the project arrives from the server as a copy, so
+    // indexOf on the object never finds it.
+    const next = projects[(projects.findIndex((p) => p.slug === project.slug) + 1) % projects.length];
 
     const facts: [string, string][] = [
         [t('metaCategory'), t(`cat${project.categoryIndex + 1}`)],

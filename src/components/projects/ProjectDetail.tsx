@@ -148,8 +148,11 @@ export default function ProjectDetail({ project, variant }: ProjectDetailProps) 
         const outline =
             'inline-flex items-center gap-2.5 rounded-lg border border-foreground/25 px-5 py-4 text-sm font-medium uppercase tracking-[0.06em] transition-colors hover:border-foreground';
         return (
-            <div className="flex flex-col">
-                <figure className="m-0 aspect-[16/10] w-full shrink-0 overflow-hidden bg-card">
+            // Desktop: the image takes whatever height the text leaves, so the
+            // drawer fits the screen with no scrolling. Phone: a fixed ratio
+            // in a sheet that can scroll.
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+                <figure className="m-0 aspect-[16/10] w-full shrink-0 overflow-hidden bg-card md:aspect-auto md:min-h-[8rem] md:flex-1 md:shrink">
                     {project.image ? (
                         <img src={project.image} alt={title} className="h-full w-full object-cover object-top" />
                     ) : (
@@ -159,7 +162,7 @@ export default function ProjectDetail({ project, variant }: ProjectDetailProps) 
                     )}
                 </figure>
 
-                <div className="grid gap-6 px-6 py-8 md:px-10">
+                <div className="grid min-w-0 shrink-0 gap-6 px-6 py-8 md:gap-5 md:px-10">
                     <h2 className="break-words font-[family-name:var(--font-display)] text-[clamp(2.5rem,4vw,4.5rem)] font-extrabold uppercase leading-[0.88] [font-stretch:75%]">
                         {title}
                     </h2>

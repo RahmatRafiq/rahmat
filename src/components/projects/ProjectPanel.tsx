@@ -61,8 +61,8 @@ export default function ProjectPanel({
                     aria-describedby={undefined}
                     className={
                         desktop
-                            ? 'fixed inset-y-0 right-0 z-[101] flex w-1/2 flex-col overflow-y-auto rounded-l-lg border-l border-border bg-background shadow-2xl outline-none'
-                            : 'fixed inset-x-0 bottom-0 z-[101] flex max-h-[88svh] flex-col overflow-y-auto rounded-t-lg border-t border-border bg-background outline-none'
+                            ? 'fixed inset-y-0 right-0 z-[101] flex w-1/2 flex-col overflow-hidden rounded-l-lg border-l border-border bg-background shadow-2xl outline-none'
+                            : 'fixed inset-x-0 bottom-0 z-[101] flex max-h-[88svh] flex-col overflow-hidden rounded-t-lg border-t border-border bg-background outline-none'
                     }
                 >
                     {!desktop ? <div className="mx-auto mt-3 mb-1 h-1.5 w-12 shrink-0 rounded-full bg-foreground/25" aria-hidden="true" /> : null}
@@ -73,7 +73,18 @@ export default function ProjectPanel({
                     >
                         <X size={18} />
                     </Drawer.Close>
-                    {project ? <ProjectDetail project={project} variant="panel" /> : null}
+                    {/* Scrolls inside, not the drawer itself: vaul hangs an
+                        overshoot area off the drawer's edge for its drag
+                        bounce, which the drawer's own scroll would reach. */}
+                    <div
+                        className={
+                            desktop
+                                ? 'flex min-h-0 flex-1 flex-col'
+                                : 'min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain no-visible-scrollbar'
+                        }
+                    >
+                        {project ? <ProjectDetail project={project} variant="panel" /> : null}
+                    </div>
                 </Drawer.Content>
             </Drawer.Portal>
         </Drawer.Root>

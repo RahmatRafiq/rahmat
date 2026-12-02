@@ -156,7 +156,8 @@ export const projects: ProjectMeta[] = [
         year: '2025',
         tags: ['React', 'TypeScript', 'NPM'],
         iconName: 'ShieldCheck',
-        image: '/projects/bangbeli.webp',
+        image: '/projects/vehicle-seatpicker.webp',
+        detailImages: ['/projects/vehicle-seatpicker-vip.webp'],
         links: {
             github: 'https://github.com/RahmatRafiq/react-vehicle-seatpicker',
             npm: 'https://www.npmjs.com/package/react-vehicle-seatpicker',
@@ -213,6 +214,7 @@ export const projects: ProjectMeta[] = [
         tags: ['Laravel', 'React', 'Machine Learning', 'API Safety'],
         iconName: 'ShieldCheck',
         image: '/projects/youtube-guard-2.webp',
+        detailImages: ['/projects/youtube-guard-comments.webp'],
         links: {},
         color: 'from-primary/5 to-transparent',
         span: 'lg:col-span-12 lg:row-span-2',

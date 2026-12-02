@@ -86,7 +86,7 @@ export const projects: ProjectMeta[] = [
         iconName: 'Database',
         image: '/projects/husnul-dashboard.webp',
         detailImages: ['/projects/husnul-landing.webp'],
-        links: { demo: 'https://husnulbakery.id/' },
+        links: {},
         color: 'from-primary/5 to-transparent',
         span: 'lg:col-span-12 lg:row-span-2',
     },

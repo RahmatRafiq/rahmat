@@ -9,6 +9,8 @@ import { siteConfig } from '../../config/site';
 import { projects, PROJECT_ICONS } from '../../data/projects';
 
 const ALL = -1;
+/** Starter kits lead: they are what most visitors come to try. */
+const CATEGORY_ORDER = [1, 0, 2, 3];
 
 /**
  * The full work index (/projects), opened from "View all" in the homepage
@@ -22,11 +24,16 @@ export default function ProjectsIndex() {
 
     const chips = [
         { index: ALL, label: t('all') },
-        ...[0, 1, 2, 3]
+        ...CATEGORY_ORDER
             .filter((c) => projects.some((p) => p.categoryIndex === c))
             .map((index) => ({ index, label: t(`cat${index + 1}`) })),
     ];
-    const list = filter === ALL ? projects : projects.filter((p) => p.categoryIndex === filter);
+    // "All" lists by category in the same order as the chips (stable sort,
+    // so projects keep their order inside a category).
+    const list =
+        filter === ALL
+            ? [...projects].sort((a, b) => CATEGORY_ORDER.indexOf(a.categoryIndex) - CATEGORY_ORDER.indexOf(b.categoryIndex))
+            : projects.filter((p) => p.categoryIndex === filter);
 
     return (
         <div className="mx-auto max-w-[1600px] px-6 md:px-16 lg:px-24">
@@ -66,17 +73,27 @@ export default function ProjectsIndex() {
                             <Link href={`/projects/${project.slug}`} className="group block rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-highlight">
                                 <span className="relative block aspect-[1400/1095] overflow-hidden bg-card">
                                     {project.image ? (
-                                        <Image
-                                            src={project.image}
-                                            alt={title}
-                                            fill
-                                            sizes="(min-width: 768px) 50vw, 100vw"
-                                            // The first row is above the fold: load it right away,
-                                            // the first image first (it is the largest paint).
-                                            loading={i < 2 ? 'eager' : 'lazy'}
-                                            fetchPriority={i === 0 ? 'high' : 'auto'}
-                                            className="object-cover object-left-top transition-transform duration-[900ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                                        />
+                                        <>
+                                            <Image
+                                                src={project.image}
+                                                alt={title}
+                                                fill
+                                                sizes="(min-width: 768px) 50vw, 100vw"
+                                                // The first row is above the fold: load it right away,
+                                                // the first image first (it is the largest paint).
+                                                loading={i < 2 ? 'eager' : 'lazy'}
+                                                fetchPriority={i === 0 ? 'high' : 'auto'}
+                                                className="object-cover object-left-top transition-transform duration-[900ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                                            />
+                                            {/* Same title + stack as the typographic covers, over a
+                                                shade so it reads on any screenshot. */}
+                                            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/80 to-transparent p-8 pt-24 md:p-10 md:pt-32">
+                                                <span className="block font-[family-name:var(--font-display)] text-[clamp(2.5rem,5vw,4.5rem)] font-extrabold uppercase leading-[0.86] [font-stretch:75%]">
+                                                    {title}
+                                                </span>
+                                                <span className="mt-4 block font-[family-name:var(--font-mono)] text-sm text-foreground/80">{project.tags.join(' / ')}</span>
+                                            </span>
+                                        </>
                                     ) : (
                                         // No screenshot: a typographic cover instead of an empty box.
                                         <span className="flex h-full flex-col justify-between bg-muted p-8 md:p-10">

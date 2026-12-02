@@ -157,7 +157,18 @@
         "metaCategory": "Kategori",
         "metaYear": "Tahun",
         "metaStack": "Stack",
-        "nextProject": "Proyek berikutnya"
+        "nextProject": "Proyek berikutnya",
+        "p11_title": "Laravel for Rust Starter Kit",
+        "p11_summary": "Starter kit open source di atas Laravel for Rust dengan frontend Inertia + React: auth, pengguna, peran & izin, dan DataTable siap pakai sejak hari pertama.",
+        "p11_desc": "Starter kit **open source** yang dibangun di atas skeleton resmi **Laravel for Rust**, dengan frontend **Inertia + React + TypeScript + Tailwind**. Isinya bagian-bagian yang dibutuhkan hampir setiap aplikasi sejak hari pertama, jadi proyek baru bisa langsung fokus ke fitur intinya.\n\n**Termasuk:**\n- Autentikasi lengkap: registrasi, login dan reset password dengan rate limit\n- Pengaturan profil, password, hapus akun, dan mode terang/gelap\n- Manajemen pengguna: pengguna baru menerima link untuk membuat password sendiri, jadi admin tidak pernah tahu password mereka\n- **Peran & izin** berbasis policy, dimuat sekali per request\n- Demo CRUD posts (soft delete, restore, hapus permanen) dan kategori\n- Komponen **shadcn/ui**, toast, dialog konfirmasi, dan DataTable dengan pagination, pencarian, dan sorting di sisi server\n\nBackend ditulis dalam **Rust**, dengan database **PostgreSQL** secara default dan test via `cargo test`.",
+        "p11_f1_t": "Autentikasi",
+        "p11_f1_d": "Registrasi, login, logout, dan reset password, dengan rate limit pada login dan reset.",
+        "p11_f2_t": "Peran & izin",
+        "p11_f2_d": "Pengecekan berbasis policy. Non-admin hanya bisa memberi izin yang mereka punya, dan admin terakhir tidak bisa dihapus.",
+        "p11_f3_t": "DataTable server-side",
+        "p11_f3_d": "Tabel reusable dengan pagination, pencarian, dan sorting di server, plus penetapan peran langsung dari tabel pengguna.",
+        "p11_f4_t": "Siap dikembangkan",
+        "p11_f4_d": "Struktur rapi per domain, seeder akun admin & member, serta lint, format, dan typecheck untuk Rust dan frontend."
     },
     "Contact": {
         "title1": "Ada yang perlu dibangun,",

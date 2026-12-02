@@ -157,7 +157,18 @@
         "metaCategory": "Category",
         "metaYear": "Year",
         "metaStack": "Stack",
-        "nextProject": "Next project"
+        "nextProject": "Next project",
+        "p11_title": "Laravel for Rust Starter Kit",
+        "p11_summary": "An open source starter kit on Laravel for Rust with an Inertia + React frontend: auth, users, roles & permissions, and a DataTable ready from day one.",
+        "p11_desc": "An **open source** starter kit built on the official **Laravel for Rust** skeleton, with an **Inertia + React + TypeScript + Tailwind** frontend. It ships the pieces nearly every application needs on day one, so a new project can go straight to its core features.\n\n**Includes:**\n- Full authentication: registration, login and password reset with rate limiting\n- Settings for profile, password, account deletion, and light/dark appearance\n- User management: new users get a link to set their own password, so administrators never know it\n- Policy-based **roles & permissions**, loaded once per request\n- A posts CRUD demo (soft delete, restore, permanent delete) with categories\n- **shadcn/ui** components, toasts, confirm dialogs, and a DataTable with server-side pagination, search, and sorting\n\nThe backend is written in **Rust**, with **PostgreSQL** by default and tests via `cargo test`.",
+        "p11_f1_t": "Authentication",
+        "p11_f1_d": "Registration, login, logout, and password reset, with rate limits on login and reset.",
+        "p11_f2_t": "Roles & permissions",
+        "p11_f2_d": "Policy-based checks. Non-admins can only grant permissions they hold, and the last administrator can never be removed.",
+        "p11_f3_t": "Server-side DataTable",
+        "p11_f3_d": "A reusable table with server-side pagination, search, and sorting, plus inline role assignment from the Users table.",
+        "p11_f4_t": "Ready to grow",
+        "p11_f4_d": "Clean domain-based layout, seeded admin and member accounts, and lint, format, and typecheck for both Rust and the frontend."
     },
     "Contact": {
         "title1": "Something to build,",

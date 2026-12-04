@@ -182,7 +182,10 @@ export const projects: ProjectMeta[] = [
         iconName: 'Package',
         image: '/projects/laravel-rust-welcome.webp',
         detailImages: ['/projects/laravel-rust-users.webp'],
-        links: { github: 'https://github.com/RahmatRafiq/rust-laravel-kit' },
+        links: {
+            demo: 'https://rahmatrafiq.github.io/laravel-rust-starter-kit/',
+            github: 'https://github.com/RahmatRafiq/laravel-rust-starter-kit',
+        },
         color: 'from-primary/5 to-transparent',
         span: 'lg:col-span-6 lg:row-span-1',
     },
